@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Edge check (diagnostic, not selectable): values beyond the grid border for a selected hyper-parameter that lies on that border; other settings as selected.}
+\label{tab:q2b_edge_check}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Parameter & Selected value & Value beyond grid & \makecell[b]{OOF \\ Macro-F1} & Threshold & \makecell[b]{OOF \\ PR-AUC} & \makecell[b]{Selected \\ OOF Macro-F1} \\
+\midrule
+Categorical NB (binned) & alpha & 5.000 & 10.000 & 0.700 & 0.470 & 0.566 & 0.701 \\
+Categorical NB (binned) & alpha & 5.000 & 20.000 & 0.700 & 0.410 & 0.563 & 0.701 \\
+Gaussian NB & var\_smoothing & 0.100 & 0.200 & 0.699 & 0.390 & 0.562 & 0.703 \\
+Gaussian NB & var\_smoothing & 0.100 & 0.300 & 0.697 & 0.320 & 0.558 & 0.703 \\
+Gaussian NB & var\_smoothing & 0.100 & 0.500 & 0.697 & 0.250 & 0.554 & 0.703 \\
+Gaussian NB & var\_smoothing & 0.100 & 1.000 & 0.694 & 0.200 & 0.552 & 0.703 \\
+Gaussian NB & var\_smoothing & 0.100 & 2.000 & 0.695 & 0.180 & 0.555 & 0.703 \\
+Gaussian NB & var\_smoothing & 0.100 & 5.000 & 0.694 & 0.200 & 0.563 & 0.703 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

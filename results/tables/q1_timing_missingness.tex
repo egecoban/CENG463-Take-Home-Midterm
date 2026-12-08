@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Missingness by data source on the training partition (values as recorded). Missing rate among survivors and among in-hospital deaths; early-death share: among deaths, the share dying within slos $\leq$ 5 days when the variable is missing vs observed. slos is used only to describe the rows.}
+\label{tab:q1_timing_missingness}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+source & variable & \makecell[b]{n \\ missing} & \makecell[b]{missing \\ rate \\ survivors} & \makecell[b]{missing \\ rate \\ deaths} & \makecell[b]{early \\ death \\ share \\ missing} & \makecell[b]{early \\ death \\ share \\ observed} \\
+\midrule
+interview & adlp & 3,416 & 0.523 & 0.918 & 0.255 & 0.095 \\
+interview & adls & 1,728 & 0.307 & 0.343 & 0.430 & 0.143 \\
+interview & edu & 986 & 0.152 & 0.261 & 0.338 & 0.207 \\
+interview & income & 1,816 & 0.314 & 0.384 & 0.285 & 0.214 \\
+laboratory & urine & 2,926 & 0.534 & 0.540 & 0.229 & 0.257 \\
+laboratory & glucose & 2,706 & 0.493 & 0.502 & 0.226 & 0.257 \\
+laboratory & bun & 2,612 & 0.476 & 0.483 & 0.231 & 0.251 \\
+laboratory & alb & 2,002 & 0.365 & 0.371 & 0.269 & 0.226 \\
+laboratory & bili & 1,524 & 0.285 & 0.262 & 0.283 & 0.227 \\
+laboratory & pafi & 1,424 & 0.296 & 0.160 & 0.229 & 0.244 \\
+laboratory & ph & 1,398 & 0.290 & 0.158 & 0.223 & 0.245 \\
+laboratory & wblc & 135 & 0.029 & 0.011 & 0.250 & 0.241 \\
+laboratory & crea & 42 & 0.009 & 0.003 & 0.500 & 0.241 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

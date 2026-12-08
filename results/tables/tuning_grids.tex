@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Search spaces of the SUPPORT2 classifiers (read from the code used for tuning). Every configuration is scored on the stored 5 training folds with the pipeline refitted in every fold (ensemble sizes are read off one fit per fold at the largest size); selection by OOF Macro-F1 at the configuration's own threshold (0.01 grid), tie-break OOF PR-AUC. Configs: selectable configurations; for the ensembles each listed \texttt{n\_estimators} value counts separately. \texttt{imputation}: fold median or normal-value constants for seven laboratories; \texttt{log}: \texttt{log1p} of the six skewed columns. Values beyond the grid borders are checked separately (\cref{tab:q2b_edge_check,tab:q4a_edge_check}). EPA grids: \cref{tab:q3b_tuning_summary}.}
+\label{tab:tuning_grids}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llp{0.68\linewidth}r}
+\toprule
+Study & Model & Search space & Configs \\
+\midrule
+Q2 & Dummy (majority) & -- (no hyper-parameters) & 1 \\
+Q2 & Logistic regression & \texttt{C}: 11 log-spaced values, $10^{-3}$ to $10^{2}$ $\times$ \texttt{class\_weight} \{none, balanced\} $\times$ \texttt{imputation} \{median, normal\} $\times$ \texttt{log} \{no, yes\} & 88 \\
+Q2 & k-NN & \texttt{k} \{5, 11, 21, 31, 51, 75, 101, 151\} $\times$ \texttt{weights} \{uniform, distance\} $\times$ \texttt{imputation} \{median, normal\} $\times$ \texttt{log} \{no, yes\} & 64 \\
+Q2 & Categorical NB (binned) & \texttt{alpha} \{0.01, 0.1, 0.5, 1, 2, 5\} $\times$ \texttt{bins} \{4, 6, 8, 10, 15\} & 30 \\
+Q2 & Gaussian NB & \texttt{var\_smoothing} \{$10^{-9}$, $10^{-7}$, $10^{-5}$, 0.001, 0.1\} $\times$ \texttt{log} \{no, yes\} & 10 \\
+\midrule
+Q4 & Decision tree & \texttt{criterion} \{gini, entropy\} $\times$ \texttt{max\_depth} \{2, 3, 4, 5, 6, 8, 10, 12, 15, none\} $\times$ \texttt{min\_samples\_leaf} \{1, 5, 10, 20, 40, 80\} $\times$ \texttt{ccp\_alpha} \{0, 0.0002, 0.0005, 0.001, 0.002, 0.003, 0.005, 0.0075, 0.01, 0.015, 0.02\} & 1,320 \\
+Q4 & Random forest & \texttt{max\_depth} \{4, 6, 8, 10, 12, 16, none\} $\times$ \texttt{max\_features} \{sqrt, log2, 0.3, 0.5, 1.0 (= bagging)\} $\times$ \texttt{min\_samples\_leaf} \{1, 5, 20\} $\times$ \texttt{n\_estimators} \{50, 100, 200, 300, 500\} & 525 \\
+Q4 & AdaBoost & base-tree \texttt{max\_depth} \{1, 2\} $\times$ \texttt{learning\_rate} \{0.05, 0.1, 0.2, 0.5, 1\} $\times$ \texttt{n\_estimators} \{10, 25, 50, 100, 200, 300, 500, 750, 1000\} & 90 \\
+Q4 & Gradient boosting & \texttt{max\_depth} \{2, 3, 4\} $\times$ \texttt{learning\_rate} \{0.01, 0.02, 0.05, 0.1, 0.2\} $\times$ \texttt{n\_estimators} \{10, 25, 50, 100, 200, 300, 500, 750, 1000\} & 135 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

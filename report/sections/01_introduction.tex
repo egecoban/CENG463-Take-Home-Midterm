@@ -1,0 +1,91 @@
+\section{Introduction, research questions, and datasets}\label{sec:intro}
+
+Reliable supervised learning can depend at least as much on data-audit discipline, leakage control, and
+evaluation design as on model choice---especially when tabular data involve missingness, class
+imbalance, collinearity, and grouped records. On the SUPPORT2 clinical cohort, leaking
+post-prediction variables (recorded after study day 3, T0) inflates cross-validated (CV) ROC-AUC from 0.830 to 0.941
+(\cref{sec:leakage-demo}), whereas on the separate one-shot test set the top four frozen models span only 0.823--0.828
+(0.709--0.729 Macro-F1; \cref{sec:test-support2}). We study classification and regression end to
+end under one fixed seed (463), locked train/validation/test splits,
+fold-contained pipelines, and SHA-256-pinned pre-test decisions
+(\cref{sec:protocol,sec:environment}). The clinical classification track progresses from leakage
+auditing and baseline imbalance comparisons to tree ensembles, error and robustness diagnostics,
+paired bootstrap uncertainty, and pre-test multi-criteria selection
+(Sections~\ref{sec:audit}--\ref{sec:selection}). In parallel, the U.S.\ EPA Fuel Economy dataset
+tests grouped generalisation across vehicle families, bias--variance complexity curves, L1/L2
+regularisation under collinearity, and residual diagnostics
+(\cref{sec:audit-epa,sec:results-q3,sec:errors-q3,sec:test-epa}).
+
+\subsection{Research questions}\label{sec:rq}
+% Local \emergencystretch: one RQ line would otherwise overflow the margin by 2.9 pt; it changes line
+% breaking only.
+{\emergencystretch=3em
+\begin{itemize}
+  \item \textbf{RQ1 (Data audit, splitting, preprocessing, and leakage):} How do stratified
+    splitting, prediction-time feature rules, missingness auditing, and fold-contained preprocessing
+    safeguard evaluation---and how severely do post-T0 features or out-of-CV selection distort
+    performance estimates?
+  \item \textbf{RQ2 (Classification baselines, imbalance, and error analysis):} Under SUPPORT2's
+    25.9\,\% mortality prevalence, how do linear, distance-based, and Naive Bayes classifiers compare
+    across threshold-dependent and ranking metrics, how do class-imbalance interventions compare
+    with threshold tuning, and what input patterns drive validation errors?
+  \item \textbf{RQ3 (Regression, complexity, regularisation, and residuals):} Under grouped
+    splitting by vehicle family on EPA fuel economy, how do linear, regularised (Ridge/Lasso), and
+    tree-based regressors differ in bias--variance behaviour, shrinkage under collinearity, miles-per-gallon (MPG)
+    accuracy, and large-residual failure modes?
+  \item \textbf{RQ4 (Decision trees, ensembles, cost, and feature importance):} How do split
+    criteria, complexity controls, feature subsampling in random forests, and learning-rate/round
+    trade-offs in boosting govern generalisation and runtime cost on SUPPORT2, and when can
+    impurity-based and permutation feature importances mislead?
+  \item \textbf{RQ5 (Robustness, uncertainty, multi-criteria selection, and one-shot testing):} How
+    robust are frozen SUPPORT2 candidates to increasing missing physiological measurements, what
+    conclusions do paired bootstrap intervals actually permit, how sensitive is multi-criteria
+    selection to weights and rubrics, and how do locked selections generalise on untouched test
+    sets?
+\end{itemize}\par}
+
+\subsection{Datasets}\label{sec:datasets}
+\begin{itemize}
+  \item \textbf{SUPPORT2} (classification, Questions 1, 2, 4, 5): 9,105 seriously ill hospitalised
+        adults from 5 US centres (1989--1994), 48 columns; target \texttt{hospdead}
+        (in-hospital death, 25.9\,\%)~\cite{knaus1995support,support2uci,hbiostat}.
+  \item \textbf{EPA Fuel Economy} (regression, Question 3): \texttt{vehicles.csv}, 50,744 vehicles,
+        model years 1984--2027; target \texttt{comb08} (combined MPG); 48,454 liquid-fuel vehicles in
+        scope~\cite{epafueleconomy}.
+\end{itemize}
+{\emergencystretch=3em
+We selected SUPPORT2, an acute-care prognosis cohort, to predict in-hospital mortality
+(\texttt{hospdead}) from 25 predictors available by study day 3: day-3 laboratories, vital signs,
+coma and functional scores (\texttt{scoma}, \texttt{adlp}), binary comorbidities, and baseline
+demographics and diagnoses (\cref{sec:audit-support2}). This cohort presents realistic clinical
+modelling challenges: heavy laboratory and interview missingness (up to 62.0\,\%;
+\cref{sec:audit-support2}) makes fold-contained imputation consequential
+(\cref{sec:preprocessing}), while the 25.9\,\% mortality rate makes imbalance handling and threshold
+choice important (\cref{sec:results-q2}). Its 48 raw columns also include post-T0 outcomes and stay
+variables, peri-mortem vital-sign artefacts, and an externally pre-imputed column (\texttt{adlsc},
+described as imputed and calibrated to surrogate in the UCI variable table~\cite{support2uci})
+excluded on provenance grounds (\cref{sec:availability}). Meanwhile, its 15 day-3 physiological
+columns allow controlled missing-completely-at-random (MCAR) perturbations on the 1,821-patient validation partition
+(\cref{sec:methods-q5,sec:robustness}).\par}
+
+
+For regression, we selected the U.S.\ EPA Fuel Economy dataset (automotive engineering) to
+predict combined fuel economy (\texttt{comb08}, in MPG) across liquid-fuel
+vehicles---conventional gasoline, diesel, flexible-fuel, and standard non-plug-in hybrids
+(\cref{sec:audit-epa}). Excluding electric, plug-in hybrid, and gaseous-fuel vehicles preserves a
+single physical MPG scale across the 48,454 in-scope rows. Removing leaky and non-predictive columns
+leaves 15 pre-test predictors (\cref{sec:audit-epa}): four numeric variables (model year,
+displacement, cylinders, gears), five binary powertrain flags, and six categorical fields
+(high-cardinality \texttt{make}, \texttt{VClass}, \texttt{drive}, \texttt{fuelType1},
+\texttt{trans\_type}, and \texttt{startStop}). This dataset pairs rich physical structure with real
+modelling pitfalls: same-test-cycle leakage columns, grouped vehicle families (\texttt{make} +
+\texttt{baseModel}), collinear pairs (\texttt{displ}--\texttt{cylinders},
+\texttt{year}--\texttt{gears}), non-linear hybrid effects, heavy upper-tail residuals, and an
+identical-predictor noise floor. Both raw files are archived locally and pinned by SHA-256 in
+\path{data/raw/MANIFEST.json} so publisher updates cannot alter reproduced results
+(\cref{sec:environment,sec:reproduction}).
+
+\subsection{Traceability of the exam questions}\label{sec:traceability}
+\Cref{tab:traceability} maps every sub-question to the report section and to the tables and
+figures that answer it.
+\input{tables/traceability}

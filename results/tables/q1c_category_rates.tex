@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{In-hospital death rate per category (training partition). Categories with n $<$ 30 are listed but not assessed. Flag: 0\,\% or 100\,\% death rate.}
+\label{tab:q1c_category_rates}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+feature & category & n & \makecell[b]{death \\ rate} & assessed & flag \\
+\midrule
+sex & female & 2,380 & 0.264 & yes & no \\
+sex & male & 3,083 & 0.256 & yes & no \\
+race & (missing) & 27 & 0.370 & no & no \\
+race & asian & 51 & 0.353 & yes & no \\
+race & black & 841 & 0.276 & yes & no \\
+race & hispanic & 171 & 0.234 & yes & no \\
+race & other & 75 & 0.307 & yes & no \\
+race & white & 4,298 & 0.254 & yes & no \\
+ca & metastatic & 1,123 & 0.180 & yes & no \\
+ca & no & 3,603 & 0.263 & yes & no \\
+ca & yes & 737 & 0.360 & yes & no \\
+dzgroup & ARF/MOSF w/Sepsis & 2,129 & 0.335 & yes & no \\
+dzgroup & CHF & 806 & 0.066 & yes & no \\
+dzgroup & COPD & 573 & 0.110 & yes & no \\
+dzgroup & Cirrhosis & 301 & 0.199 & yes & no \\
+dzgroup & Colon Cancer & 302 & 0.056 & yes & no \\
+dzgroup & Coma & 376 & 0.614 & yes & no \\
+dzgroup & Lung Cancer & 548 & 0.120 & yes & no \\
+dzgroup & MOSF w/Malig & 428 & 0.495 & yes & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

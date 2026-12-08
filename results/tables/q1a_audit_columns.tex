@@ -1,0 +1,62 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{SUPPORT2 column audit (all 9,105 rows, label-free). Decision column refers to the main feature set; see FINDINGS D-06/D-06c.}
+\label{tab:q1a_audit_columns}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrrll}
+\toprule
+column & type & \makecell[b]{missing \\ n} & \makecell[b]{missing \\ pct} & \makecell[b]{n \\ unique} & min & median & max & \makecell[b]{zeros \\ n} & skew & decision & reason \\
+\midrule
+hospdead & numeric & 0 & 0.00 & 2 & 0.00 & 0.00 & 1.00 & 6,745 & 1.10 & target & in-hospital death \\
+adlp & numeric & 5,641 & 61.95 & 8 & 0.00 & 0.00 & 7.00 & 1,849 & 1.69 & keep (main) & ADL patient, day 3; + missing indicator \\
+age & numeric & 0 & 0.00 & 7,323 & 18.04 & 64.86 & 101.85 & 0 & -0.50 & keep (main) & baseline \\
+alb & numeric & 3,372 & 37.03 & 60 & 0.40 & 2.90 & 29.00 & 0 & 4.89 & keep (main) & day-3 lab; + missing indicator \\
+bili & numeric & 2,601 & 28.57 & 295 & 0.10 & 0.90 & 63.00 & 0 & 4.82 & keep (main) & day-3 lab; + missing indicator \\
+bun & numeric & 4,352 & 47.80 & 159 & 1.00 & 23.00 & 300.00 & 0 & 1.88 & keep (main) & day-3 lab; + missing indicator \\
+ca & categorical & 0 & 0.00 & 3 & -- & -- & -- & -- & -- & keep (main) & cancer status at entry \\
+crea & numeric & 67 & 0.74 & 130 & 0.10 & 1.20 & 21.50 & 0 & 3.23 & keep (main) & day-3 lab; + missing indicator \\
+dementia & numeric & 0 & 0.00 & 2 & 0.00 & 0.00 & 1.00 & 8,809 & 5.27 & keep (main) & comorbidity (chart) \\
+diabetes & numeric & 0 & 0.00 & 2 & 0.00 & 0.00 & 1.00 & 7,327 & 1.54 & keep (main) & comorbidity (chart) \\
+dzgroup & categorical & 0 & 0.00 & 8 & -- & -- & -- & -- & -- & keep (main) & disease group at entry \\
+glucose & numeric & 4,500 & 49.42 & 439 & 0.00 & 135.00 & 1,092.00 & 1 & 2.58 & keep (main) & day-3 lab; + missing indicator \\
+hday & numeric & 0 & 0.00 & 85 & 1.00 & 1.00 & 148.00 & 0 & 5.85 & keep (main) & hospital day at study entry \\
+hrt & numeric & 1 & 0.01 & 186 & 0.00 & 100.00 & 300.00 & 83 & 0.21 & keep (main) & day-3 vital; zero -$>$ NaN, no indicator \\
+meanbp & numeric & 1 & 0.01 & 164 & 0.00 & 77.00 & 195.00 & 51 & 0.26 & keep (main) & day-3 vital; zero -$>$ NaN, no indicator \\
+num.co & numeric & 0 & 0.00 & 10 & 0.00 & 2.00 & 9.00 & 1,177 & 0.82 & keep (main) & comorbidity count (chart) \\
+pafi & numeric & 2,325 & 25.54 & 1,457 & 12.00 & 224.00 & 890.38 & 0 & 0.84 & keep (main) & day-3 lab; + missing indicator \\
+ph & numeric & 2,284 & 25.09 & 77 & 6.83 & 7.42 & 7.77 & 0 & -1.03 & keep (main) & day-3 lab; + missing indicator \\
+race & categorical & 42 & 0.46 & 5 & -- & -- & -- & -- & -- & keep (main) & baseline; sensitive; NaN -$>$ mode \\
+resp & numeric & 1 & 0.01 & 66 & 0.00 & 24.00 & 90.00 & 65 & 0.48 & keep (main) & day-3 vital; zero -$>$ NaN, no indicator \\
+scoma & numeric & 1 & 0.01 & 11 & 0.00 & 0.00 & 100.00 & 6,401 & 2.33 & keep (main) & day-3 coma score \\
+sex & categorical & 0 & 0.00 & 2 & -- & -- & -- & -- & -- & keep (main) & baseline; sensitive \\
+sod & numeric & 1 & 0.01 & 60 & 110.00 & 137.00 & 181.00 & 0 & 0.36 & keep (main) & day-3 lab \\
+temp & numeric & 1 & 0.01 & 98 & 31.70 & 36.70 & 41.70 & 0 & 0.31 & keep (main) & day-3 vital \\
+urine & numeric & 4,862 & 53.40 & 1,494 & 0.00 & 1,968.00 & 9,000.00 & 93 & 0.97 & keep (main) & day-3 lab; + missing indicator \\
+wblc & numeric & 212 & 2.33 & 499 & 0.00 & 10.60 & 200.00 & 10 & 4.26 & keep (main) & day-3 lab; + missing indicator \\
+adls & numeric & 2,867 & 31.49 & 8 & 0.00 & 1.00 & 7.00 & 3,108 & 1.20 & drop & surrogate interview; timing pattern (F-12) \\
+adlsc & numeric & 0 & 0.00 & 1,735 & 0.00 & 1.00 & 7.07 & 3,108 & 0.94 & drop & pre-imputed by data providers \\
+aps & numeric & 1 & 0.01 & 125 & 0.00 & 34.00 & 143.00 & 1 & 0.94 & drop & score from earlier model (maintainer) \\
+avtisst & numeric & 82 & 0.90 & 352 & 1.00 & 19.50 & 83.00 & 0 & 0.77 & drop & TISS days 3-25 (post-T0) \\
+charges & numeric & 172 & 1.89 & 8,501 & 1,169.00 & 25,024.00 & 1,435,423.00 & 0 & 4.69 & drop & whole-stay charges (post-T0) \\
+d.time & numeric & 0 & 0.00 & 1,724 & 3.00 & 233.00 & 2,029.00 & 0 & 1.20 & drop & follow-up time (post-outcome) \\
+death & numeric & 0 & 0.00 & 2 & 0.00 & 1.00 & 1.00 & 2,904 & -0.78 & drop & other outcome (death by 1994) \\
+dnr & categorical & 30 & 0.33 & 3 & -- & -- & -- & -- & -- & drop & DNR order, mostly after T0 (maintainer) \\
+dnrday & numeric & 30 & 0.33 & 177 & -88.00 & 9.00 & 285.00 & 44 & 4.27 & drop & day of DNR order, mostly after T0 \\
+dzclass & categorical & 0 & 0.00 & 4 & -- & -- & -- & -- & -- & drop & deterministic function of dzgroup \\
+edu & numeric & 1,634 & 17.95 & 31 & 0.00 & 12.00 & 31.00 & 43 & -0.06 & drop & interview; timing pattern (F-12) \\
+id & numeric & 0 & 0.00 & 9,105 & 1.00 & 4,553.00 & 9,105.00 & 0 & 0.00 & drop & identifier \\
+income & categorical & 2,982 & 32.75 & 4 & -- & -- & -- & -- & -- & drop & interview; timing pattern (F-12) \\
+prg2m & numeric & 1,649 & 18.11 & 51 & 0.00 & 0.70 & 1.00 & 215 & -0.63 & drop & physician estimate (maintainer) \\
+prg6m & numeric & 1,633 & 17.94 & 87 & 0.00 & 0.50 & 1.00 & 346 & -0.20 & drop & physician estimate (maintainer) \\
+sfdm2 & categorical & 1,400 & 15.38 & 5 & -- & -- & -- & -- & -- & drop & other outcome (month-2 disability) \\
+slos & numeric & 0 & 0.00 & 167 & 3.00 & 11.00 & 343.00 & 0 & 4.62 & drop & days entry-$>$discharge (post-outcome) \\
+sps & numeric & 1 & 0.01 & 604 & 0.20 & 23.90 & 99.19 & 0 & 1.60 & drop & score from earlier model (maintainer) \\
+surv2m & numeric & 1 & 0.01 & 949 & 0.00 & 0.72 & 0.97 & 139 & -1.04 & drop & model survival estimate (maintainer) \\
+surv6m & numeric & 1 & 0.01 & 936 & 0.00 & 0.57 & 0.95 & 202 & -0.55 & drop & model survival estimate (maintainer) \\
+totcst & numeric & 888 & 9.75 & 8,197 & 0.00 & 14,452.73 & 633,212.00 & 17 & 3.96 & drop & whole-stay cost (post-T0) \\
+totmcst & numeric & 3,475 & 38.17 & 5,516 & -102.72 & 13,223.50 & 710,682.00 & 102 & 4.36 & drop & whole-stay micro-cost (post-T0) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

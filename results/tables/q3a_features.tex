@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{The 15 predictors (D-51), engineered row-wise from the raw columns. Training values: training partition (29,018 rows). Missing: all 48,454 in-scope rows (for drive and startStop the rows recorded as `not\_recorded'). Imputation, scaling and encoding are learned inside the model pipelines on the fitting rows only.}
+\label{tab:q3a_features}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lll>{\raggedright\arraybackslash}p{3.2cm}r>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+Feature & Type & Source & Training values & \makecell[b]{Missing \\ (in scope)} & Handling \\
+\midrule
+year & continuous & year & 1984 to 2027 (median 2005) & 0 & -- \\
+displ & continuous & displ & 0.9 to 8.4 (median 3) & 2 & imputed in the pipeline (Q3b) \\
+cylinders & continuous & cylinders & 2 to 16 (median 6) & 3 & Mazda RX-7 (rotary) and 2 Subaru RX Turbo rows without engine data; imputed in the pipeline \\
+gears & continuous & trany (gear count) & 1 to 10 (median 5) & 2,107 & CVT (flag cvt) or trany missing; imputed in the pipeline. Dual-range `4-spd Doubled' = 8 \\
+turbo & binary & tCharger & 23.7 \% = 1 & 0 & empty = no turbocharger \\
+supercharger & binary & sCharger & 2.3 \% = 1 & 0 & empty = no supercharger \\
+cvt & binary & trany & 4.6 \% = 1 & 0 & -- \\
+is\_hybrid & binary & atvType & 4.4 \% = 1 & 0 & empty = conventional \\
+is\_ffv & binary & atvType & 3.4 \% = 1 & 0 & empty = conventional \\
+VClass & categorical & VClass & 31 levels & 0 & -- \\
+drive & categorical & drive & 8 levels & 1,178 & own level `not\_recorded' \\
+fuelType1 & categorical & fuelType1 & 4 levels & 0 & -- \\
+trans\_type & categorical & trany (first word) & 2 levels & 2 & trany missing; imputed in the pipeline \\
+startStop & categorical & startStop & 3 levels & 31,607 & own level `not\_recorded' (recorded from 2000 on) \\
+make & categorical & make & 108 levels & 0 & one-hot, makes with $<$ 50 training rows merged \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

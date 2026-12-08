@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Shrinkage and sparsity along the regularisation paths (training partition). CV RMSE: mean held-out RMSE over the 5 grouped folds (Q3b); coefficients and counts: model refitted on the whole training partition. All columns standardised, so a coefficient is the change in comb08 (MPG) per training SD of the predictor. The alpha scales of Ridge and Lasso are not comparable (scikit-learn: Ridge penalises $\alpha\lVert w\rVert_2^2$ next to the summed squared error, Lasso $\alpha\lVert w\rVert_1$ next to the mean squared error / 2).}
+\label{tab:q3d_shrinkage}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & alpha & \makecell[b]{CV \\ RMSE} & \makecell[b]{Train-fold \\ RMSE} & \makecell[b]{Non-zero \\ coefficients} & \makecell[b]{L2 norm \\ of coefficients} & displ & cylinders & year & gears \\
+\midrule
+Ridge & 0.001 & 2.503 & 2.293 & 106 / 106 & 3.859 & -2.337 & -0.731 & 1.112 & 0.226 \\
+Ridge & 1 & 2.503 & 2.293 & 106 / 106 & 3.858 & -2.336 & -0.732 & 1.112 & 0.226 \\
+Ridge & 10 & 2.502 & 2.293 & 106 / 106 & 3.854 & -2.330 & -0.736 & 1.109 & 0.226 \\
+Ridge & 100 & 2.501 & 2.293 & 106 / 106 & 3.814 & -2.273 & -0.777 & 1.086 & 0.231 \\
+Ridge & 562 (selected) & 2.500 & 2.297 & 106 / 106 & 3.659 & -2.054 & -0.924 & 0.988 & 0.246 \\
+Ridge & 1e+03 & 2.501 & 2.303 & 106 / 106 & 3.556 & -1.917 & -1.004 & 0.917 & 0.252 \\
+Ridge & 1e+04 & 2.659 & 2.504 & 106 / 106 & 2.780 & -1.253 & -1.083 & 0.486 & 0.188 \\
+Ridge & 1e+05 & 3.917 & 3.863 & 106 / 106 & 1.313 & -0.582 & -0.550 & 0.183 & 0.078 \\
+\midrule
+Lasso & 0.000316 & 2.502 & 2.293 & 100 / 106 & 3.971 & -2.337 & -0.732 & 1.110 & 0.225 \\
+Lasso & 0.001 & 2.502 & 2.293 & 100 / 106 & 3.964 & -2.336 & -0.735 & 1.106 & 0.222 \\
+Lasso & 0.01 (selected) & 2.500 & 2.296 & 93 / 106 & 3.904 & -2.334 & -0.758 & 1.051 & 0.192 \\
+Lasso & 0.1 & 2.619 & 2.453 & 53 / 106 & 3.438 & -2.382 & -0.757 & 0.728 & 0.016 \\
+Lasso & 0.316 & 2.957 & 2.861 & 16 / 106 & 3.085 & -2.452 & -0.620 & 0.281 & 0.000 \\
+Lasso & 1 & 3.544 & 3.523 & 6 / 106 & 2.635 & -2.472 & -0.233 & 0.000 & 0.000 \\
+Lasso & 3.16 & 4.998 & 5.015 & 1 / 106 & 0.846 & -0.846 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

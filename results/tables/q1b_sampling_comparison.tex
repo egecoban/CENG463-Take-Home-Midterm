@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Random vs stratified two-stage 60/20/20 splitting over 1,000 repetitions (seeds 0--999). Absolute deviation $|\cdot|$ from the full-data value, in percentage points.}
+\label{tab:q1b_sampling_comparison}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllrrrr}
+\toprule
+quantity & partition & scheme & mean & median & p95 & max \\
+\midrule
+class-rate \textbar{}deviation\textbar{} (pp) & train & random & 0.294 & 0.238 & 0.732 & 1.300 \\
+class-rate \textbar{}deviation\textbar{} (pp) & train & stratified & 0.000 & 0.000 & 0.000 & 0.000 \\
+class-rate \textbar{}deviation\textbar{} (pp) & val & random & 0.711 & 0.604 & 1.705 & 2.965 \\
+class-rate \textbar{}deviation\textbar{} (pp) & val & stratified & 0.000 & 0.000 & 0.000 & 0.000 \\
+class-rate \textbar{}deviation\textbar{} (pp) & test & random & 0.733 & 0.604 & 1.812 & 3.130 \\
+class-rate \textbar{}deviation\textbar{} (pp) & test & stratified & 0.000 & 0.000 & 0.000 & 0.000 \\
+max dzgroup-share \textbar{}deviation\textbar{} (pp) & train & random & 0.489 & 0.461 & 0.842 & 1.172 \\
+max dzgroup-share \textbar{}deviation\textbar{} (pp) & train & stratified & 0.483 & 0.458 & 0.824 & 1.208 \\
+max dzgroup-share \textbar{}deviation\textbar{} (pp) & val & random & 1.207 & 1.131 & 2.087 & 3.899 \\
+max dzgroup-share \textbar{}deviation\textbar{} (pp) & val & stratified & 1.181 & 1.098 & 2.054 & 3.405 \\
+max dzgroup-share \textbar{}deviation\textbar{} (pp) & test & random & 1.185 & 1.120 & 2.032 & 3.515 \\
+max dzgroup-share \textbar{}deviation\textbar{} (pp) & test & stratified & 1.182 & 1.120 & 2.087 & 3.624 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

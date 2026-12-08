@@ -1,0 +1,448 @@
+{
+  "created": "2026-12-04T00:00:07",
+  "test_partition_opened": false,
+  "selected": "tree",
+  "selected_label": "Decision tree",
+  "selected_params": {
+    "criterion": "entropy",
+    "max_depth": 8,
+    "min_samples_leaf": 10,
+    "ccp_alpha": 0.002
+  },
+  "selected_threshold": 0.4,
+  "rule": "weighted sum of five criteria scaled to [0, 1]; highest total selected; ties -> higher performance criterion",
+  "weights": {
+    "performance": 0.35,
+    "robustness": 0.25,
+    "interpretability": 0.2,
+    "cost": 0.1,
+    "complexity": 0.1
+  },
+  "criterion_definitions": {
+    "performance": "0.5*minmax(val Macro-F1 at frozen threshold) + 0.5*minmax(val PR-AUC)",
+    "robustness": "minmax(mean val Macro-F1 over Q5b MCAR levels 10/25/50/75 %)",
+    "interpretability": "(rubric - 1) / 4",
+    "cost": "0.5*(1-minmax(log10 fit_s)) + 0.5*(1-minmax(log10 predict_s)), single core",
+    "complexity": "(rubric - 1) / 4 (higher = simpler)"
+  },
+  "rubrics": {
+    "interpretability": {
+      "tree": 5.0,
+      "lr": 4.0,
+      "catnb": 3.5,
+      "rf": 2.0,
+      "gb": 1.5,
+      "ada": 1.5
+    },
+    "complexity": {
+      "tree": 5.0,
+      "lr": 4.5,
+      "catnb": 3.5,
+      "rf": 3.5,
+      "ada": 2.5,
+      "gb": 2.5
+    },
+    "notes": {
+      "interpretability": {
+        "tree": "one tree: every prediction is a readable path of threshold rules (depth 8, so long paths)",
+        "lr": "additive in log-odds; one signed coefficient per encoded column (49, standardised)",
+        "catnb": "additive per-feature log-likelihood tables, but on bins and under the independence assumption",
+        "rf": "100 deep trees; only post-hoc summaries (importance, partial dependence)",
+        "gb": "200 sequential trees on residuals; only post-hoc summaries",
+        "ada": "750 reweighted trees; only post-hoc summaries; squeezed probabilities (Q4d)"
+      },
+      "complexity": {
+        "tree": "one standard estimator, no scaling, few hyperparameters",
+        "lr": "standard estimator plus scaling and normal-value imputation in the pipeline",
+        "catnb": "custom binning / encoding class around CategoricalNB",
+        "rf": "standard estimator, 100 trees, larger stored model, seed needed for reproducibility",
+        "ada": "sequential ensemble, coupled learning rate and number of rounds",
+        "gb": "sequential ensemble, coupled learning rate, rounds and depth"
+      }
+    }
+  },
+  "raw_inputs": {
+    "lr": {
+      "val_macro_f1": 0.7281277993430875,
+      "val_pr_auc": 0.6389291122504582,
+      "robust_macro_f1": 0.6057049631663226,
+      "relative_drop": 0.1681337208759424,
+      "robust_roc_auc": 0.8246017922880728,
+      "fit_s": 0.016252791974693537,
+      "predict_s": 0.003239416459109634,
+      "interpretability_rubric": 4.0,
+      "complexity_rubric": 4.5
+    },
+    "catnb": {
+      "val_macro_f1": 0.7081021063253585,
+      "val_pr_auc": 0.5762249694719705,
+      "robust_macro_f1": 0.6136793609702857,
+      "relative_drop": 0.13334622861817536,
+      "robust_roc_auc": 0.8113891646040382,
+      "fit_s": 0.008220709045417607,
+      "predict_s": 0.001747291476931423,
+      "interpretability_rubric": 3.5,
+      "complexity_rubric": 3.5
+    },
+    "tree": {
+      "val_macro_f1": 0.7194732355184636,
+      "val_pr_auc": 0.5814932878961253,
+      "robust_macro_f1": 0.7069121361794509,
+      "relative_drop": 0.01745874442426062,
+      "robust_roc_auc": 0.8120422397789951,
+      "fit_s": 0.0267019160091877,
+      "predict_s": 0.0023473339970223606,
+      "interpretability_rubric": 5.0,
+      "complexity_rubric": 5.0
+    },
+    "rf": {
+      "val_macro_f1": 0.7386755729261423,
+      "val_pr_auc": 0.6648494278071917,
+      "robust_macro_f1": 0.6750990716437211,
+      "relative_drop": 0.08606823294639798,
+      "robust_roc_auc": 0.8356698719861542,
+      "fit_s": 0.3435327090555802,
+      "predict_s": 0.012869062484242022,
+      "interpretability_rubric": 2.0,
+      "complexity_rubric": 3.5
+    },
+    "ada": {
+      "val_macro_f1": 0.736180895968855,
+      "val_pr_auc": 0.6540530101291796,
+      "robust_macro_f1": 0.6659252360635226,
+      "relative_drop": 0.09543260398366095,
+      "robust_roc_auc": 0.8273282017596211,
+      "fit_s": 4.399727041949518,
+      "predict_s": 0.04912343749310821,
+      "interpretability_rubric": 1.5,
+      "complexity_rubric": 2.5
+    },
+    "gb": {
+      "val_macro_f1": 0.738478034920383,
+      "val_pr_auc": 0.6600460157609863,
+      "robust_macro_f1": 0.6838443558845346,
+      "relative_drop": 0.07398145435935485,
+      "robust_roc_auc": 0.8330640791672426,
+      "fit_s": 2.1266534170135856,
+      "predict_s": 0.005689145997166634,
+      "interpretability_rubric": 1.5,
+      "complexity_rubric": 2.5
+    }
+  },
+  "scores": {
+    "lr": {
+      "performance": 0.6812643772848039,
+      "robustness": 0.0,
+      "interpretability": 0.75,
+      "cost": 0.8532371821180526,
+      "complexity": 0.875
+    },
+    "catnb": {
+      "performance": 0.0,
+      "robustness": 0.07879281247119434,
+      "interpretability": 0.625,
+      "cost": 1.0,
+      "complexity": 0.625
+    },
+    "tree": {
+      "performance": 0.21568672639448894,
+      "robustness": 1.0,
+      "interpretability": 1.0,
+      "cost": 0.8620003129310532,
+      "complexity": 1.0
+    },
+    "rf": {
+      "performance": 1.0,
+      "robustness": 0.6856639347924168,
+      "interpretability": 0.25,
+      "cost": 0.40369104137106093,
+      "complexity": 0.625
+    },
+    "ada": {
+      "performance": 0.8982908781312153,
+      "robustness": 0.5950198103981068,
+      "interpretability": 0.125,
+      "cost": 0.0,
+      "complexity": 0.375
+    },
+    "gb": {
+      "performance": 0.969669643125256,
+      "robustness": 0.77207366228949,
+      "interpretability": 0.125,
+      "cost": 0.380939108052843,
+      "complexity": 0.375
+    }
+  },
+  "totals_baseline": {
+    "lr": 0.5612662502614866,
+    "catnb": 0.3071982031177986,
+    "tree": 0.7116903855311764,
+    "rf": 0.6742850878352104,
+    "ada": 0.525656759945452,
+    "gb": 0.6329967014714964
+  },
+  "ranking_baseline": [
+    "tree",
+    "rf",
+    "gb",
+    "lr",
+    "ada",
+    "catnb"
+  ],
+  "profiles": {
+    "Baseline": {
+      "Weights": "0.35 / 0.25 / 0.2 / 0.1 / 0.1",
+      "rule": "tree",
+      "runner_up": "rf",
+      "margin": 0.03740529769596601,
+      "minmax": "tree",
+      "rank": "tree"
+    },
+    "Performance-first": {
+      "Weights": "0.6 / 0.15 / 0.1 / 0.075 / 0.075",
+      "rule": "rf",
+      "runner_up": "gb",
+      "margin": 0.03819314999915191,
+      "minmax": "rf",
+      "rank": "rf"
+    },
+    "Interpretability-first": {
+      "Weights": "0.25 / 0.15 / 0.45 / 0.05 / 0.1",
+      "rule": "tree",
+      "runner_up": "lr",
+      "margin": 0.15904374381807118,
+      "minmax": "tree",
+      "rank": "tree"
+    },
+    "Robustness-first": {
+      "Weights": "0.25 / 0.5 / 0.1 / 0.075 / 0.075",
+      "rule": "tree",
+      "runner_up": "gb",
+      "margin": 0.09592203003842892,
+      "minmax": "tree",
+      "rank": "tree"
+    },
+    "Cost-first": {
+      "Weights": "0.25 / 0.15 / 0.1 / 0.4 / 0.1",
+      "rule": "tree",
+      "runner_up": "lr",
+      "margin": 0.07461083960262149,
+      "minmax": "tree",
+      "rank": "tree"
+    },
+    "Equal": {
+      "Weights": "0.2 / 0.2 / 0.2 / 0.2 / 0.2",
+      "rule": "tree",
+      "runner_up": "lr",
+      "margin": 0.18363709598453715,
+      "minmax": "tree",
+      "rank": "tree"
+    }
+  },
+  "dirichlet_win_share": {
+    "rule": {
+      "lr": 0.0844,
+      "catnb": 0.0044,
+      "tree": 0.7872,
+      "rf": 0.1176,
+      "ada": 0.0,
+      "gb": 0.0064
+    },
+    "minmax": {
+      "lr": 0.078,
+      "catnb": 0.0028,
+      "tree": 0.8252,
+      "rf": 0.0904,
+      "ada": 0.0,
+      "gb": 0.0036
+    },
+    "rank": {
+      "lr": 0.0018,
+      "catnb": 0.0276,
+      "tree": 0.819,
+      "rf": 0.1504,
+      "ada": 0.0,
+      "gb": 0.0012
+    },
+    "rule, ROC-AUC robustness (diagnostic)": {
+      "lr": 0.5,
+      "catnb": 0.006,
+      "tree": 0.187,
+      "rf": 0.307,
+      "ada": 0.0,
+      "gb": 0.0
+    }
+  },
+  "one_at_a_time_weight_intervals": [
+    {
+      "criterion": "performance",
+      "baseline_weight": 0.35,
+      "grid_step": 0.005,
+      "weight_from": 0.0,
+      "weight_to": 0.375,
+      "selected": "tree",
+      "exact_switch_from_previous": null
+    },
+    {
+      "criterion": "performance",
+      "baseline_weight": 0.35,
+      "grid_step": 0.005,
+      "weight_from": 0.38,
+      "weight_to": 1.0,
+      "selected": "rf",
+      "exact_switch_from_previous": 0.37958852866604825
+    },
+    {
+      "criterion": "robustness",
+      "baseline_weight": 0.25,
+      "grid_step": 0.005,
+      "weight_from": 0.0,
+      "weight_to": 0.1,
+      "selected": "lr",
+      "exact_switch_from_previous": null
+    },
+    {
+      "criterion": "robustness",
+      "baseline_weight": 0.25,
+      "grid_step": 0.005,
+      "weight_from": 0.105,
+      "weight_to": 0.145,
+      "selected": "rf",
+      "exact_switch_from_previous": 0.10197790290707522
+    },
+    {
+      "criterion": "robustness",
+      "baseline_weight": 0.25,
+      "grid_step": 0.005,
+      "weight_from": 0.15,
+      "weight_to": 1.0,
+      "selected": "tree",
+      "exact_switch_from_previous": 0.14869679875567532
+    },
+    {
+      "criterion": "interpretability",
+      "baseline_weight": 0.2,
+      "grid_step": 0.005,
+      "weight_from": 0.0,
+      "weight_to": 0.155,
+      "selected": "rf",
+      "exact_switch_from_previous": null
+    },
+    {
+      "criterion": "interpretability",
+      "baseline_weight": 0.2,
+      "grid_step": 0.005,
+      "weight_from": 0.16,
+      "weight_to": 1.0,
+      "selected": "tree",
+      "exact_switch_from_previous": 0.15800665082126092
+    },
+    {
+      "criterion": "cost",
+      "baseline_weight": 0.1,
+      "grid_step": 0.005,
+      "weight_from": 0.0,
+      "weight_to": 0.02,
+      "selected": "rf",
+      "exact_switch_from_previous": null
+    },
+    {
+      "criterion": "cost",
+      "baseline_weight": 0.1,
+      "grid_step": 0.005,
+      "weight_from": 0.025,
+      "weight_to": 0.77,
+      "selected": "tree",
+      "exact_switch_from_previous": 0.02001793754210296
+    },
+    {
+      "criterion": "cost",
+      "baseline_weight": 0.1,
+      "grid_step": 0.005,
+      "weight_from": 0.775,
+      "weight_to": 1.0,
+      "selected": "catnb",
+      "exact_switch_from_previous": 0.7710569957839731
+    },
+    {
+      "criterion": "complexity",
+      "baseline_weight": 0.1,
+      "grid_step": 0.005,
+      "weight_from": 0.0,
+      "weight_to": 0.0,
+      "selected": "rf",
+      "exact_switch_from_previous": null
+    },
+    {
+      "criterion": "complexity",
+      "baseline_weight": 0.1,
+      "grid_step": 0.005,
+      "weight_from": 0.005,
+      "weight_to": 1.0,
+      "selected": "tree",
+      "exact_switch_from_previous": 0.0002805207054123346
+    }
+  ],
+  "candidates_frozen": {
+    "lr": {
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "imputation": "normal",
+        "log": false
+      },
+      "threshold": 0.42
+    },
+    "catnb": {
+      "params": {
+        "alpha": 5.0,
+        "bins": 8
+      },
+      "threshold": 0.5
+    },
+    "tree": {
+      "params": {
+        "criterion": "entropy",
+        "max_depth": 8,
+        "min_samples_leaf": 10,
+        "ccp_alpha": 0.002
+      },
+      "threshold": 0.4
+    },
+    "rf": {
+      "params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "threshold": 0.39
+    },
+    "ada": {
+      "params": {
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "n_estimators": 750
+      },
+      "threshold": 0.44
+    },
+    "gb": {
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.02,
+        "n_estimators": 200
+      },
+      "threshold": 0.36
+    }
+  },
+  "q5e_plan": "evaluate all six frozen candidates once on the locked test partition: train-only fits (D-20, no refit), frozen thresholds; report Macro-F1, ROC-AUC, PR-AUC and the confusion matrix for each, the selected model named in advance",
+  "input_sha256": {
+    "q2_selected.json": "fea644cf8ba01da3cd14e003b03ffaa07e7b9291ff22395aac5d1d106d73adb0",
+    "q4_selected.json": "700b99675b0c63e925cdac9b8ccd411e1bca3056f8c27d5c6db31303b964afaf",
+    "predictions/q5_val.csv": "bb9b0419bf804a34008061e881df0553e6c73158998a0f3504166a023b3c61fc",
+    "tables/q5a_candidates_full.csv": "65c60d0e017651b8381ac62cfee532374b8ef2c44e6e11c4035196236ac9fc22",
+    "tables/q5a_cost.csv": "398fa279850d8029ba285d22c27bea63f76ddf0a9277cab49a772df5dd344a5c",
+    "q5b_summary.json": "0810089ddb0b6930cc18b9b05aab0e31845e01fbee4c4b3e23dd52925d94b16a",
+    "tables/q5b_robustness_full.csv": "2d4673a2de432b952be163aa11ceb3e0f9936a310ba8c1c1db08fbddc31e91d6"
+  }
+}

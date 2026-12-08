@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Final Q3 evaluation. The six configurations were frozen on the 5 grouped training folds (Q3b; q3\_selected.json, SHA-256 1c6609e64b8a\ldots) and refitted on the 29,018 training vehicles; validation (9,725 vehicles, Q3e) and the untouched test partition (9,711 vehicles, 279 make + baseModel groups), each scored once. MAE and RMSE in MPG; CV: mean $\pm$ SD over folds. The winner was fixed by CV RMSE before the test evaluation. Test vehicles with a category level not seen in training: make 185, VClass 1 (make and VClass go to the `infrequent' column).}
+\label{tab:q3f_test_metrics}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & \makecell[b]{CV \\ MAE} & \makecell[b]{CV \\ RMSE} & \makecell[b]{CV \\ $R^2$} & \makecell[b]{Validation \\ MAE} & \makecell[b]{Validation \\ RMSE} & \makecell[b]{Validation \\ $R^2$} & \makecell[b]{Test \\ MAE} & \makecell[b]{Test \\ RMSE} & \makecell[b]{Test \\ $R^2$} \\
+\midrule
+Dummy (mean) & 4.209 $\pm$ 0.518 & 5.572 $\pm$ 0.866 & $-$0.032 $\pm$ 0.032 & 4.018 & 5.475 & $-$0.002 & 4.233 & 5.598 & $-$0.031 \\
+OLS & 1.753 $\pm$ 0.111 & 2.503 $\pm$ 0.337 & 0.791 $\pm$ 0.011 & 1.673 & 2.386 & 0.810 & 1.737 & 2.361 & 0.817 \\
+Ridge & 1.741 $\pm$ 0.116 & 2.500 $\pm$ 0.351 & 0.792 $\pm$ 0.011 & 1.662 & 2.389 & 0.809 & 1.723 & 2.355 & 0.818 \\
+Lasso & 1.744 $\pm$ 0.117 & 2.500 $\pm$ 0.354 & 0.792 $\pm$ 0.010 & 1.670 & 2.390 & 0.809 & 1.724 & 2.350 & 0.818 \\
+Decision tree & 1.495 $\pm$ 0.170 & 2.138 $\pm$ 0.259 & 0.845 $\pm$ 0.024 & 1.396 & 1.972 & 0.870 & 1.526 & 2.216 & 0.838 \\
+Random forest (winner) & 1.169 $\pm$ 0.142 & 1.740 $\pm$ 0.241 & 0.898 $\pm$ 0.012 & 1.154 & 1.702 & 0.903 & 1.173 & 1.770 & 0.897 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

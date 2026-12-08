@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{EPA column audit: all 84 raw columns in decision groups (48,454 in-scope vehicles, D-49). Max $|$Spearman $r|$: largest absolute Spearman correlation of a numeric column of the group with comb08 on the training partition (values $-1$ and 0, the file's codes for `not available', excluded; for youSaveSpend 0 is a real value). Per-column details: q3a\_audit\_columns.csv.}
+\label{tab:q3a_audit_grouped}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm}r>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.7cm}r>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+Group & n & Columns & Decision & \makecell[b]{Max \textbar{}Spearman r\textbar{} \\ (train)} & Reason \\
+\midrule
+Target & 1 & comb08 & target & -- & Combined city/highway fuel economy (MPG), EPA label value (D-48). \\
+Predictor sources & 12 & year, displ, cylinders, trany, tCharger, sCharger, atvType, fuelType1, VClass, drive, startStop, make & used (15 features) & -- & Vehicle design known before the fuel-economy test; engineered row-wise into the D-51 features (see the feature table). atvType also defines the scope (D-49). \\
+Same test & 15 & city08, city08U, highway08, highway08U, comb08U, UCity, UHighway, cityA08, cityA08U, highwayA08, highwayA08U, combA08, combA08U, UCityA, UHighwayA & excluded (leakage) & 0.998 & Other results of the same EPA test: comb08 is the 55/45 harmonic mean of city and highway MPG; U* are unadjusted, *U unrounded, *A08 alternative-fuel (E85) results. \\
+Derived from MPG & 13 & barrels08, barrelsA08, co2, co2A, co2TailpipeGpm, co2TailpipeAGpm, fuelCost08, fuelCostA08, youSaveSpend, feScore, ghgScore, ghgScoreA, guzzler & excluded (leakage) & 0.995 & Deterministic functions of fuel economy: CO2 = fuel carbon / MPG, barrels and fuel cost = distance / MPG, EPA scores and the gas-guzzler tax are MPG bands. \\
+Electric / second fuel & 26 & charge120, charge240, charge240b, c240Dscr, c240bDscr, cityCD, cityE, cityUF, combE, combinedCD, combinedUF, highwayCD, highwayE, highwayUF, range, rangeCity, rangeCityA, rangeHwy, rangeHwyA, rangeA, evMotor, phevBlended, phevCity, phevHwy, phevComb, fuelType2 & excluded & -- & Plug-in and EV fields, empty in scope (charge240 non-zero in 4 rows). Non-empty only fuelType2 = E85 and rangeA (E85 range, MPG-derived) for FFVs (captured by is\_ffv) and evMotor (hybrid battery free text; captured by is\_hybrid). \\
+Interior volumes & 6 & pv2, pv4, hpv, lv2, lv4, hlv & excluded & 0.366 & Passenger / luggage volume; 0 = not measured for 66--89 \% of in-scope rows (structural for pickups, vans and SUVs), so the value mostly encodes the vehicle type. \\
+Free text / group key & 4 & eng\_dscr, trans\_dscr, model, baseModel & excluded & -- & eng\_dscr and trans\_dscr: free-text codes (many levels, partly redundant with the features); model / baseModel: group key of the split only (D-52). \\
+Metadata & 6 & id, engId, createdOn, modifiedOn, mfrCode, mpgData & excluded & 0.256 & Record identifiers and database timestamps; no vehicle property. \\
+Redundant & 1 & fuelType & excluded & -- & Combination of fuelType1 and fuelType2 (e.g. 'Gasoline or E85'); both are covered. \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

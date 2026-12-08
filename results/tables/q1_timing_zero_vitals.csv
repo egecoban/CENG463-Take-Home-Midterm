@@ -1,0 +1,9 @@
+Quantity,Value
+training rows,5463
+"rows with a zero vital sign (meanbp, hrt or resp = 0)",64
+"in-hospital death rate, rows with a zero vital",0.609375
+"in-hospital death rate, all other rows",0.2550472309686979
+zero-vital rows: died at slos = 3 (earliest),22
+zero-vital rows: died within slos $\leq$ 5,27
+all training deaths,1416
+all training deaths at slos = 3,96

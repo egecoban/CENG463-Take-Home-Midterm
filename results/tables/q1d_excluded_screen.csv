@@ -1,0 +1,22 @@
+column,reason_excluded,single_feature_oof_auc,missing_indicator_auc,above_0.80
+d.time,follow-up time (post-outcome),0.9686130585674817,,True
+sfdm2,other outcome (month-2 disability),0.9234202917973696,0.597212624542976,True
+surv2m,model survival estimate (maintainer),0.8308805155245079,,True
+avtisst,TISS days 3-25 (post-T0),0.8263032077887087,0.5030703848425073,True
+dnr,"DNR order, mostly after T0 (maintainer)",0.8096202599679752,0.5000701503101272,True
+surv6m,model survival estimate (maintainer),0.8005055184910633,,True
+aps,score from earlier model (maintainer),0.7855191786061797,,False
+sps,score from earlier model (maintainer),0.7691102881537415,,False
+prg2m,physician estimate (maintainer),0.7675161136309382,0.52525751445934,False
+prg6m,physician estimate (maintainer),0.7388816993546171,0.5257867828439564,False
+death,other outcome (death by 1994),0.7137370012522354,,False
+dzclass,deterministic function of dzgroup,0.7075152620550341,,False
+charges,whole-stay charges (post-T0),0.6721733787600217,0.5007619684805233,False
+totcst,whole-stay cost (post-T0),0.6523993674605866,0.5086481197622847,False
+totmcst,whole-stay micro-cost (post-T0),0.6018600825889024,0.5315205236773002,False
+adlsc,pre-imputed by data providers,0.5978755624240039,,False
+edu,interview; timing pattern (F-12),0.5739017811896654,0.5545439601630001,False
+dnrday,"day of DNR order, mostly after T0",0.5672187426272373,0.5000701503101272,False
+adls,surrogate interview; timing pattern (F-12),0.5283698673356423,0.5181631717153949,False
+slos,days entry->discharge (post-outcome),0.52330019865451,,False
+income,interview; timing pattern (F-12),0.5228020791016292,0.5349369484824499,False

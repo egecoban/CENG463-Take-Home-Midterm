@@ -1,0 +1,7 @@
+Profile,Weights,rule,total_winner,runner_up,margin,ranking,minmax,rank,"rule, ROC-AUC robustness (diagnostic)"
+Baseline,0.35 / 0.25 / 0.2 / 0.1 / 0.1,tree,0.7116903855311764,rf,0.03740529769596601,DT > RF > GB > LR > AdaBoost > CatNB,tree,tree,rf
+Performance-first,0.6 / 0.15 / 0.1 / 0.075 / 0.075,rf,0.8050014183216921,gb,0.03819314999915191,RF > GB > AdaBoost > LR > DT > CatNB,rf,rf,rf
+Interpretability-first,0.25 / 0.15 / 0.45 / 0.05 / 0.1,tree,0.7970216972451748,lr,0.15904374381807118,DT > LR > RF > GB > AdaBoost > CatNB,tree,tree,lr
+Robustness-first,0.25 / 0.5 / 0.1 / 0.075 / 0.075,tree,0.7935717050684511,gb,0.09592203003842892,DT > GB > RF > AdaBoost > LR > CatNB,tree,tree,rf
+Cost-first,0.25 / 0.15 / 0.1 / 0.4 / 0.1,tree,0.7487218067710435,lr,0.07461083960262149,DT > LR > RF > GB > CatNB > AdaBoost,tree,tree,lr
+Equal,0.2 / 0.2 / 0.2 / 0.2 / 0.2,tree,0.8155374078651085,lr,0.18363709598453715,DT > LR > RF > GB > CatNB > AdaBoost,tree,tree,lr

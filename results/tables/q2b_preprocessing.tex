@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Controlled preprocessing and representation choices (training partition, OOF): best configuration within each combination. Log: log(1 + x) of the six columns with $|$skewness$|$ $>$ 2 (bili, crea, wblc, glucose, hday, scoma). Gaussian NB always uses median imputation; categorical NB bins the raw values (log is irrelevant for quantile bins).}
+\label{tab:q2b_preprocessing}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Imputation & Log of skewed & Configs & \makecell[b]{Best OOF \\ Macro-F1} & \makecell[b]{OOF \\ ROC-AUC} & \makecell[b]{OOF \\ PR-AUC} \\
+\midrule
+Logistic regression & median & no & 22 & 0.728 & 0.831 & 0.632 \\
+Logistic regression & median & yes & 22 & 0.723 & 0.825 & 0.606 \\
+Logistic regression & normal & no & 22 & 0.728 & 0.831 & 0.632 \\
+Logistic regression & normal & yes & 22 & 0.723 & 0.825 & 0.606 \\
+\midrule
+k-NN & median & no & 16 & 0.707 & 0.799 & 0.602 \\
+k-NN & median & yes & 16 & 0.718 & 0.809 & 0.604 \\
+k-NN & normal & no & 16 & 0.710 & 0.798 & 0.585 \\
+k-NN & normal & yes & 16 & 0.720 & 0.807 & 0.595 \\
+\midrule
+Gaussian NB & median & no & 5 & 0.703 & 0.799 & 0.569 \\
+Gaussian NB & median & yes & 5 & 0.698 & 0.790 & 0.552 \\
+\midrule
+Categorical NB (binned) & none (missing = own bin) & no & 30 & 0.701 & 0.801 & 0.567 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

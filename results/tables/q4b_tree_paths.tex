@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Every root-to-leaf path of the small interpretable tree (entropy, max depth 3, min leaf 40), fitted on the 5,463 training patients (base rate 25.9\%); counts are training patients in the leaf. Prediction at the tree's OOF threshold 0.40. Missing lab values are imputed with the training median before the split (the missing indicator is a separate column). CV of this tree (same folds): OOF Macro-F1 0.700, ROC-AUC 0.789.}
+\label{tab:q4b_tree_paths}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{9.2cm}rrrl}
+\toprule
+Leaf & Path from the root & Patients & Deaths & Death rate & Prediction \\
+\midrule
+L1 & adlp missing $\wedge$ scoma $>$ 31.5 $\wedge$ scoma $>$ 75 & 289 & 229 & 79.2\% & death \\
+L2 & adlp missing $\wedge$ scoma $>$ 31.5 $\wedge$ scoma $\leq$ 75 & 617 & 325 & 52.7\% & death \\
+L3 & adlp missing $\wedge$ scoma $\leq$ 31.5 $\wedge$ hday $>$ 2.5 & 896 & 388 & 43.3\% & death \\
+L4 & adlp recorded $\wedge$ hday $>$ 4.5 $\wedge$ meanbp $\leq$ 74 & 72 & 19 & 26.4\% & survival \\
+L5 & adlp missing $\wedge$ scoma $\leq$ 31.5 $\wedge$ hday $\leq$ 2.5 & 1,614 & 358 & 22.2\% & survival \\
+L6 & adlp recorded $\wedge$ hday $>$ 4.5 $\wedge$ meanbp $>$ 74 & 90 & 9 & 10.0\% & survival \\
+L7 & adlp recorded $\wedge$ hday $\leq$ 4.5 $\wedge$ adlp $>$ 2.5 & 315 & 31 & 9.8\% & survival \\
+L8 & adlp recorded $\wedge$ hday $\leq$ 4.5 $\wedge$ adlp $\leq$ 2.5 & 1,570 & 57 & 3.6\% & survival \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

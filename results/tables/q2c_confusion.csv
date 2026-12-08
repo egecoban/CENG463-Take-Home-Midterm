@@ -1,0 +1,10 @@
+Model,Threshold,"TN_survived, predicted survived","FP_survived, predicted died","FN_died, predicted survived","TP_died, predicted died"
+Dummy (majority),0.50,1349,0,472,0
+Logistic regression,0.42 (tuned),1197,152,212,260
+Logistic regression,0.50,1246,103,268,204
+k-NN,0.33 (tuned),1173,176,227,245
+k-NN,0.50,1333,16,410,62
+Categorical NB (binned),0.50 (tuned),1076,273,164,308
+Categorical NB (binned),0.50,1076,273,164,308
+Gaussian NB,0.59 (tuned),1138,211,200,272
+Gaussian NB,0.50,1112,237,181,291

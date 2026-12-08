@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Tuning on the training partition (stored 5 folds, pipeline refitted in every fold). Selected configuration per model: highest out-of-fold (OOF) Macro-F1 at the configuration's own threshold (chosen on the same OOF predictions, so slightly optimistic; equal for all models). Fold Macro-F1: mean $\pm$ SD over the 5 folds at that threshold. The dummy uses 0.5.}
+\label{tab:q2b_tuning_summary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr>{\raggedright\arraybackslash}p{4.6cm}rrrrrr}
+\toprule
+Model & Configs & Selected configuration & Threshold & \makecell[b]{OOF \\ Macro-F1} & \makecell[b]{Fold \\ Macro-F1} & \makecell[b]{OOF \\ Macro-F1 \\ at 0.5} & \makecell[b]{OOF \\ ROC-AUC} & \makecell[b]{OOF \\ PR-AUC} \\
+\midrule
+Dummy (majority) & 1 & always predicts the majority class & 0.50 & 0.426 & 0.426 $\pm$ 0.000 & 0.426 & 0.500 & 0.259 \\
+Logistic regression & 88 & C = 1, no class weights, normal-value imputation, no log & 0.42 & 0.728 & 0.728 $\pm$ 0.022 & 0.705 & 0.831 & 0.632 \\
+k-NN & 64 & k = 75, uniform weights, normal-value imputation, log of skewed columns & 0.33 & 0.720 & 0.720 $\pm$ 0.017 & 0.552 & 0.807 & 0.595 \\
+Categorical NB (binned) & 30 & 8 quantile bins, alpha = 5 & 0.50 & 0.701 & 0.701 $\pm$ 0.011 & 0.701 & 0.801 & 0.567 \\
+Gaussian NB & 10 & var\_smoothing = 0.1, no log & 0.59 & 0.703 & 0.703 $\pm$ 0.020 & 0.699 & 0.799 & 0.569 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

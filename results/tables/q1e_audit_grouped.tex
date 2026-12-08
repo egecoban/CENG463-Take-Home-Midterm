@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Dataset audit of SUPPORT2 (9,105 patients, 48 columns), grouped. Missing \%: range over the columns of the group (all rows, before the value rules). The first six groups (25 predictors) form the main feature set; the remaining groups are excluded. Per-column details in the appendix.}
+\label{tab:q1e_audit_grouped}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm}r>{\raggedright\arraybackslash}p{3.2cm}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}}
+\toprule
+Group & n & Columns & Missing (\%) & Issues found & Action \\
+\midrule
+Day-3 labs & 9 & pafi, alb, bili, crea, bun, wblc, urine, glucose, ph & 0.7--53.4 & alb $>$ 7 (3 rows) and glucose $<$ 10 (6) physically impossible & impossible values $\rightarrow$ missing; impute + missing indicator \\
+Patient ADL (day 3) & 1 & adlp & 62.0 & missingness informative (train: death rate 38\,\% if missing vs 6\,\% if observed) & keep; impute + missing indicator \\
+Vital signs & 3 & meanbp, hrt, resp & $<$0.1 & zeros (meanbp 51, hrt 83, resp 65), partly recorded around death & zero $\rightarrow$ missing; impute, no indicator \\
+Other day-3 physiology & 3 & temp, sod, scoma & $<$0.1 & none & impute (median) \\
+Baseline and history & 5 & age, num.co, hday, diabetes, dementia & 0.0 & hday right-skewed (skewness 5.9) & keep \\
+Categorical & 4 & sex, race, ca, dzgroup & 0.0--0.5 & race and sex are sensitive attributes & one-hot; race missing $\rightarrow$ most frequent \\
+\midrule
+Post-T0 stay data & 7 & slos, charges, totcst, totmcst, avtisst, dnr, dnrday & 0.0--38.2 & not known at day 3; negative cost (totmcst min $-$102.72) & drop \\
+Model / physician scores & 6 & aps, sps, surv2m, surv6m, prg2m, prg6m & $<$0.1--18.1 & derived from earlier prognostic models or estimates & drop \\
+Other outcomes & 3 & death, d.time, sfdm2 & 0.0--15.4 & outcome information & drop \\
+Interview variables & 3 & adls, edu, income & 17.9--32.8 & missingness tied to early death (timing evidence) & drop \\
+Redundant / derived & 2 & adlsc, dzclass & 0.0 & pre-imputed by the data providers; deterministic function of dzgroup & drop \\
+Identifier and target & 2 & id, hospdead & 0.0 & 0 duplicate rows (0 ignoring id); 25.9\,\% positive & id dropped; hospdead = target \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

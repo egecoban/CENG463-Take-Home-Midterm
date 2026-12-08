@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Validation residuals by vehicle type, model year, unseen make and predicted value of the random forest (residual = actual $-$ predicted, MPG). Mean residual $>$ 0: fuel economy underestimated on average. Each block between rules (vehicle type, model year, predicted value) partitions the validation set; the unseen-make row is a separate subset.}
+\label{tab:q3e_residual_groups}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}rrrrrr}
+\toprule
+Subgroup & n & \makecell[b]{Random forest \\ mean resid.} & \makecell[b]{Random forest \\ RMSE} & \makecell[b]{Lasso \\ mean resid.} & \makecell[b]{Lasso \\ RMSE} & \makecell[b]{Actual \\ mean} \\
+\midrule
+All validation vehicles & 9,725 & 0.194 & 1.702 & 0.039 & 2.390 & 21.096 \\
+\midrule
+Hybrid & 345 & 0.893 & 3.892 & 1.844 & 7.045 & 31.716 \\
+Diesel & 291 & 0.587 & 1.911 & 0.319 & 2.728 & 24.024 \\
+FFV & 220 & 0.086 & 0.945 & 0.062 & 1.174 & 19.732 \\
+CVT gasoline (not hybrid / FFV) & 163 & 0.771 & 3.280 & 0.188 & 2.784 & 29.564 \\
+Conventional gasoline, not CVT & 8,706 & 0.145 & 1.513 & -0.046 & 1.997 & 20.454 \\
+\midrule
+Model year < 1995 & 2,475 & 0.031 & 1.606 & -0.141 & 2.172 & 19.368 \\
+Model year 1995--2009 & 3,146 & 0.054 & 1.176 & -0.310 & 1.755 & 19.347 \\
+Model year $\geq$ 2010 & 4,104 & 0.400 & 2.062 & 0.414 & 2.887 & 23.480 \\
+\midrule
+Make not seen in training & 61 & -1.662 & 3.358 & -1.326 & 2.897 & 18.508 \\
+\midrule
+Predicted $<$ 15 MPG & 863 & 0.024 & 1.186 & 0.270 & 1.485 & 13.431 \\
+Predicted 15--20 MPG & 3,565 & 0.184 & 1.331 & -0.282 & 1.732 & 17.762 \\
+Predicted 20--25 MPG & 3,538 & 0.006 & 1.384 & -0.720 & 1.983 & 22.216 \\
+Predicted 25--30 MPG & 1,352 & 0.597 & 2.289 & 1.385 & 2.733 & 27.474 \\
+Predicted $\geq$ 30 MPG & 407 & 0.941 & 4.083 & 4.476 & 6.824 & 35.634 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

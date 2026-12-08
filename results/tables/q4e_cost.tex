@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Wall-clock cost on arm64 (10 logical cores), Python 3.14.10: fit = preprocessing + model on the 5,463 training patients, median of 5 runs (range in the next column); predict = predict\_proba on the 1,821 validation patients, median of 20 runs. Single core (n\_jobs = 1) for every model; the random forest also with all cores (n\_jobs = $-1$; the only model here whose fitting parallelises over members).}
+\label{tab:q4e_cost}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.2cm}rrrrr}
+\toprule
+Model & Configuration & \makecell[b]{Fit \\ s (1 core)} & \makecell[b]{Fit \\ range s} & \makecell[b]{Predict \\ ms (1 core)} & \makecell[b]{Fit \\ s (all cores)} & \makecell[b]{Predict \\ ms (all cores)} \\
+\midrule
+Decision tree & entropy, max depth 8, min leaf 10, ccp alpha 0.002 & 0.027 & 0.026--0.027 & 2.347 & -- & -- \\
+Random forest & 100 trees, max depth unlimited, max features sqrt, min leaf 5 & 0.344 & 0.343--0.345 & 12.869 & 0.088 & 15.627 \\
+AdaBoost & 750 trees of depth 2, learning rate 0.1 & 4.400 & 4.392--4.530 & 49.123 & -- & -- \\
+Gradient boosting & 200 trees of depth 4, learning rate 0.02 & 2.127 & 2.126--2.129 & 5.689 & -- & -- \\
+Logistic regression (Q2) & frozen Q2 model & 0.016 & 0.016--0.017 & 3.239 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

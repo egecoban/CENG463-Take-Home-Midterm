@@ -1,0 +1,19 @@
+Model,Complexity,Size,Training_RMSE,CV-validation_RMSE,Gap_(CV $-$ train),Training_$R^2$,CV-validation_$R^2$
+Decision tree,max_depth = 1,2 leaves,4.219 $\pm$ 0.164,4.223 $\pm$ 0.643,0.004,0.429,0.406
+Decision tree,max_depth = 2,4 leaves,3.584 $\pm$ 0.145,3.708 $\pm$ 0.581,0.124,0.588,0.540
+Decision tree,max_depth = 4,16 leaves,2.757 $\pm$ 0.094,2.948 $\pm$ 0.387,0.192,0.756,0.709
+Decision tree,max_depth = 6,63 leaves,2.213 $\pm$ 0.108,2.537 $\pm$ 0.316,0.324,0.843,0.784
+Decision tree,max_depth = 8,219 leaves,1.803 $\pm$ 0.067,2.378 $\pm$ 0.347,0.574,0.896,0.811
+Decision tree,max_depth = 10,587 leaves,1.497 $\pm$ 0.054,2.290 $\pm$ 0.319,0.793,0.928,0.824
+Decision tree,max_depth = 12,"1,252 leaves",1.242 $\pm$ 0.052,2.234 $\pm$ 0.256,0.993,0.950,0.832
+Decision tree,max_depth = 15,"2,799 leaves",0.945 $\pm$ 0.045,2.226 $\pm$ 0.226,1.280,0.971,0.833
+Decision tree,max_depth = 20,"5,582 leaves",0.644 $\pm$ 0.019,2.265 $\pm$ 0.249,1.620,0.987,0.827
+Decision tree,max_depth = 25,"7,250 leaves",0.522 $\pm$ 0.031,2.228 $\pm$ 0.244,1.705,0.991,0.832
+Decision tree,max_depth = 30,"7,989 leaves",0.489 $\pm$ 0.035,2.235 $\pm$ 0.254,1.746,0.992,0.831
+Decision tree,max_depth = unlimited,"8,204 leaves",0.484 $\pm$ 0.034,2.244 $\pm$ 0.227,1.761,0.992,0.829
+Polynomial OLS,degree = 1,98 columns,2.293 $\pm$ 0.088,2.503 $\pm$ 0.337,0.210,0.831,0.791
+Polynomial OLS,degree = 2,108 columns,2.096 $\pm$ 0.078,2.294 $\pm$ 0.297,0.198,0.859,0.824
+Polynomial OLS,degree = 3,128 columns,1.955 $\pm$ 0.067,2.222 $\pm$ 0.263,0.268,0.877,0.829
+Polynomial OLS,degree = 4,163 columns,1.865 $\pm$ 0.071,2.203 $\pm$ 0.243,0.338,0.888,0.831
+Polynomial OLS,degree = 5,219 columns,1.808 $\pm$ 0.070,2.255 $\pm$ 0.283,0.447,0.895,0.818
+Polynomial OLS,degree = 6,303 columns,1.761 $\pm$ 0.067,8.194 $\pm$ 7.511,6.433,0.900,$-$3.899

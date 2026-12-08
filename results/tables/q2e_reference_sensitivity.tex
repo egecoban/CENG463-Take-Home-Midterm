@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the error attribution to its reference patient (212 false negatives, 152 false positives). FN insufficient push: deaths that would be missed even without any group pushing towards survival (upward push below the gap between the reference and the threshold). The counts and drivers shift with the reference, so the attribution is read together with the reference-free profiles.}
+\label{tab:q2e_reference_sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrll}
+\toprule
+Reference patient & \makecell[b]{P(death) \\ of reference} & \makecell[b]{FN \\ insufficient push (n)} & \makecell[b]{FN top driver \\ (others)} & FP top driver \\
+\midrule
+training mean (used) & 0.177 & 103 & coma score (35) & ADL (53) \\
+training median & 0.233 & 126 & age / comorb. / hday (25) & coma score (87) \\
+mean survivor (train) & 0.117 & 139 & age / comorb. / hday (22) & ADL (57) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,14 @@
+{
+  "design_rank": {
+    "none": {
+      "columns": 107,
+      "rank": 101,
+      "condition_number": 6120132385039688.0
+    },
+    "first": {
+      "columns": 101,
+      "rank": 101,
+      "condition_number": 23.537623346285983
+    }
+  }
+}

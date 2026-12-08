@@ -1,0 +1,13 @@
+criterion,baseline_weight,grid_step,weight_from,weight_to,selected,exact_switch_from_previous
+performance,0.35,0.005,0.0,0.375,tree,
+performance,0.35,0.005,0.38,1.0,rf,0.37958852866604825
+robustness,0.25,0.005,0.0,0.1,lr,
+robustness,0.25,0.005,0.105,0.145,rf,0.10197790290707522
+robustness,0.25,0.005,0.15,1.0,tree,0.14869679875567532
+interpretability,0.2,0.005,0.0,0.155,rf,
+interpretability,0.2,0.005,0.16,1.0,tree,0.15800665082126092
+cost,0.1,0.005,0.0,0.02,rf,
+cost,0.1,0.005,0.025,0.77,tree,0.02001793754210296
+cost,0.1,0.005,0.775,1.0,catnb,0.7710569957839731
+complexity,0.1,0.005,0.0,0.0,rf,
+complexity,0.1,0.005,0.005,1.0,tree,0.0002805207054123346

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q3 candidates (frozen on the training folds): 5-fold grouped CV on the training partition (mean $\pm$ SD over folds), training error of the final fit on all 29,018 training vehicles, and one evaluation on the 9,725 validation vehicles. MAE and RMSE in MPG. Reference: noise floor of identical predictor rows $\approx$ 1.00 MPG, i.e.\ $R^2 \leq$ about 0.968 (Q3a).}
+\label{tab:q3e_metrics}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{2.9cm}rrrrrrr}
+\toprule
+Model & Configuration & \makecell[b]{CV \\ MAE} & \makecell[b]{CV \\ RMSE} & \makecell[b]{CV \\ $R^2$} & \makecell[b]{Training \\ RMSE} & \makecell[b]{Validation \\ MAE} & \makecell[b]{Validation \\ RMSE} & \makecell[b]{Validation \\ $R^2$} \\
+\midrule
+Dummy (mean) & -- & 4.209 $\pm$ 0.518 & 5.572 $\pm$ 0.866 & -0.032 $\pm$ 0.032 & 5.591 & 4.018 & 5.475 & -0.002 \\
+OLS & -- & 1.753 $\pm$ 0.111 & 2.503 $\pm$ 0.337 & 0.791 $\pm$ 0.011 & 2.312 & 1.673 & 2.386 & 0.810 \\
+Ridge & alpha = 562.341 & 1.741 $\pm$ 0.116 & 2.500 $\pm$ 0.351 & 0.792 $\pm$ 0.011 & 2.315 & 1.662 & 2.389 & 0.809 \\
+Lasso & alpha = 0.01 & 1.744 $\pm$ 0.117 & 2.500 $\pm$ 0.354 & 0.792 $\pm$ 0.010 & 2.316 & 1.670 & 2.390 & 0.809 \\
+Decision tree & max\_depth = 20, min\_samples\_leaf = 20 & 1.495 $\pm$ 0.170 & 2.138 $\pm$ 0.259 & 0.845 $\pm$ 0.024 & 1.300 & 1.396 & 1.972 & 0.870 \\
+Random forest & max\_depth = none, min\_samples\_leaf = 1, max\_features = 0.33 & 1.169 $\pm$ 0.142 & 1.740 $\pm$ 0.241 & 0.898 $\pm$ 0.012 & 0.531 & 1.154 & 1.702 & 0.903 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{MDI (training fit) vs permutation importance (validation) over the 25 raw features: Spearman rank agreement with the drop in Macro-F1 (frozen threshold) and in ROC-AUC, the five most important features under each, and the three features whose MDI rank is furthest above their permutation rank (among features with MDI $>$ 0 and a gap of at least one rank; rank 1 = most important, ties share the best rank; permutation rank by ROC-AUC drop). Noise column: MDI share and rank of a pure N(0, 1) column appended in a refit of the same configuration (27 features: 25 raw + continuous and binary noise); a noise column has no real importance.}
+\label{tab:q4e_mdi_vs_permutation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}rr}
+\toprule
+Model & \makecell[b]{Spearman \\ MDI vs perm F1} & \makecell[b]{Spearman \\ MDI vs perm AUC} & Top-5 MDI & Top-5 permutation & \makecell[b]{Most MDI-inflated \\ (MDI rank $\rightarrow$ perm rank)} & \makecell[b]{Noise column \\ MDI share (rank of 27)} & \makecell[b]{Val \\ ROC-AUC} \\
+\midrule
+Decision tree & 0.704 & 0.864 & adlp, scoma, hday, dzgroup, hrt & adlp, scoma, dzgroup, hday, hrt & glucose (9 $\rightarrow$ 25), meanbp (8 $\rightarrow$ 9), hday (3 $\rightarrow$ 4) & 0 (not used) & 0.828 \\
+Random forest & 0.702 & 0.800 & scoma, adlp, dzgroup, hday, age & adlp, scoma, dzgroup, hday, age & wblc (8 $\rightarrow$ 18), temp (12 $\rightarrow$ 21), sod (17 $\rightarrow$ 25) & 0.037 (12) & 0.853 \\
+AdaBoost & 0.766 & 0.692 & adlp, bun, dzgroup, meanbp, scoma & adlp, dzgroup, scoma, hday, age & wblc (7 $\rightarrow$ 24), pafi (12 $\rightarrow$ 25), alb (6 $\rightarrow$ 13) & 0.009 (16) & 0.845 \\
+Gradient boosting & 0.893 & 0.913 & scoma, adlp, hday, dzgroup, bili & adlp, scoma, dzgroup, hday, age & urine (16 $\rightarrow$ 25), alb (9 $\rightarrow$ 14), pafi (10 $\rightarrow$ 13) & 0.011 (17) & 0.849 \\
+Unpruned tree & 0.586 & 0.538 & adlp, scoma, wblc, hrt, temp & adlp, scoma, hday, dzgroup, age & hrt (4 $\rightarrow$ 19), alb (9 $\rightarrow$ 20), wblc (3 $\rightarrow$ 14) & 0.061 (4) & 0.660 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

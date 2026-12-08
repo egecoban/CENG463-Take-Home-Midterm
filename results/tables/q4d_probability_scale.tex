@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Scale of the boosted probabilities (pooled OOF; selected depth and learning rate, and AdaBoost with stumps at rate 0.1 for comparison; read off after the given number of rounds). P1 / median / P99: percentiles of the predicted death probability (base rate 25.9\%); share above 0.5: fraction predicted `death' by a fixed 0.5 cut. A Macro-F1 of 0.426 at 0.5 is the all-survived prediction.}
+\label{tab:q4d_probability_scale}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Model & Base & Rounds & P1 & Median & P99 & \makecell[b]{Share \\ above 0.5} & ROC-AUC & \makecell[b]{Own \\ threshold} & \makecell[b]{Macro-F1 \\ own threshold} & \makecell[b]{Macro-F1 \\ at 0.5} \\
+\midrule
+AdaBoost & depth 2, rate 0.1 & 10 & 0.119 & 0.119 & 0.794 & 0.104 & 0.777 & 0.19 & 0.710 & 0.630 \\
+AdaBoost & depth 2, rate 0.1 & 50 & 0.119 & 0.267 & 0.724 & 0.117 & 0.819 & 0.34 & 0.719 & 0.654 \\
+AdaBoost & depth 2, rate 0.1 & 200 & 0.150 & 0.326 & 0.690 & 0.149 & 0.829 & 0.41 & 0.726 & 0.688 \\
+AdaBoost & depth 2, rate 0.1 & 1,000 & 0.220 & 0.378 & 0.646 & 0.164 & 0.832 & 0.44 & 0.727 & 0.694 \\
+\midrule
+AdaBoost & depth 1, rate 0.1 & 10 & 0.119 & 0.194 & 0.319 & 0.000 & 0.743 & 0.20 & 0.630 & 0.426 \\
+AdaBoost & depth 1, rate 0.1 & 50 & 0.119 & 0.298 & 0.595 & 0.066 & 0.801 & 0.34 & 0.705 & 0.573 \\
+AdaBoost & depth 1, rate 0.1 & 200 & 0.162 & 0.336 & 0.624 & 0.102 & 0.819 & 0.39 & 0.715 & 0.637 \\
+AdaBoost & depth 1, rate 0.1 & 1,000 & 0.243 & 0.396 & 0.623 & 0.147 & 0.829 & 0.44 & 0.723 & 0.685 \\
+\midrule
+Gradient boosting & depth 4, rate 0.02 & 10 & 0.219 & 0.250 & 0.368 & 0.000 & 0.800 & 0.27 & 0.704 & 0.426 \\
+Gradient boosting & depth 4, rate 0.02 & 50 & 0.120 & 0.225 & 0.628 & 0.072 & 0.817 & 0.31 & 0.714 & 0.593 \\
+Gradient boosting & depth 4, rate 0.02 & 200 & 0.039 & 0.190 & 0.830 & 0.160 & 0.832 & 0.36 & 0.734 & 0.698 \\
+Gradient boosting & depth 4, rate 0.02 & 1,000 & 0.012 & 0.153 & 0.935 & 0.192 & 0.832 & 0.35 & 0.732 & 0.709 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

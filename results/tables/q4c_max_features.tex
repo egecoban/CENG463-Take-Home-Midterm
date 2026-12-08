@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Random forest, effect of max\_features at the selected depth (unlimited), min leaf 5 and 100 trees (5 stored folds; 49 encoded columns). $\bar\rho_{pred}$, $\bar\rho_{err}$: mean pairwise correlation of two member trees' held-out probabilities and errors ($p - y$). ROC-AUC and Brier score: held-out, mean over folds (single tree: mean over the member trees). Exact decomposition: single-tree Brier = ensemble Brier + diversity (mean variance of the member predictions), so the diversity is the error that averaging removes. Pairwise error product: mean over tree pairs of mean$_i$ $(p_{a,i} - y_i)(p_{b,i} - y_i)$; exactly, ensemble Brier = single-tree Brier / $B$ + $(1 - 1/B)$ $\times$ pairwise error product, so with many trees the ensemble error is the error the trees share. $\bar\rho_{err}$ is approximately this shared part divided by each tree's own error variance (the errors have mean $\approx$ 0). Train-fold ROC-AUC: in-sample on the fitting folds; OOF Macro-F1 at the configuration's own threshold (Q4a).}
+\label{tab:q4c_max_features}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Max features & \makecell[b]{Columns \\ per split} & $\bar\rho_{pred}$ & $\bar\rho_{err}$ & \makecell[b]{Single-tree \\ ROC-AUC} & \makecell[b]{Ensemble \\ ROC-AUC} & \makecell[b]{Single-tree \\ Brier} & Diversity & \makecell[b]{Pairwise \\ error product} & \makecell[b]{Ensemble \\ Brier} & \makecell[b]{Train-fold \\ ROC-AUC} & \makecell[b]{OOF \\ Macro-F1} \\
+\midrule
+sqrt (selected) & 7 & 0.383 & 0.669 & 0.708 & 0.837 & 0.205 & 0.067 & 0.1369 & 0.138 & 0.977 & 0.736 \\
+log2 & 5 & 0.367 & 0.680 & 0.706 & 0.839 & 0.202 & 0.064 & 0.1371 & 0.138 & 0.973 & 0.732 \\
+0.3 & 14 & 0.402 & 0.655 & 0.709 & 0.835 & 0.209 & 0.071 & 0.1366 & 0.137 & 0.982 & 0.731 \\
+0.5 & 24 & 0.409 & 0.650 & 0.707 & 0.832 & 0.212 & 0.073 & 0.1375 & 0.138 & 0.985 & 0.728 \\
+1.0 (bagging) & 49 & 0.409 & 0.644 & 0.701 & 0.827 & 0.217 & 0.077 & 0.1394 & 0.140 & 0.988 & 0.723 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

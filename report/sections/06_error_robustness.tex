@@ -1,0 +1,227 @@
+\section{Error analysis, robustness, uncertainty, and limitations}\label{sec:errors}
+
+\subsection{Classification errors (Q2e)}\label{sec:errors-q2}
+\restable{q2e_error_rates}
+\restable{q2e_error_drivers}
+\restable{q2e_error_profiles}
+\restable{q2e_reference_sensitivity}
+\resfigure{q2e_probability_by_class}{Validation predicted probability by true class for the finalised
+  Q2 candidate (logistic regression, threshold 0.42).}
+% The ten most confident errors are listed in the appendix (\cref{tab:q2e_error_cases}, landscape).
+On validation ($n = 1{,}821$), the finalised Q2 logistic regression (threshold 0.42) commits 152
+false positives (FPs) and 212 false negatives (FNs) alongside 260 true positives (TPs) and 1,197 true
+negatives (TNs; \cref{tab:q2c_confusion,tab:q2e_error_drivers}). Because \texttt{missing\_adlp}
+carries the largest model weight (+1.80), 411 of 412 death predictions---all 152 FPs (100.0\,\%) and
+259 of 260 TPs (99.6\,\%)---have an unrecorded day-3 patient activities-of-daily-living (ADL) score (\cref{tab:q2e_error_profiles}). Among
+the 727 patients with recorded ADL (5.0\,\% mortality), the model almost never predicts death,
+yielding a false-positive rate (FPR) of 0.000 and a false-negative rate (FNR) of 0.972 (\cref{tab:q2e_error_rates}). Error modes also invert across
+disease groups (\cref{tab:q2e_error_rates}): low-mortality chronic and cancer groups suffer extreme
+missed-death rates (FNR 0.800--1.000 in Lung Cancer, CHF, COPD, and Colon Cancer), whereas
+high-mortality Coma (FPR 0.614) and MOSF w/Malig (0.393) concentrate false alarms. Because
+predictions hinge so heavily on \texttt{missing\_adlp}, these error patterns inherit the
+indirect-timing caveat from \cref{sec:availability} (\cref{sec:limitations}).
+
+False positives arise mostly from accumulated acute-severity signals: only 18.4\,\% of FPs have a
+single dominant driver (share $\geq 0.50$, overall median 0.38). Among the six input groups that
+drive any FP, median FP shares stay between 0.34 and 0.47, while missing-lab indicators and
+\texttt{sex}/\texttt{race} drive none (\cref{tab:q2e_error_drivers}). Reference-free raw profiles
+(\cref{tab:q2e_error_profiles}) confirm that compared with TNs, FPs combine unrecorded ADL
+(100.0\,\% vs.\ 42.3\,\%, standardised mean difference, SMD, +1.65), elevated coma scores (median 37 vs.\ 0, +1.50), lower albumin
+(2.55 vs.\ 3.00~g/dL, $-0.80$), and sepsis or coma diagnoses (+0.66, +0.58). All 10 most confident
+FPs ($P(\text{death}) = 0.78\text{--}0.95$; \cref{tab:q2e_error_cases}) share unrecorded ADL, coma
+scores of 26--100, and high-risk diagnoses (sepsis, coma, or MOSF w/Malig). Two of them additionally
+carry an extreme right-tail value that the linear model extrapolates: \texttt{hday = 148}
+($p = 0.95$) and \texttt{bili = 38.1} ($p = 0.78$). Descriptive post-T0 length of stay (never used as
+a feature) shows a 27-day median stay for FPs versus 10 days for TNs, consistent with prolonged, severe
+hospital courses.
+
+Most false negatives are moderate-risk rather than confident misses
+(\cref{fig:q2e_probability_by_class,tab:q2e_error_rates}): 145 of 212 FNs (68.4\,\%) fall in
+$0.20 \leq p < 0.42$ (where actual mortality is 35.5\,\%), 43 in 0.10--0.20, and only 24 below 0.10.
+Logit attribution for FNs is reference-sensitive because the training-mean baseline sits below 0.42
+($p_{\text{ref}} = 0.177$): 103 of 212 FNs lack enough upward push to cross 0.42, and alternative
+baselines shift both counts (103--139) and top drivers (\cref{tab:q2e_reference_sensitivity}).
+Reference-free profiles (\cref{tab:q2e_error_profiles}) confirm that FNs present more mildly than TPs
+on day 3, with median \texttt{scoma} 0 vs.\ 39 (SMD $-1.27$), fewer unrecorded ADLs (83.5\,\% vs.\
+99.6\,\%, $-0.61$), higher albumin (+0.44), and earlier study entry (\texttt{hday} 1.5 vs.\ 4.0,
+$-0.41$). All 10 most confident FNs ($p = 0.01\text{--}0.04$; \cref{tab:q2e_error_cases}) have
+recorded ADL, \texttt{scoma = 0}, mostly chronic or cancer diagnoses (8 of 10), and deaths after
+12--103 days (FN median stay 13 vs.\ 9 days for TPs).
+
+% Local \emergencystretch: one line would otherwise overflow the margin by 14 pt; it
+% changes line breaking only.
+{\emergencystretch=3em
+Three concrete refinements, tunable strictly on training CV without touching test labels, could
+address these errors (none was tested here). First, adding interactions between \texttt{missing\_adlp}, \texttt{dzgroup},
+and physiology---or adopting tree ensembles (\cref{sec:results-q4})---could allow abnormal vitals and labs
+to flag risk within recorded-ADL and chronic-disease subgroups. Second, replacing linear tails on
+skewed continuous features (\texttt{hday}, \texttt{bili}) with restricted splines or fold-fitted
+upper-quantile clipping could curb extreme logit extrapolation on long-stay survivors without applying the
+blanket \texttt{log1p} transform that slightly lowered LR's OOF Macro-F1 in \cref{sec:tuning}. Third, because 68.4\,\% of missed
+deaths lie in $0.20 \leq p < 0.42$, selecting a cost-weighted threshold on training OOF predictions
+can raise death sensitivity whenever missed deaths outweigh false alarms clinically.\par}
+
+\subsection{Regression residuals (Q3e)}\label{sec:errors-q3}
+\restable{q3e_large_residuals}
+\restable{q3e_residual_groups}
+Examining the heavy-tailed validation errors noted in \cref{sec:results-q3} (residual = actual $-$
+predicted MPG), 7.4\,\% of random forest residuals exceed 3~MPG, versus 13.7\,\% for Lasso. Errors
+above 5~MPG occur on 180 validation vehicles (\cref{tab:q3e_large_residuals}), spread across 32
+\texttt{make + baseModel} groups in the full residual records. Because the 10 largest individual
+errors all belong to Kia Niro trims, \cref{tab:q3e_large_residuals} lists the worst vehicle per
+\texttt{make + baseModel} group; none shares an exact 15-predictor match with any training vehicle.
+Four of the 10 worst groups are underestimated hybrids, led by the 2026 Kia Niro FE (53.0 vs.\
+39.5~MPG, residual +13.5; Lasso +21.0; 21/27 group rows $>$ 5~MPG) and 2023 Kia Sportage Hybrid FWD
+(43.0 vs.\ 33.5, +9.5). Efficiency-tuned sedans such as the 2023 Hyundai Sonata Hybrid Blue (52.0
+vs.\ 44.4~MPG, +7.6; Lasso +17.6) and 2014 Kia Optima Hybrid (37.0 vs.\ 29.8, +7.2) show the same
+under-prediction. Among conventional gasoline cars, random forest underestimates the 2014
+Mitsubishi Mirage CVT (39.0 vs.\ 30.3~MPG, +8.7; 21/129 rows $>$ 5~MPG) and 2014
+Mazda 3 4-Door (32.0 vs.\ 24.8, +7.2; Mazda 6, +7.0). Conversely, older designs are overestimated,
+including the 1988 Yugo GV (24.0 vs.\ 33.0~MPG, $-9.0$; 5/5 rows $>$ 5~MPG), 1984 Nissan Pickup Cab
+Chassis (13.0 vs.\ 19.9, $-6.9$), and 1990 Subaru Justy (30.0 vs.\ 36.9, $-6.9$).
+
+{\emergencystretch=3em Subgroup breakdowns confirm strong heteroscedasticity and upper-tail under-prediction
+(\cref{tab:q3e_residual_groups}): random forest RMSE climbs from 1.186~MPG when predicted MPG $<$ 15
+to 4.083~MPG when predicted $\geq 30$ (mean residual +0.941~MPG; Lasso +4.476~MPG, RMSE 6.824).
+Errors concentrate in hybrids ($n = 345$, RF RMSE 3.892~MPG, mean +0.893), non-hybrid gasoline CVTs
+($n = 163$, 3.280), model years $\geq 2010$ (2.062 vs.\ 1.176 in 1995--2009), and unseen makes
+($n = 61$, mean $-1.662$, RMSE 3.358). Two mechanisms plausibly explain these patterns: first, the 15 public
+predictors omit kerb weight, aerodynamics, and powertrain sub-technologies separating eco-tuned
+hybrids or high-compression engines from standard trims of equal displacement. Second, grouped
+splitting forces leaf-averaging trees to regress extreme unseen vehicle families toward interior
+training values, suggesting that modelling $\log(\texttt{comb08})$ (\cref{sec:audit-epa}) and adding
+weight or hybrid-architecture covariates could compress upper-tail errors.\par}
+
+\subsection{Robustness to missing measurements (Q5b)}\label{sec:robustness}
+\restable{q5b_robustness}
+\resfigure{q5b_robustness}{Robustness study on validation (MCAR masking of the 15 day-3 physiological
+  columns, 20 copies per level, the same copies for every model): (a) Macro-F1, (b) ROC-AUC,
+  (c) predicted-positive rate at the frozen thresholds.}
+Under MCAR masking of the 15 day-3 physiological columns on validation (20 shared copies per
+non-zero severity), fixed-threshold Macro-F1 degrades across all six frozen candidates, but at sharply
+different rates (\cref{tab:q5b_robustness,fig:q5b_robustness}). The pruned decision tree is by far the
+most stable on Macro-F1, edging from 0.719 clean to 0.693 at 75\,\% masking (10--75\,\% mean 0.707,
+1.7\,\% relative drop) and topping all 20 copies at 50\,\% and 75\,\%. The three tree ensembles
+degrade moderately---gradient boosting (mean 0.684, 7.4\,\% drop), random forest (0.675, 8.6\,\%),
+and AdaBoost (0.666, 9.5\,\%)---whereas \texttt{CategoricalNB} (0.614, 13.3\,\% drop; 0.480 at
+75\,\%) and logistic regression (0.606, 16.8\,\% drop; 0.487 at 75\,\%) fall steeply.
+
+Comparing panels (a)--(c) of \cref{fig:q5b_robustness} shows that most of this Macro-F1 loss is a
+frozen-threshold operating-point shift rather than a collapse in ranking. Even at 75\,\% masking,
+ROC-AUC drops by only $\sim$0.03--0.04 across five models: RF (0.853 to 0.819), GB (0.849 to 0.820),
+AdaBoost (0.845 to 0.815), LR (0.849 to 0.813), and DT (0.828 to 0.796). By contrast,
+\texttt{CategoricalNB} stays flat (0.812 to 0.813). Replacing abnormal physiology with benign median
+or normal imputations plausibly removes high-risk signal, while injecting MCAR missingness can falsely trigger
+lab-missingness pathways that marked milder survivors during training ($\mathrm{RR} \leq 1.03$;
+\cref{sec:availability}). Predicted death rates at the frozen thresholds consequently collapse at
+75\,\% masking---from 0.226 to 0.024 for LR, 0.319 to 0.021 for \texttt{CategoricalNB}, and
+0.260--0.290 to 0.074--0.096 for the ensembles---starving death recall. \texttt{CategoricalNB}'s
+flat ROC-AUC plausibly reflects masking dampening its double-counting of correlated labs under
+conditional independence, while missingness bins preserve coarse rank order.
+
+The decision tree's Macro-F1 stability (positive rate 0.301 to 0.245 at 75\,\%) is structural:
+72.5\,\% of its training MDI comes from \texttt{adlp}, \texttt{hday}, \texttt{dzgroup}, and
+\texttt{age} (\cref{sec:results-q4,tab:q4e_mdi}), which physiological masking never touches. On
+corrupted ROC-AUC, however, the decision tree degrades in parallel with the ensembles, falling to the
+lowest 75\,\%-masked ROC-AUC of all six candidates (0.796; 10--75\,\% mean 0.812, ahead only of
+\texttt{CategoricalNB}'s 0.811). Adding +25\,\% MCAR masking to \texttt{adlp} atop the 25\,\% level
+(unscored diagnostic) confirms scenario specificity: the decision tree then suffers the largest
+Macro-F1 loss ($-0.0079$ vs.\ $-0.0014$ to $-0.0041$ for the others), a key caveat for
+\cref{sec:mcda}.
+
+\subsection{Uncertainty of model differences (Q5c)}\label{sec:uncertainty}
+\restable{q5c_bootstrap}
+\restable{q5c_model_ci}
+\resfigure{q5c_bootstrap}{Paired bootstrap differences (95\,\% percentile intervals): validation
+  (primary) and training OOF (secondary).}
+Single-model 95\,\% validation Macro-F1 intervals are wide at $n = 1{,}821$ (roughly $\pm 0.023$) and
+therefore overlap across all six candidates (e.g., RF $[0.715, 0.761]$ vs.\ LR $[0.704, 0.751]$ and
+DT $[0.696, 0.742]$; \cref{tab:q5c_model_ci}). Because the candidates err on many of the same
+patients, comparing these overlapping intervals overstates the uncertainty of pairwise differences
+(\cref{sec:results-q5a}). Scoring both models on identical patient resamples ($B = 10{,}000$) removes
+much of this shared difficulty. Across the same resamples, RF and LR Macro-F1 scores correlate at 0.70,
+nearly halving the difference SD from 0.017 (unpaired) to 0.009 (Boot.\ SD in
+\cref{tab:q5c_bootstrap}). On the primary validation $\text{RF} - \text{LR}$ comparison, point
+estimates favour RF on Macro-F1 (+0.0105), ROC-AUC (+0.0032), and PR-AUC (+0.0259;
+\cref{fig:q5c_bootstrap}). Yet all three 95\,\% percentile intervals include zero: Macro-F1
+$[-0.0074, +0.0290]$ (BCa $[-0.0073, +0.0289]$), ROC-AUC $[-0.0056, +0.0121]$, and PR-AUC
+$[-0.0012, +0.0512]$, whose basic interval $[+0.0006, +0.0531]$ barely excludes zero.
+$\text{RF} - \text{GB}$ is centred near zero on every metric (+0.0002 Macro-F1,
+$[-0.0144, +0.0136]$; $\text{Share} > 0 = 0.506$), showing no detectable difference between the two
+ensembles; the interval rules out Macro-F1 differences larger than about $\pm 0.014$. Against the decision tree, validation intervals exclude zero clearly on ROC-AUC (+0.0249,
+$[+0.0134, +0.0365]$) and PR-AUC (+0.0834, $[+0.0560, +0.1102]$). The $\text{RF} - \text{DT}$
+Macro-F1 gain (+0.0192) is borderline: the percentile interval $[-0.0002, +0.0384]$ barely includes
+zero, whereas BCa $[+0.0004, +0.0386]$ barely excludes it. Secondary OOF intervals ($n = 5{,}463$)
+are narrower, excluding zero for all three $\text{RF} - \text{DT}$ metrics and marginally for ROC-AUC
+in $\text{RF} - \text{LR}$ and $\text{RF} - \text{GB}$. They carry two separate caveats: OOF Macro-F1
+is mildly optimistic because thresholds were chosen on the same OOF predictions, and pooled ROC-AUC
+and PR-AUC mix probabilities from five different fold models.
+
+For these fixed training fits on the SUPPORT2 distribution, the validation intervals permit
+concluding that random forest ranks patients genuinely better than the single tree (by 0.013--0.037
+ROC-AUC and 0.056--0.110 PR-AUC). They also show that random forest and gradient boosting are
+indistinguishable at this resolution (Macro-F1 differences beyond about $\pm 0.014$ are ruled out), and rule out large
+$\text{RF} - \text{LR}$ Macro-F1 differences beyond $-0.007$ to $+0.029$. Conversely, an interval
+spanning zero does not permit concluding exact equality: $[-0.0074, +0.0290]$ neither establishes RF
+superiority over LR at the 95\,\% level nor proves zero true difference. Resampling validation
+patients also conditions on fixed training fits and frozen thresholds, so the intervals do not
+capture variance from drawing new training data, re-tuning hyperparameters, or re-estimating
+thresholds. Finally, $\text{Share} > 0$ (0.874 for $\text{RF} - \text{LR}$ Macro-F1) is neither a
+$p$-value nor a Bayesian posterior probability, the nine validation intervals lack multiplicity
+correction, and within-cohort resampling cannot bound temporal or cross-hospital drift
+(\cref{sec:limitations}).
+
+\subsection{Limitations and threats to validity}\label{sec:limitations}
+\begin{itemize}
+  \item \textbf{External validity, historical drift, and dataset grouping.} SUPPORT2 merges Phase~I
+    (1989--1991) and Phase~II (1992--1994, introducing a communication intervention~\cite{support1995jama}) across five
+    U.S.\ medical centres without phase or hospital identifiers (\cref{sec:audit-support2}).
+    Stratified validation and test partitions therefore assess only within-study generalisation,
+    leaving cross-centre shift, Phase~I/II shift, and three decades of ICU clinical evolution
+    untestable (\cref{sec:failure-modes,sec:split-support2}). On EPA, \texttt{fueleconomy.gov}
+    updates its live archive over time, so reproducibility depends on our SHA-256-pinned snapshot
+    (\cref{sec:environment}). Grouped splitting by \texttt{make + baseModel} tests unseen vehicle
+    families rather than future model years (all partitions span 1984--2027), while 13.0--13.8\,\%
+    of validation and test rows share identical 15-predictor vectors with training sister trims
+    (\cref{tab:q3a_noise_floor}), slightly favouring memorising trees above the $\sim$1.00~MPG
+    duplicate-row floor (\cref{sec:audit-epa}).
+  \item \textbf{Prediction-time (\texttt{T0}) boundary, peri-mortem physiology, and indirect
+    \texttt{adlp} timing.} In SUPPORT2, the exact day-counting convention at the minimum stay
+    \texttt{slos = 3} (96 training deaths) is undocumented (\cref{sec:availability}). Converting
+    zero vital signs to missing without indicators removes overt peri-mortem zeros, yet subtler
+    day-3 physiological deterioration near imminent death cannot be separated from baseline
+    severity. Chart-abstracted comorbidities (\texttt{num.co}, \texttt{diabetes},
+    \texttt{dementia}) also lack abstraction timestamps, though their near-chance single-feature
+    AUCs (0.491--0.543; \cref{tab:q1c_leakage_screen}) suggest any leakage impact is small. Retaining
+    \texttt{adlp} rested on indirect covariate-adjusted missingness residuals rather than raw
+    interview timestamps (\cref{sec:availability}). Because \texttt{missing\_adlp} dominates both
+    logistic regression (+1.80 weight, 411/412 death predictions; \cref{sec:errors-q2}) and
+    pruned-tree splits (51.4\,\% MDI, 52.6\,\% for \texttt{adlp} overall; \cref{sec:results-q4}),
+    predictions depend heavily on documentation workflow. Our 24-feature conservative check with
+    logistic regression (0.804 vs.\ 0.830 CV ROC-AUC; \cref{sec:leakage-demo}) bounds potential
+    residual \texttt{adlp} leakage at $\leq 0.026$ AUC for the linear model (an upper bound, since
+    this is the whole \texttt{adlp} contribution, signal included). On a common validation
+    permutation scale (\cref{tab:q4e_permutation}), the pruned decision tree (0.083 Macro-F1 drop)
+    and AdaBoost (0.087) rely more heavily on \texttt{adlp} than logistic regression (0.064),
+    whereas random forest (0.060) and gradient boosting (0.049) rely less.
+  \item \textbf{Sensitive attributes and fairness.} Baseline \texttt{sex} and \texttt{race} were
+    retained after timing-based exclusion of \texttt{edu} and \texttt{income}
+    (\cref{sec:audit-support2}). Neither is the main driver of any logistic-regression FP or FN,
+    and their mean logit shifts round to at most 0.01 in magnitude (\cref{tab:q2e_error_drivers}).
+    Their validation permutation importance is also negligible ($\leq 0.004$ Macro-F1 drop;
+    \cref{tab:q4e_permutation}). Nevertheless, no subgroup calibration or fairness constraints were
+    enforced, so clinical deployment would require explicit subgroup fairness auditing.
+  \item \textbf{Statistical resolution, frozen thresholds, and multi-criteria selection.} Choosing
+    configurations and thresholds on the same OOF vector adds slight selection optimism
+    (\cref{sec:tuning}), and frozen OOF thresholds are never recalibrated under missingness-induced
+    probability shift (\cref{sec:robustness}). The validation and test partitions each hold only
+    1,821 patients (472 deaths), so single-model Macro-F1 CIs span about $\pm 0.023$
+    (\cref{sec:uncertainty}). Gaps of $\leq 0.003$ Macro-F1 among the three tree ensembles
+    therefore remain below sampling resolution. Finally, multi-criteria selection (\cref{sec:mcda})
+    relies on min-max scaling over only six models, subjective interpretability and simplicity
+    rubrics, a performance formula fixed after validation scores were visible, and a
+    scenario-specific MCAR robustness metric (\cref{sec:robustness}). Reusing validation for
+    criterion scoring and bootstrap comparisons means the selected candidate's validation scores
+    are not unbiased, leaving the single locked test pass (\cref{sec:test-support2}) as the sole
+    unbiased performance check.
+\end{itemize}

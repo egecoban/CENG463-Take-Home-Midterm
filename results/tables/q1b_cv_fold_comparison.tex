@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{5-fold assignment inside the training partition (n = 5,463): largest per-fold class-rate $|$deviation$|$ (pp) over 1,000 repetitions; last row: the single fold assignment stored with the split.}
+\label{tab:q1b_cv_fold_comparison}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+scheme & mean & p95 & max \\
+\midrule
+StratifiedKFold & 0.064 & 0.064 & 0.064 \\
+random KFold & 1.793 & 3.138 & 4.730 \\
+stored fixed folds (seed 463) & 0.064 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

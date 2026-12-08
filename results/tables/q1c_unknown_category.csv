@@ -1,0 +1,5 @@
+injection,expected,rows,check_passed,output_columns,predictions_finite,mean_abs_change_in_p,max_abs_change_in_p
+dzgroup = unseen value,all dzgroup dummies 0,25,True,49.0,True,0.05973035021583756,0.24158744331894666
+race = unseen value,all race dummies 0,25,True,49.0,True,0.010280265120575317,0.024310068629067372
+age = NaN (never missing in train),"training median, no indicator",25,True,49.0,True,0.022785552470377602,0.07796065440054079
+"dzgroup/race unseen, handle_unknown='error'",transform fails,50,True,,,,

@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Edge check (diagnostic, not selectable): values beyond the grid border for a selected hyper-parameter that lies on that border; other settings as selected.}
+\label{tab:q4a_edge_check}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllrrrr}
+\toprule
+Model & Parameter & Selected value & Value beyond grid & \makecell[b]{OOF \\ Macro-F1} & Threshold & \makecell[b]{OOF \\ PR-AUC} & \makecell[b]{Selected \\ OOF Macro-F1} \\
+\midrule
+AdaBoost & max\_depth & 2 & 3 & 0.7297 & 0.44 & 0.6403 & 0.7277 \\
+Gradient boosting & max\_depth & 4 & 5 & 0.7324 & 0.36 & 0.6333 & 0.7342 \\
+Gradient boosting & max\_depth & 4 & 6 & 0.7275 & 0.40 & 0.6233 & 0.7342 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

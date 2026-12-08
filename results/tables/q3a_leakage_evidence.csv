@@ -1,0 +1,11 @@
+Column,Relation to comb08,Train_rows,Spearman_r
+city08,city MPG of the same test,29018,0.9863340654269669
+highway08,highway MPG of the same test,29018,0.9698257404447435
+UCity,unadjusted city MPG,29015,0.987218583293914
+comb08U,unrounded comb08,11070,0.9983827537613268
+combA08,combined MPG on E85 (FFVs),998,0.9700875717563353
+co2TailpipeGpm,tailpipe CO2 = fuel carbon / MPG,29018,-0.9946625153021925
+barrels08,annual barrels = distance / MPG,29018,-0.992616116926844
+fuelCost08,"annual fuel cost (distance / MPG, times price)",29018,-0.8772116192032994
+youSaveSpend,5-year cost vs. an average car,29018,0.8772116192032994
+feScore,EPA fuel-economy score (1--10 MPG bands),9688,0.9450834022718535

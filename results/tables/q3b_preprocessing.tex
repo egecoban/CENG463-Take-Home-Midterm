@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q3b preprocessing per model family; every step is fitted on the fitting rows only (inside each training fold in CV). Unseen make / VClass levels go to the merged `infrequent' column; unseen levels of fuelType1, drive, trans\_type and startStop are encoded as all zeros. trans\_type is imputed with the fitting-row mode before encoding (0 missing values in training, 2 in the whole scope). OLS and Ridge / Lasso differ only in the reference level: without it, the OLS design matrix with intercept is rank-deficient (rank 101 of 107 columns on the training partition; with the first level dropped: rank 101 of 101), while the penalty makes Ridge / Lasso well-posed without dropping a level.}
+\label{tab:q3b_preprocessing}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.6cm}l>{\raggedright\arraybackslash}p{2.0cm}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Model & Continuous (4) & Binary (5) & make, VClass & Other categoricals (4) & Reference level & Scaling \\
+\midrule
+Dummy (mean) & median imputation & as is & one-hot, $<$ 50 rows merged & one-hot & -- & none (ignores X) \\
+OLS & median imputation & as is & one-hot, $<$ 50 rows merged & one-hot & first level dropped (full rank) & all columns standardised \\
+Ridge, Lasso & median imputation & as is & one-hot, $<$ 50 rows merged & one-hot & none (symmetric penalty) & all columns standardised \\
+Decision tree, random forest & median imputation & as is & one-hot, $<$ 50 rows merged & one-hot & none & none (split invariant) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

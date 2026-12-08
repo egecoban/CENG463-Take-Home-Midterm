@@ -1,0 +1,9 @@
+Model,Configuration,Selected,Probability_range,Threshold_0.01 grid,Macro-F1_0.01 grid,Threshold_0.001 grid,Macro-F1_0.001 grid,Gain
+AdaBoost,"750 trees of depth 2, learning rate 0.1",True,0.160--0.760,0.44,0.7276885311321735,0.441,0.7279440082818178,0.0002554771496443564
+AdaBoost,"500 trees of depth 2, learning rate 0.2",False,0.180--0.748,0.44,0.727490664323307,0.439,0.7282048974749056,0.0007142331515985756
+AdaBoost,"750 trees of depth 2, learning rate 0.2",False,0.202--0.734,0.45,0.7273817176547976,0.451,0.7280609155265644,0.0006791978717667346
+AdaBoost,"300 trees of depth 2, learning rate 0.2",False,0.159--0.762,0.43,0.7270750575938825,0.428,0.7281115623506929,0.0010365047568103858
+AdaBoost,"500 trees of depth 2, learning rate 0.1",False,0.145--0.768,0.42,0.7269505138688077,0.423,0.728154327931456,0.0012038140626482452
+Decision tree,"entropy, max depth 8, min leaf 10, ccp alpha 0.002",True,0.000--1.000,0.40,0.7105102550012525,0.404,0.7105102550012525,0.0
+Random forest,"100 trees, max depth unlimited, max features sqrt, min leaf 5",True,0.000--0.880,0.39,0.7362439861958757,0.390,0.7362439861958757,0.0
+Gradient boosting,"200 trees of depth 4, learning rate 0.02",True,0.029--0.936,0.36,0.7342289888731296,0.359,0.7345718989851977,0.0003429101120681066

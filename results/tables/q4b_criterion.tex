@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Decision tree: best configuration per split criterion (training OOF, Q4a grid of 660 configurations per criterion). Leaves: mean number of leaves of the 5 fold trees. Fold Macro-F1: mean $\pm$ SD over folds at the configuration's OOF threshold.}
+\label{tab:q4b_criterion}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Criterion & Row & Max depth & Min leaf & ccp alpha & Leaves & \makecell[b]{OOF \\ Macro-F1} & \makecell[b]{Fold \\ Macro-F1} & \makecell[b]{OOF \\ ROC-AUC} & \makecell[b]{OOF \\ PR-AUC} & \makecell[b]{Train-fold \\ ROC-AUC} \\
+\midrule
+entropy & best overall & 8 & 10 & 0.002 & 25.6 & 0.711 & 0.710 $\pm$ 0.019 & 0.801 & 0.569 & 0.839 \\
+entropy & best unpruned (ccp alpha 0) & 6 & 40 & 0 & 33.8 & 0.703 & 0.703 $\pm$ 0.024 & 0.801 & 0.574 & 0.840 \\
+\midrule
+gini & best overall & 5 & 40 & 0.002 & 8.4 & 0.705 & 0.704 $\pm$ 0.018 & 0.797 & 0.562 & 0.806 \\
+gini & best unpruned (ccp alpha 0) & 4 & 20 & 0 & 14.8 & 0.702 & 0.701 $\pm$ 0.016 & 0.791 & 0.554 & 0.810 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

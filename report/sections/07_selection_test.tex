@@ -1,0 +1,128 @@
+\section{Final model-selection rationale and test-set evaluation}\label{sec:selection}
+
+\subsection{Multi-criteria selection (Q5d)}\label{sec:mcda}
+\restable{q5d_criteria}
+\restable{q5d_profiles}
+\resfigure{q5d_selection}{Multi-criteria selection: (a) weighted contribution of each criterion under the
+  baseline weights; (b) share of 5,000 Dirichlet(1) weight vectors won by each model under three
+  normalisations.}
+Under the locked baseline weights (0.35 / 0.25 / 0.20 / 0.10 / 0.10), the pruned decision tree
+(entropy, \texttt{max\_depth} $=$ 8, \texttt{min\_samples\_leaf} $=$ 10, \texttt{ccp\_alpha} $=$
+0.002, threshold 0.40; \cref{sec:results-q4}) wins pre-test selection with total score 0.712
+(\cref{tab:q5d_criteria,fig:q5d_selection}). Random forest places second at 0.674 (margin 0.037),
+followed by gradient boosting (0.633), logistic regression (0.561), AdaBoost (0.526), and
+\texttt{CategoricalNB} (0.307). Although the decision tree ranks fifth on validation performance
+(0.216 vs.\ 1.000 for RF and 0.970 for GB), it scores 1.000 on robustness (0.707 mean corrupted
+Macro-F1), interpretability, and simplicity, plus 0.862 on cost (0.027~s fit, 2.3~ms predict).
+
+The baseline weights reflect acute-care clinical priorities: validation performance carries the
+largest share (0.35, splitting Macro-F1 and PR-AUC equally), followed by missing-data robustness
+(0.25) and bedside interpretability (0.20), while runtime cost (0.10) and implementation simplicity
+(0.10) remain secondary. Rubric scores (1--5) follow concrete structural differences
+(\cref{tab:q5d_criteria}). On interpretability, the pruned tree (17 leaves, depth 7, using 12 of 49
+encoded columns on the full training fit) scores 5.0 because every prediction is a readable rule
+path. Logistic regression scores 4.0 (additive log-odds across 49 encoded columns) and
+\texttt{CategoricalNB} 3.5 (binned log-likelihood tables under conditional independence), whereas
+100--750-tree ensembles (2.0 RF, 1.5 GB and AdaBoost) require post-hoc summaries. Simplicity likewise
+favours a single unscaled tree (5.0) and standard scaled linear pipeline (4.5) over custom quantile
+binning (3.5), a 100-tree random forest (3.5), and sequentially coupled boosting ensembles (2.5). As
+noted in \cref{sec:methods-q5}, the weights, rubrics, and selected candidate were SHA-256 locked
+before test access, though the performance formula was fixed after validation scores were
+visible---mirroring our pre-set tuning metrics rather than a blind choice.
+
+Sensitivity checks show broad profile stability alongside sharp boundary fragility
+(\cref{tab:q5d_profiles,fig:q5d_selection}). The decision tree wins five of six weight profiles
+(margins 0.037--0.184), yielding only Performance-first (0.60 performance weight) to random forest
+(margin 0.038 over GB). All-min-max and rank normalisations reproduce every profile winner
+(\cref{tab:q5d_profiles}) and yield similar Dirichlet(1) shares in panel (b) of
+\cref{fig:q5d_selection}. The frozen rule selects DT in 78.7\,\% of draws (RF 11.8\,\%, LR 8.4\,\%;
+\cref{tab:q5d_profiles}), rising to 81.9\,\% under rank and 82.5\,\% under all-min-max scaling
+(\cref{fig:q5d_selection}). Even so, the baseline decision is genuinely borderline for four reasons.
+First, one-at-a-time sweeps (\texttt{q5d\_one\_at\_a\_time.csv}) flip the winner to RF if
+performance exceeds 0.380 (+0.030 over baseline), interpretability drops below 0.158, robustness
+below 0.149 (LR below 0.102), or simplicity hits 0 (RF ahead by $\sim$0.0001). Cost weight flips DT
+to RF below 0.020 and to \texttt{CategoricalNB} above 0.771, while zeroing both rubric weights hands
+the win to gradient boosting (0.815 vs.\ RF 0.803). Second, replacing fixed-threshold Macro-F1
+robustness with corrupted ROC-AUC (outside-rule diagnostic; \cref{tab:q5d_profiles}) flips Baseline
+and Robustness-first to RF (joining Performance-first) and hands Interpretability-first, Cost-first,
+and Equal to logistic regression. Under this diagnostic in \texttt{q5d\_dirichlet.csv}, Dirichlet(1)
+win shares swing away from DT (18.7\,\%) toward logistic regression (50.0\,\%) and RF (30.7\,\%).
+Third, min-max scaling over six models stretches narrow spans---turning 0.019 Macro-F1 and 0.083
+PR-AUC gaps between DT and RF into 0.216 vs.\ 1.000 on performance, and 0.606--0.707 corrupted
+Macro-F1 into 0.000--1.000 on robustness (\cref{tab:q5d_criteria}). Fourth, RF ranks patients
+clearly better than DT (\cref{sec:uncertainty}), and DT's MCAR stability is scenario-specific
+(\cref{sec:robustness}). Respecting our pre-test lock, we keep the decision tree selected and
+evaluate all six frozen candidates once on test (\cref{sec:test-support2}) to measure the empirical
+cost of this trade-off.
+
+\subsection{Final SUPPORT2 test evaluation (Q5e)}\label{sec:test-support2}
+\restable{q5e_test_metrics}
+\restable{q5e_test_confusion}
+\resfigure{q5e_test_comparison}{CV (mean $\pm$ SD), validation and one-shot test scores of the six frozen
+  candidates; test intervals are 95\,\% patient bootstrap intervals. Shaded: the model selected
+  before the test was opened.}
+After verifying all three SHA-256 locks and exact validation reproduction (zero unseen category
+levels in test), we evaluated all six train-only frozen candidates once on the untouched test
+partition ($n = 1{,}821$, 472 deaths; \cref{tab:q5e_test_metrics,tab:q5e_test_confusion}). The
+pre-selected pruned decision tree (threshold 0.40) achieves test Macro-F1 0.701, ROC-AUC 0.797,
+PR-AUC 0.558, and accuracy 0.756 (\cref{tab:q5e_test_metrics}). Its 95\,\% test patient-bootstrap
+intervals span $[0.678, 0.724]$ on Macro-F1, $[0.774, 0.819]$ on ROC-AUC, and $[0.512, 0.603]$ on
+PR-AUC (plotted in \cref{fig:q5e_test_comparison}). It detects 298 of 472 test deaths (recall
+0.631, precision 0.525, 270 false positives, 174 false negatives; \cref{tab:q5e_test_confusion}),
+ranking fifth of six on Macro-F1---as on validation---and far above the majority-class dummy (0.426
+Macro-F1, zero deaths detected).
+
+Across all six candidates, test Macro-F1 preserves the validation hierarchy
+(\cref{tab:q5e_test_metrics}). Random forest and gradient boosting tie at the top on Macro-F1 (0.729)
+and accuracy (0.787), and lead on ROC-AUC (0.828 and 0.826, with PR-AUC 0.627 for both). Their
+identical test confusion counts (1,139 / 210 / 177 / 295; \cref{tab:q5e_test_confusion}) reflect
+symmetric patient-level swaps---108 disagreements, 54 each way (34 survivors and 20 deaths)---rather
+than identical predictions. AdaBoost follows closely (0.722 Macro-F1, 0.825 ROC-AUC, 0.627 PR-AUC,
+highest death recall 0.646), ahead of logistic regression on Macro-F1 (0.709, ROC-AUC 0.823).
+Logistic regression nonetheless posts the highest test death precision (0.601, lowest candidate
+recall 0.523) and marginally edges all three ensembles on test PR-AUC (0.628 vs.\ 0.627). The selected decision tree
+(0.701) and \texttt{CategoricalNB} (0.692, 0.786 ROC-AUC, 0.536 PR-AUC) form the lower tier.
+
+All six candidates drop modestly from validation to test---by 0.009 (RF, GB) to 0.019 (LR; 0.018 for
+DT) in Macro-F1 and 0.020--0.031 in ROC-AUC (0.031 for DT; \cref{tab:q5e_test_metrics}). All six
+test Macro-F1 scores still lie within one CV fold SD of their CV means (e.g., DT 0.701 vs.\
+$0.710 \pm 0.019$; RF 0.729 vs.\ $0.736 \pm 0.013$; LR 0.709 vs.\ $0.728 \pm 0.022$;
+\cref{fig:q5e_test_comparison}). Five of six candidates also stay within one CV SD on ROC-AUC and
+PR-AUC, with only \texttt{CategoricalNB} dipping further below CV (0.786 vs.\ $0.801 \pm 0.012$
+ROC-AUC; 0.536 vs.\ $0.569 \pm 0.025$ PR-AUC). The validation-to-test drop therefore most plausibly reflects
+validation being a slightly easier draw (\cref{sec:leakage-demo,sec:results-q5a}) rather than
+overfitting or model breakdown. Frozen OOF thresholds also continue to beat a fixed 0.50 cut-off on
+test for all five candidates tuned away from 0.50, gaining 0.016--0.042 Macro-F1
+(\cref{tab:q5e_test_metrics}). In descriptive
+paired test bootstraps ($B = 10{,}000$, not used for any decision and not multiplicity-adjusted), RF
+exceeds the selected tree on all three metrics (+0.028 Macro-F1 $[+0.010, +0.047]$, +0.031 ROC-AUC
+$[+0.019, +0.043]$, +0.070 PR-AUC $[+0.043, +0.098]$). RF also edges ahead of LR on test Macro-F1
+(+0.020 $[+0.001, +0.039]$, though ROC-AUC and PR-AUC include zero), while RF and GB remain
+indistinguishable (0.000 $[-0.014, +0.014]$). The one-shot test thus confirms the \cref{sec:mcda}
+trade-off: choosing the 17-leaf tree over RF sacrifices roughly 0.028 Macro-F1 and 0.031 ROC-AUC in
+return for full interpretability and fixed-threshold MCAR stability.
+
+\subsection{Final EPA test evaluation (Q3)}\label{sec:test-epa}
+\restable{q3f_test_metrics}
+After verifying the \texttt{q3\_selected.json} lock, we refitted all six frozen EPA models on all
+29,018 training vehicles and scored the untouched test set once (9,711 vehicles, 279 unseen
+\texttt{make + baseModel} groups; \cref{tab:q3f_test_metrics}). Test rows carrying category levels
+absent from training (185 \texttt{make} rows and 1 \texttt{VClass} row) map cleanly to the
+\texttt{infrequent} column. Pre-selected by lowest CV RMSE (1.740~MPG; \cref{sec:results-q3}),
+random forest leads on every test metric---MAE 1.173~MPG, RMSE 1.770~MPG, and $R^2 = 0.897$---preserving
+the family-level hierarchy from CV and validation (\cref{tab:q3f_test_metrics}). The tuned decision
+tree places second (MAE 1.526, RMSE 2.216~MPG, $R^2 = 0.838$), ahead of the virtually tied linear
+models: Lasso (1.724 / 2.350, $R^2 = 0.818$), Ridge (1.723 / 2.355, 0.818), and OLS (1.737 / 2.361,
+0.817). The mean dummy sits at MAE 4.233 and RMSE 5.598~MPG ($R^2 = -0.031$, reflecting the 19.9
+test mean vs.\ 20.8 training mean; \cref{tab:q3a_split_balance,fig:q3a_split_check}).
+
+Every model's test MAE and RMSE fall comfortably within one fold SD of its 5-fold grouped CV mean
+(e.g., RF 1.770 vs.\ $1.740 \pm 0.241$~MPG; tree 2.216 vs.\ $2.138 \pm 0.259$; linear 2.350--2.361
+vs.\ $2.500\text{--}2.503 \pm 0.337\text{--}0.354$; \cref{tab:q3f_test_metrics}). Against
+validation, the decision tree shifts more than random forest (1.972 to 2.216 vs.\ 1.702 to
+1.770~MPG RMSE; $R^2$ 0.870 to 0.838 vs.\ 0.903 to 0.897). This larger jump is consistent with
+validation being a favourable draw below the tree's 2.138 CV mean (both models show similar
+cross-fold SD: 0.259 vs.\ 0.241~MPG). Random forest's test RMSE (1.770~MPG) remains about
+$1.8\times$ the $\sim$1.00~MPG duplicate-row noise floor (\cref{sec:audit-epa}) with a 1.51 RMSE/MAE
+ratio, showing that heavy-tailed errors persist on held-out test data (consistent with
+\cref{sec:errors-q3}).

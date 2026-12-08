@@ -1,0 +1,7 @@
+Model,Search space,n_configs,Selected,CV_RMSE,CV_MAE,CV_$R^2$,Train-fold_RMSE,Conv._warnings (all configs)
+Dummy (mean),--,1,--,5.572 $\pm$ 0.866,4.209235948957423,-0.03163779005172977,5.584197198238821,0
+OLS,--,1,--,2.503 $\pm$ 0.337,1.752649331602098,0.7907827529318772,2.2925646101005976,0
+Ridge,"alpha: 33 values, 0.001 to 1e+05 (log-spaced)",33,alpha = 562.341,2.500 $\pm$ 0.351,1.7410440985796103,0.7915256317527397,2.296735832753017,0
+Lasso,"alpha: 19 values, 0.00032 to 10 (log-spaced); max_iter 20,000",19,alpha = 0.01,2.500 $\pm$ 0.354,1.7436533327768717,0.791612588716725,2.2960216902210733,0
+Decision tree,"max_depth [2, 4, 6, 8, 10, 12, 15, 20, none] x min_samples_leaf [1, 5, 10, 20, 50]",45,"max_depth = 20, min_samples_leaf = 20",2.138 $\pm$ 0.259,1.4951871516049167,0.8452335948689074,1.3320721758301801,0
+Random forest,"300 trees; max_depth [12, 20, none] x min_samples_leaf [1, 5, 20] x max_features [1.0, 0.33, sqrt]",27,"max_depth = none, min_samples_leaf = 1, max_features = 0.33",1.740 $\pm$ 0.241,1.1693505752628366,0.8984499978960185,0.521166930294843,0

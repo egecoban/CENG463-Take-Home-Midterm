@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Injection test on a copy of the validation partition (25 rows per case; logistic regression with default settings except max\_iter = 5000, fitted on the training partition). Change in p: predicted death probability relative to the unmodified rows.}
+\label{tab:q1c_unknown_category}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{3.6cm}p{2.6cm}rrrrrr}
+\toprule
+injection & expected & rows & \makecell[b]{check \\ passed} & \makecell[b]{output \\ columns} & \makecell[b]{predictions \\ finite} & \makecell[b]{mean \\ abs \\ change \\ in \\ p} & \makecell[b]{max \\ abs \\ change \\ in \\ p} \\
+\midrule
+dzgroup = unseen value & all dzgroup dummies 0 & 25 & yes & 49.000 & yes & 0.060 & 0.242 \\
+race = unseen value & all race dummies 0 & 25 & yes & 49.000 & yes & 0.010 & 0.024 \\
+age = NaN (never missing in train) & training median, no indicator & 25 & yes & 49.000 & yes & 0.023 & 0.078 \\
+dzgroup/race unseen, handle\_unknown='error' & transform fails & 50 & yes & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

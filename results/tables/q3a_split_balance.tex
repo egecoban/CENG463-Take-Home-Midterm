@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Grouped split (D-52): partitions and the five training folds. No make + baseModel group occurs in two partitions or two folds. Shares of fold rows refer to all in-scope rows. The comb08 summaries of validation and test are descriptive only (split check); no decision uses them.}
+\label{tab:q3a_split_balance}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Set & Rows & \makecell[b]{Share \\ (\%)} & Groups & Makes & Years & \makecell[b]{Median \\ year} & \makecell[b]{Hybrid \\ (\%)} & \makecell[b]{Diesel \\ (\%)} & \makecell[b]{comb08 \\ mean} & \makecell[b]{comb08 \\ SD} & \makecell[b]{comb08 \\ median} & \makecell[b]{comb08 \\ min--max} \\
+\midrule
+Train & 29,018 & 59.9 & 872 & 108 & 1984--2027 & 2005 & 4.4 & 2.7 & 20.8 & 5.6 & 20.0 & 8--59 \\
+Validation & 9,725 & 20.1 & 303 & 83 & 1984--2027 & 2007 & 3.5 & 3.0 & 21.1 & 5.5 & 20.0 & 7--53 \\
+Test & 9,711 & 20.0 & 279 & 69 & 1984--2027 & 2006 & 3.4 & 2.6 & 19.9 & 5.5 & 19.0 & 8--53 \\
+\midrule
+Train fold 1 & 5,804 & 12.0 & 174 & 66 & 1984--2027 & 2006 & 4.3 & 3.0 & 19.9 & 5.0 & 19.0 & 8--44 \\
+Train fold 2 & 5,804 & 12.0 & 174 & 66 & 1984--2027 & 2009 & 3.9 & 1.5 & 20.5 & 4.6 & 20.0 & 8--40 \\
+Train fold 3 & 5,804 & 12.0 & 175 & 62 & 1984--2027 & 2005 & 5.1 & 4.0 & 20.3 & 5.2 & 20.0 & 8--48 \\
+Train fold 4 & 5,803 & 12.0 & 174 & 63 & 1984--2027 & 2002 & 4.4 & 2.1 & 22.2 & 6.5 & 21.0 & 9--54 \\
+Train fold 5 & 5,803 & 12.0 & 175 & 62 & 1984--2027 & 2005 & 4.4 & 3.0 & 21.2 & 6.1 & 20.0 & 8--59 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

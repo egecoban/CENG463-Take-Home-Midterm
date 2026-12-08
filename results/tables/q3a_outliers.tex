@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Unusual values in the training partition. They are genuine vehicles, not recording errors, so none is removed; their influence is examined in the Q3e residual analysis.}
+\label{tab:q3a_outliers}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{ll r>{\raggedright\arraybackslash}p{4.8cm}l}
+\toprule
+Variable & Rule & \makecell[b]{Train \\ rows} & What they are & Decision \\
+\midrule
+comb08 & $>$ Q3 + 1.5 IQR = 34.5 MPG & 577 & 55 \% hybrids; other: small diesel / gasoline cars & keep (real vehicles) \\
+comb08 & $<$ Q1 $-$ 1.5 IQR = 6.5 MPG & 0 & -- & -- \\
+cylinders & $\geq$ 12 & 496 & exotic / luxury engines & keep \\
+displ & $\geq$ 7 L & 46 & large truck / sports-car engines & keep \\
+gears & $=$ 1 & 2 & direct-drive hybrid (Koenigsegg Regera) & keep (genuine design) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

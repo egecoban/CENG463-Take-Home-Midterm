@@ -1,0 +1,6 @@
+fold,tree_structure_identical,held_rows_different_leaf,of_which_value_at_threshold,nb_max_abs_diff_p_default,nb_max_abs_diff_p_equal_smoothing
+0,True,3,3,4.5e-01,1.9e-07
+1,True,3,3,6.2e-01,8.9e-08
+2,True,4,4,5.8e-01,2.7e-07
+3,True,2,2,1.1e-01,8.8e-08
+4,True,5,5,3.9e-01,5.1e-08

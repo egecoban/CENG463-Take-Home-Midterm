@@ -1,0 +1,6 @@
+Model,Spearman_MDI vs perm F1,Spearman_MDI vs perm AUC,Top-5 MDI,Top-5 permutation,Most MDI-inflated_(MDI rank $\rightarrow$ perm rank),Noise column_MDI share (rank of 27),Val_ROC-AUC
+Decision tree,0.704,0.864,"adlp, scoma, hday, dzgroup, hrt","adlp, scoma, dzgroup, hday, hrt","glucose (9 $\rightarrow$ 25), meanbp (8 $\rightarrow$ 9), hday (3 $\rightarrow$ 4)",0 (not used),0.828
+Random forest,0.702,0.800,"scoma, adlp, dzgroup, hday, age","adlp, scoma, dzgroup, hday, age","wblc (8 $\rightarrow$ 18), temp (12 $\rightarrow$ 21), sod (17 $\rightarrow$ 25)",0.037 (12),0.853
+AdaBoost,0.766,0.692,"adlp, bun, dzgroup, meanbp, scoma","adlp, dzgroup, scoma, hday, age","wblc (7 $\rightarrow$ 24), pafi (12 $\rightarrow$ 25), alb (6 $\rightarrow$ 13)",0.009 (16),0.845
+Gradient boosting,0.893,0.913,"scoma, adlp, hday, dzgroup, bili","adlp, scoma, dzgroup, hday, age","urine (16 $\rightarrow$ 25), alb (9 $\rightarrow$ 14), pafi (10 $\rightarrow$ 13)",0.011 (17),0.849
+Unpruned tree,0.586,0.538,"adlp, scoma, wblc, hrt, temp","adlp, scoma, hday, dzgroup, age","hrt (4 $\rightarrow$ 19), alb (9 $\rightarrow$ 20), wblc (3 $\rightarrow$ 14)",0.061 (4),0.660

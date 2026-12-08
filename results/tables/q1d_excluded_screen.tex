@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Reference screen of the excluded columns (training partition, stored 5 folds, single-feature gradient boosting, same method as the main-set screen). Shows which excluded columns an AUC screen would flag and which it would miss.}
+\label{tab:q1d_excluded_screen}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+column & \makecell[b]{reason \\ excluded} & \makecell[b]{single \\ feature \\ oof \\ auc} & \makecell[b]{missing \\ indicator \\ auc} & \makecell[b]{above \\ 0.80} \\
+\midrule
+d.time & follow-up time (post-outcome) & 0.969 & -- & yes \\
+sfdm2 & other outcome (month-2 disability) & 0.923 & 0.597 & yes \\
+surv2m & model survival estimate (maintainer) & 0.831 & -- & yes \\
+avtisst & TISS days 3-25 (post-T0) & 0.826 & 0.503 & yes \\
+dnr & DNR order, mostly after T0 (maintainer) & 0.810 & 0.500 & yes \\
+surv6m & model survival estimate (maintainer) & 0.801 & -- & yes \\
+aps & score from earlier model (maintainer) & 0.786 & -- & no \\
+sps & score from earlier model (maintainer) & 0.769 & -- & no \\
+prg2m & physician estimate (maintainer) & 0.768 & 0.525 & no \\
+prg6m & physician estimate (maintainer) & 0.739 & 0.526 & no \\
+death & other outcome (death by 1994) & 0.714 & -- & no \\
+dzclass & deterministic function of dzgroup & 0.708 & -- & no \\
+charges & whole-stay charges (post-T0) & 0.672 & 0.501 & no \\
+totcst & whole-stay cost (post-T0) & 0.652 & 0.509 & no \\
+totmcst & whole-stay micro-cost (post-T0) & 0.602 & 0.532 & no \\
+adlsc & pre-imputed by data providers & 0.598 & -- & no \\
+edu & interview; timing pattern (F-12) & 0.574 & 0.555 & no \\
+dnrday & day of DNR order, mostly after T0 & 0.567 & 0.500 & no \\
+adls & surrogate interview; timing pattern (F-12) & 0.528 & 0.518 & no \\
+slos & days entry-$>$discharge (post-outcome) & 0.523 & -- & no \\
+income & interview; timing pattern (F-12) & 0.523 & 0.535 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

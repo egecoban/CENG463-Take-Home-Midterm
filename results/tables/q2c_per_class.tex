@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Per-class precision, recall and F1 on validation, at the tuned threshold and at 0.5. Survived: 1,349 patients; died: 472.}
+\label{tab:q2c_per_class}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Threshold & \makecell[b]{Survived \\ Precision} & \makecell[b]{Survived \\ Recall} & \makecell[b]{Survived \\ F1} & \makecell[b]{Died \\ Precision} & \makecell[b]{Died \\ Recall} & \makecell[b]{Died \\ F1} & Accuracy & Macro-F1 \\
+\midrule
+Dummy (majority) & 0.50 & 0.741 & 1.000 & 0.851 & 0.000 & 0.000 & 0.000 & 0.741 & 0.426 \\
+\midrule
+Logistic regression & 0.42 (tuned) & 0.850 & 0.887 & 0.868 & 0.631 & 0.551 & 0.588 & 0.800 & 0.728 \\
+Logistic regression & 0.50 & 0.823 & 0.924 & 0.870 & 0.664 & 0.432 & 0.524 & 0.796 & 0.697 \\
+\midrule
+k-NN & 0.33 (tuned) & 0.838 & 0.870 & 0.853 & 0.582 & 0.519 & 0.549 & 0.779 & 0.701 \\
+k-NN & 0.50 & 0.765 & 0.988 & 0.862 & 0.795 & 0.131 & 0.225 & 0.766 & 0.544 \\
+\midrule
+Categorical NB (binned) & 0.50 (tuned) & 0.868 & 0.798 & 0.831 & 0.530 & 0.653 & 0.585 & 0.760 & 0.708 \\
+Categorical NB (binned) & 0.50 & 0.868 & 0.798 & 0.831 & 0.530 & 0.653 & 0.585 & 0.760 & 0.708 \\
+\midrule
+Gaussian NB & 0.59 (tuned) & 0.851 & 0.844 & 0.847 & 0.563 & 0.576 & 0.570 & 0.774 & 0.708 \\
+Gaussian NB & 0.50 & 0.860 & 0.824 & 0.842 & 0.551 & 0.617 & 0.582 & 0.770 & 0.712 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

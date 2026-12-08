@@ -1,0 +1,25 @@
+{
+  "support2": {
+    "description": "SUPPORT2 (UCI id 880; Vanderbilt Biostatistics, F. Harrell)",
+    "url": "https://archive.ics.uci.edu/static/public/880/data.csv",
+    "file": "support2.csv",
+    "bytes": 2599071,
+    "sha256": "9da794bbd5c3a6a816e677cc17535e58c122d9ef4cbefd404489330a9f9cd2de",
+    "downloaded_utc": "2026-12-03T00:28:55+00:00"
+  },
+  "epa_vehicles": {
+    "description": "U.S. EPA / DOE fuel economy data (fueleconomy.gov)",
+    "url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+    "file": "epa_vehicles.csv.zip",
+    "bytes": 2233015,
+    "sha256": "5aedc6ba26b38ffbfa7c5995a3c686b51af7151b7becc63e350a4d94ca4e25b4",
+    "downloaded_utc": "2026-12-03T00:29:02+00:00",
+    "zip_members": [
+      {
+        "name": "vehicles.csv",
+        "bytes": 21950673,
+        "modified": "2026-11-20T09:30:24"
+      }
+    ]
+  }
+}

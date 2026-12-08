@@ -1,0 +1,34 @@
+\section{References and reproducibility appendix}\label{sec:appendix}
+
+\subsection{Acknowledgements and data sources}
+SUPPORT2 was obtained from the UCI Machine Learning Repository~\cite{support2uci}; the data were
+made available by the Vanderbilt University Department of Biostatistics (Prof.\ Frank
+Harrell)~\cite{hbiostat}, and the study is described in~\cite{knaus1995support}. The EPA fuel
+economy data are published by the U.S.\ Department of Energy and the U.S.\ Environmental Protection
+Agency~\cite{epafueleconomy}. Models use scikit-learn~\cite{pedregosa2011sklearn}.
+
+\subsection{Reproduction}\label{sec:reproduction}
+\ifrepo{Repository: \url{\repourl}. }Installation and step-by-step commands are in \texttt{README.md}.
+Values quoted in the text that do not appear in a rendered table (for example points along the
+Lasso path, per-pair leaf counts, or the joint permutation checks) are read from the unrounded files
+\path{results/tables/*.csv} and \path{results/*.json}.
+\begin{footnotesize}
+\begin{verbatim}
+python3.14 -m venv .venv
+.venv/bin/pip install -r requirements-lock.txt
+.venv/bin/python -m scripts.run_all          # Q1-Q5d; never opens a test partition
+.venv/bin/python -m scripts.run_all --include-test
+                                             # test scripts: refused while records exist
+cd report && tectonic main.tex               # this report
+\end{verbatim}
+\end{footnotesize}
+\input{tables/locks}
+
+\subsection{Additional tables}\label{sec:appendix-tables}
+\restable{q1e_audit_columns}
+\begin{landscape}
+\restable{q2e_error_cases}
+\end{landscape}
+
+\bibliographystyle{plainnat}
+\bibliography{references}

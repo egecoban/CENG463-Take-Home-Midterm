@@ -1,0 +1,301 @@
+{
+  "partition": "train",
+  "folds": "stored cv_splits() (data/splits/support2_splits.json)",
+  "seed": 463,
+  "early_death_slos_max": 5,
+  "severity_covariates": [
+    "age",
+    "num.co",
+    "hday",
+    "scoma",
+    "meanbp",
+    "wblc",
+    "hrt",
+    "resp",
+    "temp",
+    "pafi",
+    "alb",
+    "bili",
+    "crea",
+    "sod",
+    "ph",
+    "glucose",
+    "bun",
+    "urine",
+    "diabetes",
+    "dementia",
+    "sex",
+    "dzgroup",
+    "ca"
+  ],
+  "hgb_params": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "random_state": 463
+  },
+  "f09_zero_vitals": {
+    "n_train": 5463,
+    "n_deaths": 1416,
+    "n_zero_vital_rows": 64,
+    "zero_rows_per_vital": {
+      "meanbp": 36,
+      "hrt": 56,
+      "resp": 38
+    },
+    "death_rate_zero": 0.609375,
+    "death_rate_nonzero": 0.2550472309686979,
+    "zero_rows_died_slos_eq_3": 22,
+    "zero_rows_died_slos_le_5": 27,
+    "deaths_slos_eq_3": 96,
+    "min_slos_among_deaths": 3
+  },
+  "f10_missingness": [
+    {
+      "source": "interview",
+      "variable": "adlp",
+      "n_missing": 3416,
+      "missing_rate_survivors": 0.5228564368668149,
+      "missing_rate_deaths": 0.9180790960451978,
+      "early_death_share_missing": 0.25461538461538463,
+      "early_death_share_observed": 0.09482758620689655
+    },
+    {
+      "source": "interview",
+      "variable": "adls",
+      "n_missing": 1728,
+      "missing_rate_survivors": 0.30689399555226093,
+      "missing_rate_deaths": 0.3432203389830508,
+      "early_death_share_missing": 0.43004115226337447,
+      "early_death_share_observed": 0.14301075268817204
+    },
+    {
+      "source": "interview",
+      "variable": "edu",
+      "n_missing": 986,
+      "missing_rate_survivors": 0.15221151470224858,
+      "missing_rate_deaths": 0.2612994350282486,
+      "early_death_share_missing": 0.33783783783783783,
+      "early_death_share_observed": 0.2074569789674952
+    },
+    {
+      "source": "interview",
+      "variable": "income",
+      "n_missing": 1816,
+      "missing_rate_survivors": 0.3143068939955523,
+      "missing_rate_deaths": 0.384180790960452,
+      "early_death_share_missing": 0.2849264705882353,
+      "early_death_share_observed": 0.21444954128440366
+    },
+    {
+      "source": "laboratory",
+      "variable": "urine",
+      "n_missing": 2926,
+      "missing_rate_survivors": 0.5339757845317519,
+      "missing_rate_deaths": 0.5402542372881356,
+      "early_death_share_missing": 0.22875816993464052,
+      "early_death_share_observed": 0.2565284178187404
+    },
+    {
+      "source": "laboratory",
+      "variable": "glucose",
+      "n_missing": 2706,
+      "missing_rate_survivors": 0.49295774647887325,
+      "missing_rate_deaths": 0.5021186440677966,
+      "early_death_share_missing": 0.22644163150492264,
+      "early_death_share_observed": 0.25673758865248225
+    },
+    {
+      "source": "laboratory",
+      "variable": "bun",
+      "n_missing": 2612,
+      "missing_rate_survivors": 0.4764022732888559,
+      "missing_rate_deaths": 0.4830508474576271,
+      "early_death_share_missing": 0.2309941520467836,
+      "early_death_share_observed": 0.25136612021857924
+    },
+    {
+      "source": "laboratory",
+      "variable": "alb",
+      "n_missing": 2002,
+      "missing_rate_survivors": 0.3649617000247097,
+      "missing_rate_deaths": 0.3707627118644068,
+      "early_death_share_missing": 0.26857142857142857,
+      "early_death_share_observed": 0.2255892255892256
+    },
+    {
+      "source": "laboratory",
+      "variable": "bili",
+      "n_missing": 1524,
+      "missing_rate_survivors": 0.28490239683716334,
+      "missing_rate_deaths": 0.2620056497175141,
+      "early_death_share_missing": 0.2830188679245283,
+      "early_death_share_observed": 0.22679425837320574
+    },
+    {
+      "source": "laboratory",
+      "variable": "pafi",
+      "n_missing": 1424,
+      "missing_rate_survivors": 0.29577464788732394,
+      "missing_rate_deaths": 0.16031073446327684,
+      "early_death_share_missing": 0.2290748898678414,
+      "early_death_share_observed": 0.24390243902439024
+    },
+    {
+      "source": "laboratory",
+      "variable": "ph",
+      "n_missing": 1398,
+      "missing_rate_survivors": 0.29009142574746727,
+      "missing_rate_deaths": 0.15819209039548024,
+      "early_death_share_missing": 0.22321428571428573,
+      "early_death_share_observed": 0.24496644295302014
+    },
+    {
+      "source": "laboratory",
+      "variable": "wblc",
+      "n_missing": 135,
+      "missing_rate_survivors": 0.02940449715838893,
+      "missing_rate_deaths": 0.011299435028248588,
+      "early_death_share_missing": 0.25,
+      "early_death_share_observed": 0.24142857142857144
+    },
+    {
+      "source": "laboratory",
+      "variable": "crea",
+      "n_missing": 42,
+      "missing_rate_survivors": 0.009389671361502348,
+      "missing_rate_deaths": 0.002824858757062147,
+      "early_death_share_missing": 0.5,
+      "early_death_share_observed": 0.24079320113314448
+    }
+  ],
+  "f12_excess": [
+    {
+      "variable": "adlp",
+      "group": "survived",
+      "n": 4047,
+      "observed_missing": 0.5228564368668149,
+      "predicted_missing": 0.5627564546123489,
+      "excess_pp": -3.9900017745533978
+    },
+    {
+      "variable": "adlp",
+      "group": "died slos>10",
+      "n": 688,
+      "observed_missing": 0.8808139534883721,
+      "predicted_missing": 0.7997519264933822,
+      "excess_pp": 8.106202699498988
+    },
+    {
+      "variable": "adlp",
+      "group": "died slos 6-10",
+      "n": 386,
+      "observed_missing": 0.9404145077720207,
+      "predicted_missing": 0.8427216777767662,
+      "excess_pp": 9.769282999525453
+    },
+    {
+      "variable": "adlp",
+      "group": "died slos<=5",
+      "n": 342,
+      "observed_missing": 0.9678362573099415,
+      "predicted_missing": 0.8821976838547662,
+      "excess_pp": 8.563857345517533
+    },
+    {
+      "variable": "adls",
+      "group": "survived",
+      "n": 4047,
+      "observed_missing": 0.30689399555226093,
+      "predicted_missing": 0.3030383746293651,
+      "excess_pp": 0.38556209228958194
+    },
+    {
+      "variable": "adls",
+      "group": "died slos>10",
+      "n": 688,
+      "observed_missing": 0.2238372093023256,
+      "predicted_missing": 0.2669839760550669,
+      "excess_pp": -4.314676675274132
+    },
+    {
+      "variable": "adls",
+      "group": "died slos 6-10",
+      "n": 386,
+      "observed_missing": 0.31865284974093266,
+      "predicted_missing": 0.30303392592496214,
+      "excess_pp": 1.561892381597052
+    },
+    {
+      "variable": "adls",
+      "group": "died slos<=5",
+      "n": 342,
+      "observed_missing": 0.6111111111111112,
+      "predicted_missing": 0.35416900136720264,
+      "excess_pp": 25.694210974390852
+    },
+    {
+      "variable": "edu",
+      "group": "survived",
+      "n": 4047,
+      "observed_missing": 0.15221151470224858,
+      "predicted_missing": 0.14106054880651708,
+      "excess_pp": 1.1150965895731502
+    },
+    {
+      "variable": "edu",
+      "group": "died slos>10",
+      "n": 688,
+      "observed_missing": 0.19040697674418605,
+      "predicted_missing": 0.16827600605679074,
+      "excess_pp": 2.213097068739531
+    },
+    {
+      "variable": "edu",
+      "group": "died slos 6-10",
+      "n": 386,
+      "observed_missing": 0.29533678756476683,
+      "predicted_missing": 0.19676330585877194,
+      "excess_pp": 9.85734817059949
+    },
+    {
+      "variable": "edu",
+      "group": "died slos<=5",
+      "n": 342,
+      "observed_missing": 0.3654970760233918,
+      "predicted_missing": 0.23315338819047804,
+      "excess_pp": 13.234368783291378
+    },
+    {
+      "variable": "income",
+      "group": "survived",
+      "n": 4047,
+      "observed_missing": 0.3143068939955523,
+      "predicted_missing": 0.30768244859446336,
+      "excess_pp": 0.6624445401088919
+    },
+    {
+      "variable": "income",
+      "group": "died slos>10",
+      "n": 688,
+      "observed_missing": 0.34593023255813954,
+      "predicted_missing": 0.3456510832489236,
+      "excess_pp": 0.02791493092159647
+    },
+    {
+      "variable": "income",
+      "group": "died slos 6-10",
+      "n": 386,
+      "observed_missing": 0.3911917098445596,
+      "predicted_missing": 0.366751860194224,
+      "excess_pp": 2.4439849650335574
+    },
+    {
+      "variable": "income",
+      "group": "died slos<=5",
+      "n": 342,
+      "observed_missing": 0.45321637426900585,
+      "predicted_missing": 0.3728385132741153,
+      "excess_pp": 8.037786099489052
+    }
+  ]
+}

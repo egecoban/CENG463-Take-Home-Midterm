@@ -1,0 +1,34 @@
+\section{LLM Usage Disclosure}\label{sec:llm}
+During this examination, Large Language Model (LLM) assistance was used under the course rules
+solely for coding, debugging, environment setup, visualization and LaTeX formatting, and English
+grammar proofreading on student-written sentences. No LLM was used to fabricate experimental data,
+invent metrics, or author the scientific interpretations.
+\begin{itemize}
+  \item \textbf{Tools.} Claude Code (Anthropic; desktop app, model Claude Opus 5.5).
+  \item \textbf{Environment setup and reproducibility.} Claude Code set up the Python virtual
+    environment with pinned package versions (\texttt{requirements-lock.txt}), configured the LaTeX
+    build with \texttt{tectonic}, and structured the reproducibility modules in \path{src/}---including
+    shared configuration and random seeds, data download with SHA-256 pinning, and partition loaders
+    that withhold test labels unless they are explicitly requested.
+  \item \textbf{Coding and debugging.} The student specified each analysis step (datasets, targets,
+    splits, metrics, models, and selection rules); Claude Code turned these specifications into code
+    and ran it locally in the project repository. It wrote the remaining shared modules in
+    \path{src/} (preprocessing pipelines, model definitions, and table and figure helpers) and one
+    script per sub-question in \path{scripts/} (\texttt{q1a\_audit.py} to \texttt{q5e\_test.py}),
+    together with \texttt{run\_all.py}, which reruns the analysis and skips the test scripts by
+    default. For debugging, it ran each script, diagnosed the errors and unexpected outputs, and
+    fixed the code. Every reported number, table, and figure comes from executed code in the
+    repository: either directly from the project scripts or from recorded checks on their stored
+    outputs in \path{results/}.
+  \item \textbf{Visualization, LaTeX formatting, and grammar proofreading.} Claude Code assisted
+    with plot styling, formatting result tables with LaTeX \texttt{booktabs}, and fixing LaTeX
+    syntax and escaping issues (such as \texttt{\%}, \texttt{\$}, and \texttt{\textbackslash texttt}).
+    For the report text, it was used only to proofread and correct English grammar on selected
+    student-written sentences without altering their technical meaning.
+  \item \textbf{Student ownership and verification.} All methodological decisions (datasets,
+    targets, prediction time, feature scope, splits, metrics, and selection rules), as well as all
+    scientific interpretations, error analyses, model-selection rationales, and study limitations,
+    were formulated and written independently by the student. The student verified the experimental
+    outputs before each question was locked, and each test partition was scored once by its locked
+    test script after the selection files were SHA-256 locked (\cref{tab:locks}).
+\end{itemize}

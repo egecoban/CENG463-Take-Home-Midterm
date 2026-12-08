@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q3b tuning on the training partition (29,018 vehicles; 5 grouped folds by make + baseModel). Selection: lowest mean held-out fold RMSE. CV columns: mean (and SD) over the five held-out folds; Train-fold RMSE: mean error on the fitting folds of the same configuration (gap to CV RMSE = overfitting). Units: MPG. Convergence warnings: summed over all configurations and folds of the family.}
+\label{tab:q3b_tuning_summary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{3.6cm}r>{\raggedright\arraybackslash}p{3.0cm}rrrrr}
+\toprule
+Model & Search space & \makecell[b]{n \\ configs} & Selected & \makecell[b]{CV \\ RMSE} & \makecell[b]{CV \\ MAE} & \makecell[b]{CV \\ $R^2$} & \makecell[b]{Train-fold \\ RMSE} & \makecell[b]{Conv. \\ warnings (all configs)} \\
+\midrule
+Dummy (mean) & -- & 1 & -- & 5.572 $\pm$ 0.866 & 4.209 & -0.032 & 5.584 & 0 \\
+OLS & -- & 1 & -- & 2.503 $\pm$ 0.337 & 1.753 & 0.791 & 2.293 & 0 \\
+Ridge & alpha: 33 values, 0.001 to 1e+05 (log-spaced) & 33 & alpha = 562.341 & 2.500 $\pm$ 0.351 & 1.741 & 0.792 & 2.297 & 0 \\
+Lasso & alpha: 19 values, 0.00032 to 10 (log-spaced); max\_iter 20,000 & 19 & alpha = 0.01 & 2.500 $\pm$ 0.354 & 1.744 & 0.792 & 2.296 & 0 \\
+Decision tree & max\_depth [2, 4, 6, 8, 10, 12, 15, 20, none] x min\_samples\_leaf [1, 5, 10, 20, 50] & 45 & max\_depth = 20, min\_samples\_leaf = 20 & 2.138 $\pm$ 0.259 & 1.495 & 0.845 & 1.332 & 0 \\
+Random forest & 300 trees; max\_depth [12, 20, none] x min\_samples\_leaf [1, 5, 20] x max\_features [1.0, 0.33, sqrt] & 27 & max\_depth = none, min\_samples\_leaf = 1, max\_features = 0.33 & 1.740 $\pm$ 0.241 & 1.169 & 0.898 & 0.521 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

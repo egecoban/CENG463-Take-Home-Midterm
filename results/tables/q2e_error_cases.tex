@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{The 10 most confident false positives (survivors with the highest predicted risk) and false negatives (deaths with the lowest predicted risk) of the finalized candidate (logistic regression, threshold 0.42) on validation. Main driver: the input group whose contribution to the logit (relative to the average training patient) pushed most towards the wrong class; share: its part of the total push towards the wrong class; top single feature: the same for one feature (raw value). *Length of stay is recorded after day 3: shown only to interpret the errors, never used by any model.}
+\label{tab:q2e_error_cases}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrlrrrrrrlrlr}
+\toprule
+Error & P(death) & Disease group & Age & \makecell[b]{Coma \\ score} & \makecell[b]{Mean \\ BP} & PaO2/FiO2 & Creat. & \makecell[b]{ADL \\ (patient)} & \makecell[b]{Main driver \\ (input group)} & Share & \makecell[b]{Top single \\ feature} & \makecell[b]{Stay \\ (days)*} \\
+\midrule
+FP & 0.95 & ARF/MOSF w/Sepsis & 44 & 26 & 67 & 113 & 0.6 & not rec. & age / comorb. / hday & 0.64 & hday = 148 & 115 \\
+FP & 0.92 & Coma & 83 & 61 & 128 & 264 & 10.9 & not rec. & lab values & 0.30 & scoma = 61 & 17 \\
+FP & 0.91 & ARF/MOSF w/Sepsis & 53 & 100 & 62 & 247 & 3.8 & not rec. & coma score & 0.44 & scoma = 100 & 19 \\
+FP & 0.85 & Coma & 66 & 94 & 120 & 160 & 1.8 & not rec. & coma score & 0.52 & scoma = 94 & 42 \\
+FP & 0.84 & MOSF w/Malig & 68 & 26 & 70 & 218 & 2.8 & not rec. & disease group & 0.35 & dzgroup = MOSF w/Malig & 81 \\
+FP & 0.84 & ARF/MOSF w/Sepsis & 70 & 100 & 113 & 186 & 2.2 & not rec. & coma score & 0.56 & scoma = 100 & 28 \\
+FP & 0.81 & MOSF w/Malig & 65 & 44 & 55 & 253 & 2.0 & not rec. & disease group & 0.33 & dzgroup = MOSF w/Malig & 32 \\
+FP & 0.80 & ARF/MOSF w/Sepsis & 77 & 44 & 117 & 230 & 3.6 & not rec. & age / comorb. / hday & 0.28 & ADL not recorded & 77 \\
+FP & 0.79 & ARF/MOSF w/Sepsis & 60 & 89 & 61 & 150 & 1.8 & not rec. & coma score & 0.52 & scoma = 89 & 142 \\
+FP & 0.78 & ARF/MOSF w/Sepsis & 50 & 37 & 70 & 116 & 1.6 & not rec. & lab values & 0.48 & bili = 38.1 & 93 \\
+\midrule
+FN & 0.01 & CHF & 37 & 0 & 71 & -- & 1.3 & 1 & ADL & 0.34 & ADL recorded & 57 \\
+FN & 0.02 & Colon Cancer & 68 & 0 & 73 & -- & 1.6 & 1 & ADL & 0.42 & ADL recorded & 38 \\
+FN & 0.02 & Colon Cancer & 75 & 0 & 64 & 377 & 0.9 & 1 & ADL & 0.41 & ADL recorded & 17 \\
+FN & 0.03 & COPD & 72 & 0 & 124 & -- & 1.5 & 4 & ADL & 0.28 & ADL recorded & 12 \\
+FN & 0.03 & Colon Cancer & 53 & 0 & 126 & -- & 1.1 & 3 & ADL & 0.33 & ADL recorded & 17 \\
+FN & 0.03 & CHF & 78 & 0 & 44 & 376 & 1.6 & 1 & ADL & 0.45 & ADL recorded & 37 \\
+FN & 0.04 & COPD & 71 & 0 & 73 & 737 & 0.7 & 2 & ADL & 0.37 & ADL recorded & 50 \\
+FN & 0.04 & Lung Cancer & 56 & 0 & 77 & 414 & 1.1 & 0 & ADL & 0.62 & ADL recorded & 14 \\
+FN & 0.04 & ARF/MOSF w/Sepsis & 58 & 0 & 83 & 268 & 0.9 & 0 & ADL & 0.62 & ADL recorded & 103 \\
+FN & 0.04 & ARF/MOSF w/Sepsis & 87 & 0 & 80 & -- & 1.5 & 0 & ADL & 0.60 & ADL recorded & 50 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

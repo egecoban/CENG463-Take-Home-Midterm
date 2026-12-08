@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Pinned files (SHA-256). Selection files were locked before the corresponding test partition
+  was opened; the test records were written by the single test run.}
+\label{tab:locks}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lll@{}}
+\toprule
+File & Role & SHA-256 \\
+\midrule
+\texttt{data/raw/support2.csv} & raw data (SUPPORT2) & \texttt{9da794bbd5c3a6a816e677cc17535e58c122d9ef4cbefd404489330a9f9cd2de} \\
+\texttt{data/raw/epa\_vehicles.csv.zip} & raw data (EPA) & \texttt{5aedc6ba26b38ffbfa7c5995a3c686b51af7151b7becc63e350a4d94ca4e25b4} \\
+\texttt{data/splits/support2\_splits.json} & SUPPORT2 partitions and folds & \texttt{89d6959121a3ba271853bef3ed8bafe0a492fffe22217943af9190a3c8cf6655} \\
+\texttt{data/splits/epa\_splits.json} & EPA partitions and folds & \texttt{4cefcf286ad66559b74a276fba16b86a9017553b8fc9152cc5b1110813273c86} \\
+\midrule
+\texttt{results/q2\_selected.json} & Q2 frozen configurations & \texttt{fea644cf8ba01da3cd14e003b03ffaa07e7b9291ff22395aac5d1d106d73adb0} \\
+\texttt{results/q3\_selected.json} & Q3 frozen configurations & \texttt{1c6609e64b8ac947f77daed4212dc9b6f009433bb2c80b97ac15bd7d09b19b72} \\
+\texttt{results/q4\_selected.json} & Q4 frozen configurations & \texttt{700b99675b0c63e925cdac9b8ccd411e1bca3056f8c27d5c6db31303b964afaf} \\
+\texttt{results/q5\_selection\_rule.json} & Q5 selection rule and selected model & \texttt{34be2719aef0ba7c3bdfe50bb1725a037aecc2583935306948dea81c283b0e8f} \\
+\midrule
+\texttt{results/q3f\_test.json} & EPA test record (one run) & \texttt{957ee05e7c0fbabeed4b63358f4fa0a40384fd2bf4fd6914307cb4b7e99e0aba} \\
+\texttt{results/q5e\_test.json} & SUPPORT2 test record (one run) & \texttt{17eeedf08cb0934a097f1f00356593819b57158787328d5f49def379a959ee20} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

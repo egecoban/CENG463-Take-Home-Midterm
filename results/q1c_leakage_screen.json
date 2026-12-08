@@ -1,0 +1,274 @@
+{
+  "all_features_oof_auc": 0.8311881647701652,
+  "auc_flag": 0.8,
+  "flagged_features": [],
+  "flagged_categories": [],
+  "most_extreme_assessed_category_rates": {
+    "min": {
+      "feature": "dzgroup",
+      "category": "Colon Cancer",
+      "n": 302,
+      "death_rate": 0.056291390728476824,
+      "assessed": true
+    },
+    "max": {
+      "feature": "dzgroup",
+      "category": "Coma",
+      "n": 376,
+      "death_rate": 0.6143617021276596,
+      "assessed": true
+    }
+  },
+  "screen": [
+    {
+      "feature": "dzgroup",
+      "type": "categorical",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.7313090431776903,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "adlp",
+      "type": "numeric",
+      "missing_pct": 62.529745561047044,
+      "single_feature_oof_auc": 0.6950143720884131,
+      "missing_indicator_auc": 0.6976113295891914,
+      "death_rate_missing": 0.3805620608899297,
+      "risk_ratio": 6.715608091738674,
+      "flag": false
+    },
+    {
+      "feature": "scoma",
+      "type": "numeric",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.685962190029861,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "hday",
+      "type": "numeric",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.6499439321028758,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "resp",
+      "type": "numeric",
+      "missing_pct": 0.7138934651290499,
+      "single_feature_oof_auc": 0.6054114856649062,
+      "missing_indicator_auc": 0.5061446960083426,
+      "death_rate_missing": 0.5897435897435898,
+      "risk_ratio": 2.2963167485780556,
+      "flag": false
+    },
+    {
+      "feature": "pafi",
+      "type": "numeric",
+      "missing_pct": 26.06626395753249,
+      "single_feature_oof_auc": 0.5927779732214278,
+      "missing_indicator_auc": 0.5677319567120236,
+      "death_rate_missing": 0.15941011235955055,
+      "risk_ratio": 0.5415117273509038,
+      "flag": false
+    },
+    {
+      "feature": "hrt",
+      "type": "numeric",
+      "missing_pct": 1.043382756727073,
+      "single_feature_oof_auc": 0.5868194721904626,
+      "missing_indicator_auc": 0.5091640386475859,
+      "death_rate_missing": 0.5964912280701754,
+      "risk_ratio": 2.3333079442455635,
+      "flag": false
+    },
+    {
+      "feature": "ph",
+      "type": "numeric",
+      "missing_pct": 25.59033498077979,
+      "single_feature_oof_auc": 0.576599776077418,
+      "missing_indicator_auc": 0.5659496676759935,
+      "death_rate_missing": 0.16022889842632332,
+      "risk_ratio": 0.5464181812944666,
+      "flag": false
+    },
+    {
+      "feature": "meanbp",
+      "type": "numeric",
+      "missing_pct": 0.6772835438403808,
+      "single_feature_oof_auc": 0.5690961359394349,
+      "missing_indicator_auc": 0.5054384813190771,
+      "death_rate_missing": 0.5675675675675675,
+      "risk_ratio": 2.2076140656785816,
+      "flag": false
+    },
+    {
+      "feature": "wblc",
+      "type": "numeric",
+      "missing_pct": 2.471169686985173,
+      "single_feature_oof_auc": 0.5687251420107522,
+      "missing_indicator_auc": 0.5090525310650702,
+      "death_rate_missing": 0.11851851851851852,
+      "risk_ratio": 0.45104761904761903,
+      "flag": false
+    },
+    {
+      "feature": "sod",
+      "type": "numeric",
+      "missing_pct": 0.018304960644334616,
+      "single_feature_oof_auc": 0.563245565174175,
+      "missing_indicator_auc": 0.5001235483073883,
+      "death_rate_missing": 0.0,
+      "risk_ratio": 0.0,
+      "flag": false
+    },
+    {
+      "feature": "alb",
+      "type": "numeric",
+      "missing_pct": 36.683141131246565,
+      "single_feature_oof_auc": 0.562172108376296,
+      "missing_indicator_auc": 0.5026534093050722,
+      "death_rate_missing": 0.2619760479041916,
+      "risk_ratio": 1.0170315933788987,
+      "flag": false
+    },
+    {
+      "feature": "crea",
+      "type": "numeric",
+      "missing_pct": 0.7688083470620538,
+      "single_feature_oof_auc": 0.5618474450628839,
+      "missing_indicator_auc": 0.5032824063022201,
+      "death_rate_missing": 0.09523809523809523,
+      "risk_ratio": 0.3656414407122622,
+      "flag": false
+    },
+    {
+      "feature": "temp",
+      "type": "numeric",
+      "missing_pct": 0.018304960644334616,
+      "single_feature_oof_auc": 0.5602157523393907,
+      "missing_indicator_auc": 0.5001235483073883,
+      "death_rate_missing": 0.0,
+      "risk_ratio": 0.0,
+      "flag": false
+    },
+    {
+      "feature": "ca",
+      "type": "categorical",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.5590526008663738,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "bili",
+      "type": "numeric",
+      "missing_pct": 27.896760021965957,
+      "single_feature_oof_auc": 0.547754998122345,
+      "missing_indicator_auc": 0.5114483735598246,
+      "death_rate_missing": 0.24343832020997375,
+      "risk_ratio": 0.9176110462268771,
+      "flag": false
+    },
+    {
+      "feature": "num.co",
+      "type": "numeric",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.5428656785594128,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "age",
+      "type": "numeric",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.5265460465239649,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "glucose",
+      "type": "numeric",
+      "missing_pct": 49.588138385502475,
+      "single_feature_oof_auc": 0.5057666346976697,
+      "missing_indicator_auc": 0.5042098038722972,
+      "death_rate_missing": 0.26245847176079734,
+      "risk_ratio": 1.025263306708136,
+      "flag": false
+    },
+    {
+      "feature": "bun",
+      "type": "numeric",
+      "missing_pct": 47.812557203002015,
+      "single_feature_oof_auc": 0.50217518312372,
+      "missing_indicator_auc": 0.5033242870843856,
+      "death_rate_missing": 0.26186830015313933,
+      "risk_ratio": 1.0199269449953556,
+      "flag": false
+    },
+    {
+      "feature": "sex",
+      "type": "categorical",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.5007444309029916,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "race",
+      "type": "categorical",
+      "missing_pct": 0.4942339373970346,
+      "single_feature_oof_auc": 0.4982623837982798,
+      "missing_indicator_auc": 0.5014307522207284,
+      "death_rate_missing": 0.37037037037037035,
+      "risk_ratio": 1.431958274063537,
+      "flag": false
+    },
+    {
+      "feature": "dementia",
+      "type": "numeric",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.492788303814362,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "diabetes",
+      "type": "numeric",
+      "missing_pct": 0.0,
+      "single_feature_oof_auc": 0.4913408865323969,
+      "missing_indicator_auc": null,
+      "death_rate_missing": null,
+      "risk_ratio": null,
+      "flag": false
+    },
+    {
+      "feature": "urine",
+      "type": "numeric",
+      "missing_pct": 53.560314845323084,
+      "single_feature_oof_auc": 0.48863355572028666,
+      "missing_indicator_auc": 0.5031392263781919,
+      "death_rate_missing": 0.26144907723855093,
+      "risk_ratio": 1.0188883394073789,
+      "flag": false
+    }
+  ]
+}

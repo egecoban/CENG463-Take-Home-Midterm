@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Test confusion matrices (n = 1,821; 472 deaths) and per-class precision, recall and F1 at the frozen thresholds. Rows of each 2$\times$2 matrix: true class; TN / FP = survivors predicted survived / died, FN / TP = deaths predicted survived / died.}
+\label{tab:q5e_test_confusion}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & TN & FP & FN & TP & \makecell[b]{Precision \\ survived} & \makecell[b]{Recall \\ survived} & \makecell[b]{F1 \\ survived} & \makecell[b]{Precision \\ died} & \makecell[b]{Recall \\ died} & \makecell[b]{F1 \\ died} \\
+\midrule
+Logistic regression & 1,185 & 164 & 225 & 247 & 0.840 & 0.878 & 0.859 & 0.601 & 0.523 & 0.559 \\
+Categorical NB (binned) & 1,060 & 289 & 174 & 298 & 0.859 & 0.786 & 0.821 & 0.508 & 0.631 & 0.563 \\
+Decision tree (selected) & 1,079 & 270 & 174 & 298 & 0.861 & 0.800 & 0.829 & 0.525 & 0.631 & 0.573 \\
+Random forest & 1,139 & 210 & 177 & 295 & 0.866 & 0.844 & 0.855 & 0.584 & 0.625 & 0.604 \\
+AdaBoost & 1,108 & 241 & 167 & 305 & 0.869 & 0.821 & 0.845 & 0.559 & 0.646 & 0.599 \\
+Gradient boosting & 1,139 & 210 & 177 & 295 & 0.866 & 0.844 & 0.855 & 0.584 & 0.625 & 0.604 \\
+Majority-class dummy & 1,349 & 0 & 472 & 0 & 0.741 & 1.000 & 0.851 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

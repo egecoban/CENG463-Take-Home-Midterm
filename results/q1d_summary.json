@@ -1,0 +1,357 @@
+{
+  "n_cv_splits": 50,
+  "n_noise_features_selected_invalid_2c": 20,
+  "leakage_results": [
+    {
+      "demonstration": "reference",
+      "procedure": "valid: main set, pipeline refit per fold",
+      "cv_auc_mean": 0.8296693085738354,
+      "cv_auc_sd": 0.01208348823687644,
+      "cv_f1_mean": 0.7037690730048858,
+      "val_auc": 0.8494066540186704,
+      "val_f1": 0.6976158248481279,
+      "cv_minus_val_auc": -0.019737345444835075,
+      "paired_diff_auc_mean": null,
+      "paired_diff_auc_sd": null,
+      "share_splits_invalid_better": null,
+      "max_abs_paired_diff_auc": null
+    },
+    {
+      "demonstration": "1: post-T0 columns",
+      "procedure": "INVALID: main + slos, charges, totcst, avtisst, dnr, dnrday",
+      "cv_auc_mean": 0.9412977311873303,
+      "cv_auc_sd": 0.008636281045883001,
+      "cv_f1_mean": 0.8637127630957814,
+      "val_auc": 0.9462941789900869,
+      "val_f1": 0.868821415559898,
+      "cv_minus_val_auc": -0.004996447802756654,
+      "paired_diff_auc_mean": 0.11162842261349487,
+      "paired_diff_auc_sd": 0.010556558543370427,
+      "share_splits_invalid_better": 1.0,
+      "max_abs_paired_diff_auc": 0.13260916982942894
+    },
+    {
+      "demonstration": "2a: preprocessing on all rows",
+      "procedure": "INVALID: imputation + scaling fitted before CV",
+      "cv_auc_mean": 0.8296819581807299,
+      "cv_auc_sd": 0.012085303932386776,
+      "cv_f1_mean": 0.7038242246580101,
+      "val_auc": 0.8494066540186704,
+      "val_f1": 0.6976158248481279,
+      "cv_minus_val_auc": -0.019724695837940565,
+      "paired_diff_auc_mean": 1.2649606894379329e-05,
+      "paired_diff_auc_sd": 9.886168916745955e-05,
+      "share_splits_invalid_better": 0.52,
+      "max_abs_paired_diff_auc": 0.00022275897915235987
+    },
+    {
+      "demonstration": "2b: selection k=10, real features",
+      "procedure": "valid: preprocessing + selection refit per fold",
+      "cv_auc_mean": 0.8181445267291129,
+      "cv_auc_sd": 0.011668988557430753,
+      "cv_f1_mean": 0.6858660634954648,
+      "val_auc": 0.836291163573771,
+      "val_f1": 0.6734752219954454,
+      "cv_minus_val_auc": -0.018146636844658115,
+      "paired_diff_auc_mean": null,
+      "paired_diff_auc_sd": null,
+      "share_splits_invalid_better": null,
+      "max_abs_paired_diff_auc": null
+    },
+    {
+      "demonstration": "2b: selection k=10, real features",
+      "procedure": "INVALID: preprocessing + selection fitted before CV",
+      "cv_auc_mean": 0.8204986419172609,
+      "cv_auc_sd": 0.01185021362300626,
+      "cv_f1_mean": 0.6908030623033838,
+      "val_auc": 0.836291163573771,
+      "val_f1": 0.6734752219954454,
+      "cv_minus_val_auc": -0.015792521656510128,
+      "paired_diff_auc_mean": 0.0023541151881477916,
+      "paired_diff_auc_sd": 0.0029656282399799527,
+      "share_splits_invalid_better": 0.66,
+      "max_abs_paired_diff_auc": 0.013559906878011008
+    },
+    {
+      "demonstration": "2c: selection k=50, real + 1,000 noise",
+      "procedure": "valid: preprocessing + selection refit per fold",
+      "cv_auc_mean": 0.8171434524595608,
+      "cv_auc_sd": 0.012984545793467524,
+      "cv_f1_mean": 0.6901464427432269,
+      "val_auc": 0.8347253458305588,
+      "val_f1": 0.6842410586214535,
+      "cv_minus_val_auc": -0.017581893370998025,
+      "paired_diff_auc_mean": null,
+      "paired_diff_auc_sd": null,
+      "share_splits_invalid_better": null,
+      "max_abs_paired_diff_auc": null
+    },
+    {
+      "demonstration": "2c: selection k=50, real + 1,000 noise",
+      "procedure": "INVALID: preprocessing + selection fitted before CV",
+      "cv_auc_mean": 0.83601678699108,
+      "cv_auc_sd": 0.011885226930631125,
+      "cv_f1_mean": 0.7102320712432124,
+      "val_auc": 0.8347253458305588,
+      "val_f1": 0.6842410586214535,
+      "cv_minus_val_auc": 0.0012914411605211562,
+      "paired_diff_auc_mean": 0.0188733345315189,
+      "paired_diff_auc_sd": 0.005826734312619951,
+      "share_splits_invalid_better": 1.0,
+      "max_abs_paired_diff_auc": 0.037694313531079326
+    },
+    {
+      "demonstration": "2d: selection k=50, 1,000 noise only",
+      "procedure": "valid: scaling + selection refit per fold",
+      "cv_auc_mean": 0.49872563967090483,
+      "cv_auc_sd": 0.018078508267849087,
+      "cv_f1_mean": 0.4440360303325459,
+      "val_auc": 0.4942157404731691,
+      "val_f1": 0.43976104866793125,
+      "cv_minus_val_auc": 0.004509899197735756,
+      "paired_diff_auc_mean": null,
+      "paired_diff_auc_sd": null,
+      "share_splits_invalid_better": null,
+      "max_abs_paired_diff_auc": null
+    },
+    {
+      "demonstration": "2d: selection k=50, 1,000 noise only",
+      "procedure": "INVALID: scaling + selection fitted before CV",
+      "cv_auc_mean": 0.6180003962848223,
+      "cv_auc_sd": 0.020349807251197616,
+      "cv_f1_mean": 0.45757541878961894,
+      "val_auc": 0.4942157404731691,
+      "val_f1": 0.43976104866793125,
+      "cv_minus_val_auc": 0.12378465581165321,
+      "paired_diff_auc_mean": 0.11927475661391732,
+      "paired_diff_auc_sd": 0.020014390919423822,
+      "share_splits_invalid_better": 1.0,
+      "max_abs_paired_diff_auc": 0.16025543029609468
+    }
+  ],
+  "post_t0_add_one": [
+    {
+      "added_column": "dnr",
+      "meaning": "DNR order, mostly after T0 (maintainer)",
+      "cv_auc_mean": 0.9061262047197238,
+      "paired_diff_auc_mean": 0.0764568961458884,
+      "val_auc": 0.913050784636454
+    },
+    {
+      "added_column": "avtisst",
+      "meaning": "TISS days 3-25 (post-T0)",
+      "cv_auc_mean": 0.8861688986276991,
+      "paired_diff_auc_mean": 0.05649959005386357,
+      "val_auc": 0.8958660526944001
+    },
+    {
+      "added_column": "dnrday",
+      "meaning": "day of DNR order, mostly after T0",
+      "cv_auc_mean": 0.8396977838102194,
+      "paired_diff_auc_mean": 0.010028475236383774,
+      "val_auc": 0.8521723561709239
+    },
+    {
+      "added_column": "slos",
+      "meaning": "days entry->discharge (post-outcome)",
+      "cv_auc_mean": 0.834879848669959,
+      "paired_diff_auc_mean": 0.005210540096123697,
+      "val_auc": 0.84947104572125
+    },
+    {
+      "added_column": "charges",
+      "meaning": "whole-stay charges (post-T0)",
+      "cv_auc_mean": 0.829528326120148,
+      "paired_diff_auc_mean": -0.000140982453687446,
+      "val_auc": 0.8482271864909349
+    },
+    {
+      "added_column": "totcst",
+      "meaning": "whole-stay cost (post-T0)",
+      "cv_auc_mean": 0.8293273859759553,
+      "paired_diff_auc_mean": -0.00034192259788015325,
+      "val_auc": 0.8497788694701661
+    }
+  ],
+  "sensitivity": [
+    {
+      "feature_set": "main",
+      "n_columns": 25,
+      "cv_auc_mean": 0.8296693085738354,
+      "cv_auc_sd": 0.01208348823687644,
+      "paired_diff_vs_main_mean": 0.0,
+      "paired_diff_vs_main_sd": 0.0,
+      "cv_f1_mean": 0.7037690730048858,
+      "val_auc": 0.8494066540186704
+    },
+    {
+      "feature_set": "conservative",
+      "n_columns": 24,
+      "cv_auc_mean": 0.8035447872629646,
+      "cv_auc_sd": 0.014218483422224641,
+      "paired_diff_vs_main_mean": -0.026124521310870653,
+      "paired_diff_vs_main_sd": 0.006490267871616524,
+      "cv_f1_mean": 0.6849861166774208,
+      "val_auc": 0.8198131698307598
+    },
+    {
+      "feature_set": "liberal",
+      "n_columns": 28,
+      "cv_auc_mean": 0.82859538652674,
+      "cv_auc_sd": 0.012276990380551767,
+      "paired_diff_vs_main_mean": -0.0010739220470954414,
+      "paired_diff_vs_main_sd": 0.0015704180091262526,
+      "cv_f1_mean": 0.7022488262788243,
+      "val_auc": 0.8480748451458079
+    }
+  ],
+  "excluded_screen": [
+    {
+      "column": "d.time",
+      "reason_excluded": "follow-up time (post-outcome)",
+      "single_feature_oof_auc": 0.9686130585674817,
+      "missing_indicator_auc": null,
+      "above_0.80": true
+    },
+    {
+      "column": "sfdm2",
+      "reason_excluded": "other outcome (month-2 disability)",
+      "single_feature_oof_auc": 0.9234202917973696,
+      "missing_indicator_auc": 0.597212624542976,
+      "above_0.80": true
+    },
+    {
+      "column": "surv2m",
+      "reason_excluded": "model survival estimate (maintainer)",
+      "single_feature_oof_auc": 0.8308805155245079,
+      "missing_indicator_auc": null,
+      "above_0.80": true
+    },
+    {
+      "column": "avtisst",
+      "reason_excluded": "TISS days 3-25 (post-T0)",
+      "single_feature_oof_auc": 0.8263032077887087,
+      "missing_indicator_auc": 0.5030703848425073,
+      "above_0.80": true
+    },
+    {
+      "column": "dnr",
+      "reason_excluded": "DNR order, mostly after T0 (maintainer)",
+      "single_feature_oof_auc": 0.8096202599679752,
+      "missing_indicator_auc": 0.5000701503101272,
+      "above_0.80": true
+    },
+    {
+      "column": "surv6m",
+      "reason_excluded": "model survival estimate (maintainer)",
+      "single_feature_oof_auc": 0.8005055184910633,
+      "missing_indicator_auc": null,
+      "above_0.80": true
+    },
+    {
+      "column": "aps",
+      "reason_excluded": "score from earlier model (maintainer)",
+      "single_feature_oof_auc": 0.7855191786061797,
+      "missing_indicator_auc": null,
+      "above_0.80": false
+    },
+    {
+      "column": "sps",
+      "reason_excluded": "score from earlier model (maintainer)",
+      "single_feature_oof_auc": 0.7691102881537415,
+      "missing_indicator_auc": null,
+      "above_0.80": false
+    },
+    {
+      "column": "prg2m",
+      "reason_excluded": "physician estimate (maintainer)",
+      "single_feature_oof_auc": 0.7675161136309382,
+      "missing_indicator_auc": 0.52525751445934,
+      "above_0.80": false
+    },
+    {
+      "column": "prg6m",
+      "reason_excluded": "physician estimate (maintainer)",
+      "single_feature_oof_auc": 0.7388816993546171,
+      "missing_indicator_auc": 0.5257867828439564,
+      "above_0.80": false
+    },
+    {
+      "column": "death",
+      "reason_excluded": "other outcome (death by 1994)",
+      "single_feature_oof_auc": 0.7137370012522354,
+      "missing_indicator_auc": null,
+      "above_0.80": false
+    },
+    {
+      "column": "dzclass",
+      "reason_excluded": "deterministic function of dzgroup",
+      "single_feature_oof_auc": 0.7075152620550341,
+      "missing_indicator_auc": null,
+      "above_0.80": false
+    },
+    {
+      "column": "charges",
+      "reason_excluded": "whole-stay charges (post-T0)",
+      "single_feature_oof_auc": 0.6721733787600217,
+      "missing_indicator_auc": 0.5007619684805233,
+      "above_0.80": false
+    },
+    {
+      "column": "totcst",
+      "reason_excluded": "whole-stay cost (post-T0)",
+      "single_feature_oof_auc": 0.6523993674605866,
+      "missing_indicator_auc": 0.5086481197622847,
+      "above_0.80": false
+    },
+    {
+      "column": "totmcst",
+      "reason_excluded": "whole-stay micro-cost (post-T0)",
+      "single_feature_oof_auc": 0.6018600825889024,
+      "missing_indicator_auc": 0.5315205236773002,
+      "above_0.80": false
+    },
+    {
+      "column": "adlsc",
+      "reason_excluded": "pre-imputed by data providers",
+      "single_feature_oof_auc": 0.5978755624240039,
+      "missing_indicator_auc": null,
+      "above_0.80": false
+    },
+    {
+      "column": "edu",
+      "reason_excluded": "interview; timing pattern (F-12)",
+      "single_feature_oof_auc": 0.5739017811896654,
+      "missing_indicator_auc": 0.5545439601630001,
+      "above_0.80": false
+    },
+    {
+      "column": "dnrday",
+      "reason_excluded": "day of DNR order, mostly after T0",
+      "single_feature_oof_auc": 0.5672187426272373,
+      "missing_indicator_auc": 0.5000701503101272,
+      "above_0.80": false
+    },
+    {
+      "column": "adls",
+      "reason_excluded": "surrogate interview; timing pattern (F-12)",
+      "single_feature_oof_auc": 0.5283698673356423,
+      "missing_indicator_auc": 0.5181631717153949,
+      "above_0.80": false
+    },
+    {
+      "column": "slos",
+      "reason_excluded": "days entry->discharge (post-outcome)",
+      "single_feature_oof_auc": 0.52330019865451,
+      "missing_indicator_auc": null,
+      "above_0.80": false
+    },
+    {
+      "column": "income",
+      "reason_excluded": "interview; timing pattern (F-12)",
+      "single_feature_oof_auc": 0.5228020791016292,
+      "missing_indicator_auc": 0.5349369484824499,
+      "above_0.80": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Boosting grid (5 stored folds). For each base-tree depth and learning rate: the best selectable number of rounds (OOF Macro-F1 at own threshold, tie-break PR-AUC) with its held-out (pooled OOF) and training-fold (in-sample) ROC-AUC; the number of rounds at which the held-out ROC-AUC peaks on the curve grid; both ROC-AUCs after 1000 rounds.}
+\label{tab:q4d_boosting}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrl}
+\toprule
+Model & Depth & \makecell[b]{Learning \\ rate} & \makecell[b]{Best \\ rounds} & \makecell[b]{OOF \\ Macro-F1} & \makecell[b]{Held-out \\ ROC-AUC} & \makecell[b]{Train-fold \\ ROC-AUC} & \makecell[b]{Peak AUC \\ rounds} & \makecell[b]{Peak \\ held-out AUC} & \makecell[b]{Held-out AUC \\ at 1000} & \makecell[b]{Train-fold AUC \\ at 1000} & Selected \\
+\midrule
+AdaBoost & 1 & 0.05 & 1,000 & 0.722 & 0.826 & 0.837 & 1,000 & 0.826 & 0.826 & 0.837 &  \\
+AdaBoost & 1 & 0.1 & 1,000 & 0.723 & 0.829 & 0.841 & 1,000 & 0.829 & 0.829 & 0.841 &  \\
+AdaBoost & 1 & 0.2 & 1,000 & 0.726 & 0.830 & 0.844 & 1,000 & 0.830 & 0.830 & 0.844 &  \\
+AdaBoost & 1 & 0.5 & 1,000 & 0.725 & 0.829 & 0.847 & 1,000 & 0.829 & 0.829 & 0.847 &  \\
+AdaBoost & 1 & 1 & 750 & 0.722 & 0.826 & 0.853 & 400 & 0.826 & 0.825 & 0.856 &  \\
+\midrule
+AdaBoost & 2 & 0.05 & 1,000 & 0.725 & 0.831 & 0.850 & 1,000 & 0.831 & 0.831 & 0.850 &  \\
+AdaBoost & 2 & 0.1 & 750 & 0.728 & 0.832 & 0.852 & 1,000 & 0.832 & 0.832 & 0.854 & yes \\
+AdaBoost & 2 & 0.2 & 500 & 0.727 & 0.831 & 0.853 & 1,000 & 0.831 & 0.831 & 0.858 &  \\
+AdaBoost & 2 & 0.5 & 750 & 0.724 & 0.827 & 0.864 & 300 & 0.827 & 0.826 & 0.867 &  \\
+AdaBoost & 2 & 1 & 50 & 0.716 & 0.821 & 0.854 & 40 & 0.821 & 0.819 & 0.901 &  \\
+\midrule
+Gradient boosting & 2 & 0.01 & 1,000 & 0.726 & 0.832 & 0.861 & 1,000 & 0.832 & 0.832 & 0.861 &  \\
+Gradient boosting & 2 & 0.02 & 1,000 & 0.727 & 0.833 & 0.880 & 1,000 & 0.833 & 0.833 & 0.880 &  \\
+Gradient boosting & 2 & 0.05 & 300 & 0.727 & 0.833 & 0.872 & 300 & 0.833 & 0.830 & 0.916 &  \\
+Gradient boosting & 2 & 0.1 & 200 & 0.728 & 0.833 & 0.881 & 125 & 0.833 & 0.824 & 0.953 &  \\
+Gradient boosting & 2 & 0.2 & 200 & 0.726 & 0.831 & 0.908 & 150 & 0.833 & 0.815 & 0.984 &  \\
+\midrule
+Gradient boosting & 3 & 0.01 & 1,000 & 0.729 & 0.835 & 0.891 & 1,000 & 0.835 & 0.835 & 0.891 &  \\
+Gradient boosting & 3 & 0.02 & 500 & 0.729 & 0.835 & 0.891 & 500 & 0.835 & 0.833 & 0.922 &  \\
+Gradient boosting & 3 & 0.05 & 300 & 0.729 & 0.833 & 0.909 & 200 & 0.834 & 0.825 & 0.973 &  \\
+Gradient boosting & 3 & 0.1 & 50 & 0.729 & 0.833 & 0.869 & 100 & 0.834 & 0.816 & 0.996 &  \\
+Gradient boosting & 3 & 0.2 & 100 & 0.728 & 0.829 & 0.923 & 40 & 0.832 & 0.806 & 1.000 &  \\
+\midrule
+Gradient boosting & 4 & 0.01 & 500 & 0.732 & 0.834 & 0.899 & 700 & 0.834 & 0.834 & 0.927 &  \\
+Gradient boosting & 4 & 0.02 & 200 & 0.734 & 0.832 & 0.890 & 300 & 0.834 & 0.832 & 0.964 & yes \\
+Gradient boosting & 4 & 0.05 & 100 & 0.733 & 0.833 & 0.899 & 125 & 0.833 & 0.823 & 0.998 &  \\
+Gradient boosting & 4 & 0.1 & 50 & 0.733 & 0.833 & 0.901 & 75 & 0.833 & 0.815 & 1.000 &  \\
+Gradient boosting & 4 & 0.2 & 25 & 0.728 & 0.831 & 0.899 & 25 & 0.831 & 0.807 & 1.000 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

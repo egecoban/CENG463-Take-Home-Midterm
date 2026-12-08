@@ -1,0 +1,78 @@
+{
+  "finalized_family": "lr",
+  "threshold": 0.42,
+  "params": {
+    "C": 1.0,
+    "class_weight": null,
+    "imputation": "normal",
+    "log": false
+  },
+  "counts": {
+    "TN": 1197,
+    "TP": 260,
+    "FN": 212,
+    "FP": 152
+  },
+  "share_ge_0.5": {
+    "FP": 0.18421052631578946,
+    "FN": 0.6226415094339622
+  },
+  "share_median": {
+    "FP": 0.3815046558457349,
+    "FN": 0.5438612835182833
+  },
+  "fn_by_probability_band": {
+    "p < 0.10": 24,
+    "0.10 <= p < 0.20": 43,
+    "0.20 <= p < 0.42": 145
+  },
+  "baseline_logit": -1.5356016756181434,
+  "threshold_logit": -0.3227733922630512,
+  "gap": 1.2128282833550923,
+  "baseline_probability": 0.17717557162820258,
+  "fn_net_push_positive": 155,
+  "fn_insufficient_upward_push": 103,
+  "fp_net_push_below_gap": 0,
+  "adlp_not_recorded_share": {
+    "FN": 0.8349056603773585,
+    "FP": 1.0,
+    "TN": 0.4227234753550543,
+    "TP": 0.9961538461538462
+  },
+  "slos_median_by_kind": {
+    "FN": 13.0,
+    "FP": 27.0,
+    "TN": 10.0,
+    "TP": 9.0
+  },
+  "slos_iqr_by_kind": {
+    "FN": {
+      "0.25": 7.0,
+      "0.75": 26.25
+    },
+    "FP": {
+      "0.25": 15.0,
+      "0.75": 44.25
+    },
+    "TN": {
+      "0.25": 6.0,
+      "0.75": 17.0
+    },
+    "TP": {
+      "0.25": 5.0,
+      "0.75": 21.0
+    }
+  },
+  "coef_top": {
+    "missing_adlp": 1.8,
+    "dzgroup_MOSF w/Malig": 1.089,
+    "dementia": -0.738,
+    "dzgroup_Colon Cancer": -0.714,
+    "dzgroup_CHF": -0.7,
+    "missing_wblc": -0.668,
+    "missing_crea": -0.63,
+    "scoma": 0.528,
+    "dzgroup_Coma": 0.501,
+    "dzgroup_COPD": -0.473
+  }
+}

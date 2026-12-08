@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Irreducible-noise floor (training partition): vehicles with identical values on all 15 predictors (e.g.\ sister models or body styles of one make and year) still differ in comb08. No model using only these predictors can separate them, so the pooled within-group SD is a rough lower bound for the RMSE (estimated on the duplicated configurations only) and $1 - s^2_{within} / s^2_{total}$ a rough ceiling for $R^2$. The last row is label-free.}
+\label{tab:q3a_noise_floor}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{9.5cm}l}
+\toprule
+Quantity & Value \\
+\midrule
+In-scope rows that duplicate an earlier row's predictors (all partitions) & 13,239 \\
+Training rows in groups of $\geq$ 2 identical predictor rows & 12,386 (42.7 \%) in 5,286 groups \\
+Groups whose comb08 values all agree & 49.2 \% \\
+Groups whose comb08 range is $\geq$ 3 MPG & 7.5 \% \\
+Largest comb08 range within a group & 19 MPG \\
+Pooled within-group SD of comb08 (noise floor for RMSE) & 1.00 MPG \\
+Training SD of comb08 & 5.59 MPG \\
+Implied ceiling on $R^2$ ($1 - s^2_{within} / s^2_{total}$) & 0.968 \\
+Validation / test rows with an identical predictor row in training & 13.0 \% / 13.8 \% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

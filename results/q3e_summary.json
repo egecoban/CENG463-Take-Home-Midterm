@@ -1,0 +1,88 @@
+{
+  "best_linear_by_cv": "lasso",
+  "best_nonlinear_by_cv": "rf",
+  "convergence_warnings": 0,
+  "validation": {
+    "dummy": {
+      "val_mae": 4.0182079627555,
+      "val_rmse": 5.474938390988425,
+      "val_r2": -0.002447334954925884
+    },
+    "ols": {
+      "val_mae": 1.6727419118577556,
+      "val_rmse": 2.3864218057168474,
+      "val_r2": 0.8095427496582428
+    },
+    "ridge": {
+      "val_mae": 1.6624759355745933,
+      "val_rmse": 2.388694164328253,
+      "val_r2": 0.8091798689449013
+    },
+    "lasso": {
+      "val_mae": 1.6695708807974907,
+      "val_rmse": 2.39036398629002,
+      "val_r2": 0.8089129892230675
+    },
+    "tree": {
+      "val_mae": 1.3959391502687069,
+      "val_rmse": 1.9723309025463556,
+      "val_r2": 0.8699043871536933
+    },
+    "rf": {
+      "val_mae": 1.1539342226307878,
+      "val_rmse": 1.7021580890933545,
+      "val_r2": 0.9031046627368883
+    }
+  },
+  "share_abs_resid_gt_3": {
+    "lasso": 0.13748071979434448,
+    "rf": 0.07434447300771209
+  },
+  "large_residual_rows": [
+    8572,
+    7829,
+    7534,
+    5424,
+    7912,
+    5489,
+    5408,
+    5309,
+    3964,
+    9105
+  ],
+  "n_abs_resid_gt_5": 180,
+  "groups_abs_resid_gt_5": {
+    "Kia | Niro": 21,
+    "Mitsubishi | Mirage": 21,
+    "Mazda | 3": 19,
+    "Kia | Optima": 14,
+    "Hyundai | Sonata": 12,
+    "Subaru | Justy": 9,
+    "BMW | 3 Series": 9,
+    "Peugeot | 405": 8,
+    "Lexus | LS": 8,
+    "Kia | Sportage": 6,
+    "Yugo | GV/GVX": 5,
+    "INEOS Automotive | Grenadier": 4,
+    "Mazda | 6": 3,
+    "Toyota | Land Cruiser": 3,
+    "Hyundai | Santa Fe": 3,
+    "Mercedes-Benz | AMG GT": 3,
+    "Mercedes-Benz | 190": 3,
+    "Audi | Q3": 3,
+    "GMC | Canyon": 3,
+    "Lotus | Esprit": 3,
+    "GMC | Jimmy": 3,
+    "Nissan | NV200 NYC Taxi": 2,
+    "Nissan | Pickup": 2,
+    "Chevrolet | City Express Cargo Van": 2,
+    "Plymouth | Neon": 2,
+    "Toyota | Yaris": 2,
+    "Dodge | Neon": 2,
+    "Mazda | 2": 1,
+    "Mercedes-Benz | SLS AMG": 1,
+    "STI | S209": 1,
+    "Bentley | Arnage": 1,
+    "Toyota | Sienna": 1
+  }
+}

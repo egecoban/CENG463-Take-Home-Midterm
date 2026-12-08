@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Coefficients of the continuous and binary predictors (MPG per training SD) for OLS, Ridge ($\alpha$ = 562.341) and Lasso ($\alpha$ = 0.01), fitted on the whole training partition, and their SD over the five grouped fold fits (stability). OLS uses one-hot columns with the first level dropped (Ridge / Lasso: all levels), so only the predictors listed here are directly comparable; the last two rows count all coefficients of each model. Correlated pairs (training Spearman): displ--cylinders 0.93, year--gears 0.81.}
+\label{tab:q3d_coefficients}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Predictor & \makecell[b]{OLS \\ coef.} & \makecell[b]{Ridge \\ coef.} & \makecell[b]{Lasso \\ coef.} & \makecell[b]{OLS \\ fold SD} & \makecell[b]{Ridge \\ fold SD} & \makecell[b]{Lasso \\ fold SD} \\
+\midrule
+year & 1.112 & 0.988 & 1.051 & 0.093 & 0.077 & 0.096 \\
+displ & -2.337 & -2.054 & -2.334 & 0.061 & 0.041 & 0.057 \\
+cylinders & -0.731 & -0.924 & -0.758 & 0.036 & 0.030 & 0.040 \\
+gears & 0.226 & 0.246 & 0.192 & 0.078 & 0.068 & 0.079 \\
+turbo & -0.710 & -0.640 & -0.699 & 0.038 & 0.034 & 0.033 \\
+supercharger & -0.207 & -0.201 & -0.198 & 0.022 & 0.021 & 0.020 \\
+cvt & 0.860 & 0.864 & 0.864 & 0.047 & 0.049 & 0.050 \\
+is\_hybrid & 0.942 & 0.927 & 0.933 & 0.090 & 0.088 & 0.090 \\
+is\_ffv & 0.106 & 0.103 & 0.088 & 0.019 & 0.018 & 0.019 \\
+\midrule
+non-zero coefficients & 100 / 100 & 106 / 106 & 93 / 106 & -- & -- & -- \\
+L2 norm (all coefficients) & 6.065 & 3.659 & 3.904 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

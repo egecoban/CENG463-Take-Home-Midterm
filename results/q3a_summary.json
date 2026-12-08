@@ -1,0 +1,130 @@
+{
+  "rows_in_scope": 48454,
+  "partition_rows": {
+    "train": 29018,
+    "val": 9725,
+    "test": 9711
+  },
+  "fold_rows": [
+    5804,
+    5804,
+    5804,
+    5803,
+    5803
+  ],
+  "harmonic_mean_check": {
+    "rows_with_unrounded_city_hwy": 11070,
+    "exact_match_from_unrounded": 0.973170731707317,
+    "exact_match_from_rounded": 0.8159762905782618,
+    "within_1_mpg_from_rounded": 1.0
+  },
+  "co2_times_mpg_by_fuel": {
+    "Regular Gasoline": {
+      "median": 8887.0,
+      "p05": 8775.0,
+      "p95": 8980.0,
+      "n": 18862
+    },
+    "Midgrade Gasoline": {
+      "median": 8924.0,
+      "p05": 8736.0,
+      "p95": 9062.5,
+      "n": 46
+    },
+    "Premium Gasoline": {
+      "median": 8887.0,
+      "p05": 8690.0,
+      "p95": 9051.0,
+      "n": 9325
+    },
+    "Diesel": {
+      "median": 10180.0,
+      "p05": 10059.0,
+      "p95": 10275.0,
+      "n": 785
+    }
+  },
+  "guzzler": {
+    "rows": 1640,
+    "max_comb08": 19.0,
+    "max_comb08_without": 59.0
+  },
+  "make_encoding": {
+    "makes_in_train": 108,
+    "onehot_columns": 51,
+    "makes_merged": 58,
+    "train_rows_merged": 447,
+    "makes_in_scope_with_50_rows_all_partitions": 55
+  },
+  "target_train": {
+    "n": 29018,
+    "mean": 20.825832242056656,
+    "sd": 5.591546095977255,
+    "skew": 1.2646513931431982,
+    "quantiles": {
+      "0.01": 11.0,
+      "0.25": 17.0,
+      "0.5": 20.0,
+      "0.75": 24.0,
+      "0.99": 40.0
+    },
+    "min": 8.0,
+    "max": 59.0,
+    "log_skew": 0.13490343523712586
+  },
+  "continuous_spearman_pairs": [
+    {
+      "a": "year",
+      "b": "displ",
+      "spearman_r": 0.02892161715239879
+    },
+    {
+      "a": "year",
+      "b": "cylinders",
+      "spearman_r": 0.04364881527166714
+    },
+    {
+      "a": "year",
+      "b": "gears",
+      "spearman_r": 0.813722234430115
+    },
+    {
+      "a": "displ",
+      "b": "cylinders",
+      "spearman_r": 0.9287435642998837
+    },
+    {
+      "a": "displ",
+      "b": "gears",
+      "spearman_r": 0.01431392086813491
+    },
+    {
+      "a": "cylinders",
+      "b": "gears",
+      "spearman_r": 0.05718004323841412
+    }
+  ],
+  "continuous_spearman_with_comb08_train": {
+    "year": 0.22806288237213038,
+    "displ": -0.8207331455206318,
+    "cylinders": -0.781833163756567,
+    "gears": 0.2176015304501885
+  },
+  "noise_floor": {
+    "train_rows_duplicated": 12386,
+    "groups": 5286,
+    "within_sd": 1.0017480174687703,
+    "train_sd": 5.591546095977255,
+    "r2_ceiling": 0.967903833506328,
+    "share_groups_range0": 0.49167612561483165,
+    "max_range": 19.0,
+    "twins_in_train": {
+      "val": 0.13028277634961438,
+      "test": 0.13839975285758419
+    },
+    "all_rows_duplicated": 13239
+  },
+  "outlier_upper_fence": 34.5,
+  "high_target_rows": 577,
+  "high_target_hybrid_share": 0.5493934142114385
+}

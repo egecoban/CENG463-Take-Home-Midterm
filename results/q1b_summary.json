@@ -1,0 +1,246 @@
+{
+  "full_data_pct_died": 25.919824272377813,
+  "actual_split": [
+    {
+      "partition": "all",
+      "n": 9105,
+      "n_died": 2360,
+      "pct_died": 25.919824272377813,
+      "deviation_pp": 0.0
+    },
+    {
+      "partition": "train",
+      "n": 5463,
+      "n_died": 1416,
+      "pct_died": 25.919824272377813,
+      "deviation_pp": 0.0
+    },
+    {
+      "partition": "val",
+      "n": 1821,
+      "n_died": 472,
+      "pct_died": 25.919824272377813,
+      "deviation_pp": 0.0
+    },
+    {
+      "partition": "test",
+      "n": 1821,
+      "n_died": 472,
+      "pct_died": 25.919824272377813,
+      "deviation_pp": 0.0
+    }
+  ],
+  "stored_cv_folds_max_absdev_pp": 0.06370729212356041,
+  "repeated_split_comparison": [
+    {
+      "quantity": "class-rate |deviation| (pp)",
+      "partition": "train",
+      "scheme": "random",
+      "mean": 0.2935749588138386,
+      "median": 0.2379644883763521,
+      "p95": 0.7321984257733893,
+      "max": 1.2996522057477562
+    },
+    {
+      "quantity": "class-rate |deviation| (pp)",
+      "partition": "train",
+      "scheme": "stratified",
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "quantity": "class-rate |deviation| (pp)",
+      "partition": "val",
+      "scheme": "random",
+      "mean": 0.7105985722130698,
+      "median": 0.6040637012630468,
+      "p95": 1.705107084019767,
+      "max": 2.965403624382204
+    },
+    {
+      "quantity": "class-rate |deviation| (pp)",
+      "partition": "val",
+      "scheme": "stratified",
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "quantity": "class-rate |deviation| (pp)",
+      "partition": "test",
+      "scheme": "random",
+      "mean": 0.7326743547501374,
+      "median": 0.6040637012630468,
+      "p95": 1.8121911037891236,
+      "max": 3.130148270181221
+    },
+    {
+      "quantity": "class-rate |deviation| (pp)",
+      "partition": "test",
+      "scheme": "stratified",
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    {
+      "quantity": "max dzgroup-share |deviation| (pp)",
+      "partition": "train",
+      "scheme": "random",
+      "mean": 0.4894856306058943,
+      "median": 0.4612850082372319,
+      "p95": 0.8420281896393933,
+      "max": 1.1715174812374107
+    },
+    {
+      "quantity": "max dzgroup-share |deviation| (pp)",
+      "partition": "train",
+      "scheme": "stratified",
+      "mean": 0.48258099945085114,
+      "median": 0.45762401610836556,
+      "p95": 0.8239062786015033,
+      "max": 1.208127402526088
+    },
+    {
+      "quantity": "max dzgroup-share |deviation| (pp)",
+      "partition": "val",
+      "scheme": "random",
+      "mean": 1.2068643602416254,
+      "median": 1.1312465678198795,
+      "p95": 2.086765513454142,
+      "max": 3.8989566172432766
+    },
+    {
+      "quantity": "max dzgroup-share |deviation| (pp)",
+      "partition": "val",
+      "scheme": "stratified",
+      "mean": 1.1812191103789125,
+      "median": 1.098297638660073,
+      "p95": 2.0538165842943434,
+      "max": 3.4047226798462393
+    },
+    {
+      "quantity": "max dzgroup-share |deviation| (pp)",
+      "partition": "test",
+      "scheme": "random",
+      "mean": 1.1845579352004392,
+      "median": 1.1202635914332792,
+      "p95": 2.0318506315211424,
+      "max": 3.514552443712243
+    },
+    {
+      "quantity": "max dzgroup-share |deviation| (pp)",
+      "partition": "test",
+      "scheme": "stratified",
+      "mean": 1.1824052718286655,
+      "median": 1.1202635914332766,
+      "p95": 2.086765513454142,
+      "max": 3.624382207578253
+    }
+  ],
+  "cv_fold_comparison": [
+    {
+      "scheme": "StratifiedKFold",
+      "mean": 0.06370729212356041,
+      "p95": 0.06370729212356041,
+      "max": 0.06370729212356041
+    },
+    {
+      "scheme": "random KFold",
+      "mean": 1.792585453103374,
+      "p95": 3.138488499276257,
+      "max": 4.729764016734722
+    },
+    {
+      "scheme": "stored fixed folds (seed 463)",
+      "mean": 0.06370729212356041,
+      "p95": null,
+      "max": null
+    }
+  ],
+  "sample_size": [
+    {
+      "n": 200,
+      "scheme": "random",
+      "n_val": 40,
+      "mean": 4.731,
+      "p95": 11.5,
+      "max": 19.0
+    },
+    {
+      "n": 200,
+      "scheme": "stratified",
+      "n_val": 40,
+      "mean": 0.6930000000000001,
+      "p95": 1.5000000000000013,
+      "max": 1.5000000000000013
+    },
+    {
+      "n": 500,
+      "scheme": "random",
+      "n_val": 100,
+      "mean": 3.1036000000000006,
+      "p95": 7.999999999999999,
+      "max": 11.799999999999999
+    },
+    {
+      "n": 500,
+      "scheme": "stratified",
+      "n_val": 100,
+      "mean": 0.2912000000000001,
+      "p95": 0.6000000000000005,
+      "max": 0.6000000000000005
+    },
+    {
+      "n": 1000,
+      "scheme": "random",
+      "n_val": 200,
+      "mean": 2.1934,
+      "p95": 5.300000000000002,
+      "max": 10.099999999999998
+    },
+    {
+      "n": 1000,
+      "scheme": "stratified",
+      "n_val": 200,
+      "mean": 0.1398000000000001,
+      "p95": 0.30000000000000027,
+      "max": 0.30000000000000027
+    },
+    {
+      "n": 2000,
+      "scheme": "random",
+      "n_val": 400,
+      "mean": 1.6194000000000002,
+      "p95": 3.9024999999999954,
+      "max": 6.550000000000001
+    },
+    {
+      "n": 2000,
+      "scheme": "stratified",
+      "n_val": 400,
+      "mean": 0.06880000000000007,
+      "p95": 0.15000000000000013,
+      "max": 0.15000000000000013
+    },
+    {
+      "n": 9105,
+      "scheme": "random",
+      "n_val": 1821,
+      "mean": 0.6970895112575509,
+      "p95": 1.705107084019767,
+      "max": 2.965403624382204
+    },
+    {
+      "n": 9105,
+      "scheme": "stratified",
+      "n_val": 1821,
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    }
+  ]
+}

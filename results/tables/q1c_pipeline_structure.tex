@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Preprocessing of the main feature set (25 inputs, 49 outputs). Every step is fitted on the fitting rows only (whole training partition here; fitting folds inside CV).}
+\label{tab:q1c_pipeline_structure}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrp{5.2cm}p{4.2cm}r}
+\toprule
+group & \makecell[b]{n \\ inputs} & inputs & steps & \makecell[b]{n \\ outputs} \\
+\midrule
+num\_ind & 10 & pafi, alb, bili, crea, bun, wblc, urine, glucose, ph, adlp & impute (median) + missing indicators; standardise values, indicators stay 0/1 & 20 \\
+num & 9 & meanbp, hrt, resp, age, num.co, hday, scoma, temp, sod & impute (median); standardise & 9 \\
+bin & 2 & diabetes, dementia & impute (median); kept 0/1 & 2 \\
+cat & 4 & sex, race, ca, dzgroup & impute (most frequent); one-hot, unknown -$>$ all-zero & 18 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

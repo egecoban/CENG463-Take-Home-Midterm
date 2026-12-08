@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q5d criteria. Left: raw inputs (validation; Corrupted Macro-F1 = mean over the Q5b 10--75\,\% levels; single-core cost from Q4e / Q5a; rubric scores 1--5). Right: criterion scores in [0, 1] (higher is better: empirical criteria min-max over the six models, rubrics (score $-$ 1) / 4) and the weighted total under the baseline weights 0.35 / 0.25 / 0.20 / 0.10 / 0.10.}
+\label{tab:q5d_criteria}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+Model & \makecell[b]{Val \\ Macro-F1} & \makecell[b]{Val \\ PR-AUC} & \makecell[b]{Corrupted \\ Macro-F1} & \makecell[b]{Rel. \\ drop} & \makecell[b]{Fit \\ s} & \makecell[b]{Predict \\ ms} & \makecell[b]{Interp. \\ rubric} & \makecell[b]{Simplicity \\ rubric} & \makecell[b]{Score \\ Perf.} & \makecell[b]{Score \\ Robust.} & \makecell[b]{Score \\ Interp.} & \makecell[b]{Score \\ Cost} & \makecell[b]{Score \\ Simpl.} & Total \\
+\midrule
+LR & 0.728 & 0.639 & 0.606 & 16.8\% & 0.016 & 3.2 & 4.0 & 4.5 & 0.681 & 0.000 & 0.750 & 0.853 & 0.875 & 0.561 \\
+CatNB & 0.708 & 0.576 & 0.614 & 13.3\% & 0.008 & 1.7 & 3.5 & 3.5 & 0.000 & 0.079 & 0.625 & 1.000 & 0.625 & 0.307 \\
+DT & 0.719 & 0.581 & 0.707 & 1.7\% & 0.027 & 2.3 & 5.0 & 5.0 & 0.216 & 1.000 & 1.000 & 0.862 & 1.000 & 0.712 \\
+RF & 0.739 & 0.665 & 0.675 & 8.6\% & 0.344 & 12.9 & 2.0 & 3.5 & 1.000 & 0.686 & 0.250 & 0.404 & 0.625 & 0.674 \\
+AdaBoost & 0.736 & 0.654 & 0.666 & 9.5\% & 4.400 & 49.1 & 1.5 & 2.5 & 0.898 & 0.595 & 0.125 & 0.000 & 0.375 & 0.526 \\
+GB & 0.738 & 0.660 & 0.684 & 7.4\% & 2.127 & 5.7 & 1.5 & 2.5 & 0.970 & 0.772 & 0.125 & 0.381 & 0.375 & 0.633 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

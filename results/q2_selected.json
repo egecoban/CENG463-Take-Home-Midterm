@@ -1,0 +1,63 @@
+{
+  "dummy": {
+    "config_id": 0,
+    "params": {},
+    "threshold": 0.5,
+    "oof_macro_f1": 0.4255520504731861,
+    "oof_pr_auc": 0.2591982427237781,
+    "oof_roc_auc": 0.5,
+    "n_configs": 1
+  },
+  "lr": {
+    "config_id": 50,
+    "params": {
+      "C": 1.0,
+      "class_weight": null,
+      "imputation": "normal",
+      "log": false
+    },
+    "threshold": 0.42,
+    "oof_macro_f1": 0.7282728787829341,
+    "oof_pr_auc": 0.6323067398692478,
+    "oof_roc_auc": 0.8310087754198896,
+    "n_configs": 88
+  },
+  "knn": {
+    "config_id": 43,
+    "params": {
+      "k": 75,
+      "weights": "uniform",
+      "imputation": "normal",
+      "log": true
+    },
+    "threshold": 0.33,
+    "oof_macro_f1": 0.7197043414794609,
+    "oof_pr_auc": 0.5947156797066698,
+    "oof_roc_auc": 0.8074500501871372,
+    "n_configs": 64
+  },
+  "catnb": {
+    "config_id": 27,
+    "params": {
+      "alpha": 5.0,
+      "bins": 8
+    },
+    "threshold": 0.5,
+    "oof_macro_f1": 0.7013693630563951,
+    "oof_pr_auc": 0.5672604386127624,
+    "oof_roc_auc": 0.8009554751444539,
+    "n_configs": 30
+  },
+  "gnb": {
+    "config_id": 8,
+    "params": {
+      "var_smoothing": 0.1,
+      "log": false
+    },
+    "threshold": 0.59,
+    "oof_macro_f1": 0.7028932455361521,
+    "oof_pr_auc": 0.5685063275530777,
+    "oof_roc_auc": 0.7987733991420024,
+    "n_configs": 10
+  }
+}

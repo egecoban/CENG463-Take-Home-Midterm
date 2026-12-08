@@ -1,0 +1,361 @@
+\section{Results and interpretation}\label{sec:results}
+
+\subsection{Classification baselines and threshold choice (Q2)}\label{sec:results-q2}
+\restable{q2c_validation_metrics}
+\restable{q2c_per_class}
+\restable{q2c_confusion}
+\resfigure{q2c_roc_pr}{Validation ROC and precision--recall curves of the Q2 candidates.}
+For SUPPORT2's 25.9\,\% mortality prevalence, no single metric tells the full story: Macro-F1 at an
+explicit threshold paired with PR-AUC is the most informative combination
+(\cref{tab:q2c_validation_metrics,fig:q2c_roc_pr}). Aggregate accuracy is misleading because the
+majority-class dummy reaches 74.1\,\% accuracy while detecting zero of the 472 validation deaths
+(died recall 0.000, Macro-F1 0.426; \cref{tab:q2c_per_class,tab:q2c_confusion}). ROC-AUC is useful
+for threshold-free ranking, but large true-negative counts soften false-positive penalties when
+survivors make up 74.1\,\% of the validation cohort. PR-AUC focuses directly on minority-class
+precision and recall (random baseline 0.259), spreading the non-dummy models wider than ROC-AUC
+(0.569--0.639 vs.\ 0.810--0.849) and lifting k-NN from fourth on ROC-AUC (0.810) to second on PR-AUC
+(0.595; \cref{tab:q2c_validation_metrics,fig:q2c_roc_pr}). Pairing PR-AUC with Macro-F1 and
+per-class recall/precision captures both ranking quality and the concrete operating trade-off
+between missed deaths and false alarms.
+
+Across the Q2 baselines, logistic regression leads on every validation summary metric: accuracy
+0.800, Macro-F1 0.728 (matching its 0.728 CV mean), ROC-AUC 0.849, and PR-AUC 0.639
+(\cref{tab:q2c_validation_metrics}). Lowering its cut-off from 0.50 to the frozen 0.42 OOF threshold
+lifts Macro-F1 from 0.697 to 0.728 by catching 56 additional deaths for 49 extra false alarms (260
+vs.\ 204 true positives; \cref{tab:q2c_per_class,tab:q2c_confusion}). Both Naive Bayes models tie
+at 0.708 Macro-F1 and nearly match in ROC-AUC (0.812 for \texttt{CategoricalNB} vs.\ 0.813 for
+\texttt{GaussianNB}), with \texttt{CategoricalNB} slightly ahead on PR-AUC (0.576 vs.\ 0.569).
+\texttt{CategoricalNB} achieves the highest death recall (0.653, detecting 308 of 472 deaths),
+though at the cost of 273 false positives versus 152 for logistic regression
+(\cref{tab:q2c_per_class,tab:q2c_confusion}). Unlike logistic regression (0.42) and k-NN (0.33),
+OOF tuning kept both Naive Bayes thresholds at or above 0.50 (0.50 for \texttt{CategoricalNB}, 0.59
+for \texttt{GaussianNB}), and lowering their effective threshold through uniform priors reduces
+Macro-F1 (Q2d below). k-NN trails on validation Macro-F1 (0.701, down from 0.720 CV) despite the
+second-best PR-AUC (0.595). In addition, averaging 75 neighbours in 49 dimensions compresses its
+predicted probabilities toward the 25.9\,\% base rate, requiring a low 0.33 threshold compared with
+0.50 (Macro-F1 0.701 vs.\ 0.544). Logistic regression at its frozen 0.42 threshold therefore
+advances as the finalised Q2 candidate for error analysis (\cref{sec:errors-q2}) and the Q4
+comparison (\cref{sec:results-q4}); together with \texttt{CategoricalNB}, it also enters the Q5
+candidate set (\cref{sec:results-q5a}).
+
+\restable{q2d_imbalance}
+\resfigure{q2d_classwise_recall}{Class-wise recall before and after the controlled imbalance
+  intervention (fixed threshold 0.5).}
+Aggregate accuracy readily conceals severe minority-class failure on SUPPORT2
+(\cref{tab:q2d_imbalance,fig:q2d_classwise_recall}). At the default 0.50 threshold without imbalance
+handling, k-NN posts 76.6\,\% accuracy---higher than \texttt{CategoricalNB} (76.0\,\%) and above the
+dummy (74.1\,\%)---yet detects only 13.1\,\% of deaths (62 of 472, \cref{tab:q2c_confusion};
+Macro-F1 0.544). Because $k = 75$ uniform neighbours pull local estimates toward the 25.9\,\%
+prevalence, only 4.3\,\% of validation patients cross 0.50. Logistic regression at 0.50 shows the
+same pattern on a milder scale, reaching 79.6\,\% accuracy while missing 56.8\,\% of deaths (died
+recall 0.432; 16.9\,\% predicted deaths).
+
+Every controlled intervention at $t = 0.50$ raises minority recall by trading away survivor recall
+and accuracy (\cref{tab:q2d_imbalance,fig:q2d_classwise_recall}). Training-only oversampling lifts
+k-NN death recall from 0.131 to 0.686 and Macro-F1 from 0.544 to 0.699, even as accuracy drops from
+0.766 to 0.744---showing accuracy moving opposite to minority-class detection. Balanced class
+weights raise logistic regression death recall from 0.432 to 0.784 and reach 0.738 validation
+Macro-F1 (above frozen threshold tuning's 0.728), while lowering accuracy to 0.774 (37.3\,\%
+predicted deaths). Per our validation protocol (\cref{sec:protocol}), we do not switch to balanced
+weights after viewing validation scores. Although threshold tuning posted higher OOF Macro-F1 than
+balanced weights at 0.50 (0.728 vs.\ 0.712), that 0.728 figure includes slight optimism from
+choosing the threshold on the same OOF predictions. At a common 0.50 cut-off, balanced weights lead
+on OOF too (0.712 vs.\ 0.705), while ROC-AUC is virtually identical (0.8309 vs.\ 0.8310 OOF; 0.849
+validation for both; validation PR-AUC 0.634 vs.\ 0.639), indicating nearly identical rankings. By
+contrast, uniform priors lower Macro-F1 for both Naive Bayes models (0.708 to 0.692 for
+\texttt{CategoricalNB}; 0.712 to 0.706 for \texttt{GaussianNB}) despite raising death recall to
+0.742--0.756. Even with empirical priors at $t = 0.50$, both Naive Bayes models already predict
+29.0--31.9\,\% deaths---above the 25.9\,\% prevalence, consistent with over-confident posteriors when conditional independence double-counts correlated
+clinical signals. Uniform priors add a constant log-odds
+shift---mathematically equivalent to lowering the threshold---which inflates predicted deaths to
+38.2--40.6\,\% and erodes death precision from 0.530--0.551 to 0.482--0.504. Across all four
+non-dummy models, validation ROC-AUC remains unchanged in \cref{tab:q2d_imbalance} for Naive Bayes
+(0.812, 0.813) and logistic regression (0.849), and shifts minimally for k-NN (0.810 to 0.807).
+Imbalance interventions therefore move the operating point along essentially the same ranking curve
+rather than adding discriminative signal. Threshold tuning reaches comparable validation Macro-F1
+(0.701--0.728 vs.\ 0.692--0.738) without reweighting the loss, altering class priors, or duplicating
+training rows.
+
+\subsection{Regression, complexity and regularisation (Q3)}\label{sec:results-q3}
+\restable{q3c_complexity}
+\resfigure{q3c_complexity_curves}{Training-fold vs held-out RMSE against model complexity
+  (decision-tree depth, polynomial degree); mean over the 5 grouped training folds, bands $\pm$ 1 SD.}
+Both complexity curves trace the bias--variance trade-off on the 5 grouped training folds, but their
+overfitting regimes behave very differently (\cref{tab:q3c_complexity,fig:q3c_complexity_curves}).
+Shallow decision trees suffer from high bias: at \texttt{max\_depth} $=$ 1 (2 leaves), training RMSE
+(4.219 MPG) and CV RMSE (4.223 MPG) are both high with almost no gap (0.004 MPG). Deepening the tree
+reduces bias until CV RMSE flattens from depth 12 onward and reaches its minimum around
+\texttt{max\_depth} $=$ 15--16. At depth 15, CV RMSE is 2.226 MPG ($R^2 = 0.833$, training RMSE
+0.945 MPG; \cref{tab:q3c_complexity}), edging to 2.225 MPG at depth 16 on the full curve
+(\cref{fig:q3c_complexity_curves}). Beyond this plateau, extra splits mainly fit training noise while
+CV RMSE hovers between 2.23 and 2.27 MPG. At unlimited depth (8,204 leaves), training RMSE drops to
+0.484 MPG---matching the $\sim$0.48 MPG in-sample memorisation floor of duplicated predictor
+rows---whereas CV RMSE remains 2.244 MPG (gap 1.761 MPG).
+
+Polynomial OLS starts with linear underfitting at degree 1 (CV RMSE 2.503 MPG, gap 0.210 MPG) and
+gains from non-linear powers and interactions up to degree 4, where CV RMSE reaches 2.203 MPG (163
+columns, gap 0.338 MPG). At degree 5, CV RMSE turns upward to 2.255 MPG. At degree 6 (303 columns),
+variance explodes: training RMSE keeps falling to 1.761 MPG, whereas CV RMSE jumps to
+$8.194 \pm 7.511$ MPG ($R^2 = -3.899$). Unlike deep trees, which partition locally and plateau on
+held-out folds, high-degree global polynomials most plausibly oscillate wildly when extrapolating to unseen vehicle
+families across grouped folds.
+
+\restable{q3d_shrinkage}
+\resfigure{q3d_cv_curves}{Cross-validated RMSE of Ridge and Lasso against the regularisation strength.}
+\resfigure{q3d_paths}{Ridge and Lasso coefficient paths; correlated pairs highlighted.}
+\restable{q3d_coefficients}
+Tuned Ridge (\texttt{alpha} $=$ 562) and Lasso (\texttt{alpha} $=$ 0.01) both reach 2.500 MPG CV RMSE
+versus 2.503 MPG for OLS, a negligible 0.003 MPG gain
+(\cref{tab:q3b_tuning_summary,tab:q3d_shrinkage,fig:q3d_cv_curves}). With 29,018 training vehicles for only about 100 encoded columns, OLS already has low estimation variance, with cross-fold coefficient
+SDs of only 0.019--0.093 MPG per training SD across continuous and binary predictors (e.g.,
+\texttt{displ} 0.061; \cref{tab:q3d_coefficients}). Linear error on EPA is therefore dominated by
+specification bias rather than variance, leaving little scope for shrinkage to improve predictive
+accuracy.
+
+Along their regularisation paths, L2 and L1 penalties still act very differently
+(\cref{tab:q3d_shrinkage,fig:q3d_paths}). Ridge shrinks the coefficient vector smoothly without
+zeroing weights: all 106 coefficients stay active at \texttt{alpha} $= 10^5$, while the L2 norm drops
+from 3.859 (at 0.001) to 1.313 and CV RMSE reaches 3.917 MPG. Lasso drives weights exactly to zero as
+\texttt{alpha} grows, cutting non-zero coefficients from 93/106 at \texttt{alpha} $=$ 0.01 to 53 at
+0.1, 16 at 0.316 (CV RMSE 2.957 MPG), and 1 (\texttt{displ}) at 3.16 (4.998 MPG). Aggressive sparsity
+therefore trades away substantial accuracy once informative columns are zeroed.
+
+The two strongly correlated pairs---\texttt{displ} with \texttt{cylinders} (Spearman $r_s = 0.93$) and
+\texttt{year} with \texttt{gears} (0.81)---highlight this contrast clearly
+(\cref{tab:q3d_shrinkage,fig:q3d_paths,tab:q3d_coefficients}). Ridge spreads weight more evenly
+across collinear predictors. As \texttt{alpha} rises from 0.001 to 1,000, \texttt{displ} shrinks in
+magnitude from $-2.337$ to $-1.917$ while \texttt{cylinders} grows in magnitude from $-0.731$ to
+$-1.004$, and \texttt{gears} edges from 0.226 to 0.252 as \texttt{year} drops from 1.112 to 0.917. At
+the selected \texttt{alpha} $=$ 562, Ridge also lowers cross-fold coefficient SD on all four
+correlated predictors compared with OLS (e.g., \texttt{displ} 0.041 vs.\ 0.061; \texttt{year} 0.077
+vs.\ 0.093; \cref{tab:q3d_coefficients}). Lasso instead concentrates weight on one member of each
+pair and zeroes the other. Along the path, \texttt{gears} hits zero at \texttt{alpha} $=$ 0.178
+(0.000 vs.\ \texttt{year} 0.281 at 0.316 in \cref{tab:q3d_shrinkage}) and \texttt{cylinders} at
+1.78, leaving \texttt{displ} as the sole active column at 3.16 ($-0.846$).
+
+\restable{q3e_metrics}
+\resfigure{q3e_pred_resid}{Validation predictions vs actual values and residuals vs predictions
+  (best linear and best non-linear model by CV RMSE: Lasso and random forest).}
+Non-linear tree models substantially outperform linear regression on the 9,725 validation vehicles
+(\cref{tab:q3e_metrics}). Random forest leads on every validation metric---MAE 1.154 MPG, RMSE 1.702
+MPG, and $R^2 = 0.903$---ahead of the tuned decision tree (MAE 1.396, RMSE 1.972 MPG, $R^2 = 0.870$).
+OLS, Ridge, and Lasso are virtually indistinguishable at MAE 1.662--1.673 MPG, RMSE 2.386--2.390 MPG,
+and $R^2 = $ 0.809--0.810, while the mean dummy sits at MAE 4.018 and RMSE 5.475 MPG
+($R^2 = -0.002$). In practical terms, random forest predicts combined fuel economy within roughly
+1.15 MPG on average, compared with about 1.67 MPG for linear models.
+
+Across every non-dummy model, RMSE exceeds MAE by 41.3--47.5\,\% (ratios 1.41--1.48, well above the
+$\sim$1.25 ratio expected for Gaussian errors; e.g., 1.702 vs.\ 1.154 MPG for random forest and
+2.386 vs.\ 1.673 MPG for OLS). Because squared error weights large mistakes heavily, this gap points
+to heavy-tailed residuals on a subset of vehicles, visible as scattered large errors in
+\cref{fig:q3e_pred_resid} and examined in \cref{sec:errors-q3}. Validation RMSE is slightly lower
+than 5-fold grouped CV RMSE for every family (e.g., random forest 1.702 vs.\ 1.740 MPG), showing no
+sign of overfitting to the CV selection step despite random forest's low training RMSE (0.531 MPG).
+Compared with the $\sim$1.00 MPG irreducible noise floor set by unmeasured vehicle traits on
+duplicated configurations ($R^2$ ceiling 0.968; \cref{sec:audit-epa}), random forest captures most
+of the predictable non-linear structure. The remaining gap above that floor reflects model error,
+such as generalising to unseen vehicle families. Pre-selected and frozen on training CV (1.740 MPG),
+random forest therefore advances unchanged to the one-shot EPA test evaluation (\cref{sec:test-epa}).
+
+\subsection{Decision trees and ensembles (Q4)}\label{sec:results-q4}
+\subsubsection{Single tree (Q4b)}\label{sec:results-q4b}
+\restable{q4b_criterion}
+\restable{q4b_criterion_paired}
+\resfigure{q4b_tree_complexity}{Decision tree: training-fold and held-out performance as each
+  complexity control is varied from the fully grown tree.}
+\resfigure[0.95\linewidth]{q4b_small_tree}{A small tree (entropy, max depth 3, min leaf 40)
+  fitted on the training partition.}
+\restable{q4b_tree_paths}
+Entropy slightly outperforms Gini on SUPPORT2, though the practical gap is small
+(\cref{tab:q4b_criterion,tab:q4b_criterion_paired}). The best entropy tree reaches 0.711 OOF
+Macro-F1 (ROC-AUC 0.801) versus 0.705 (0.797) for the best Gini tree, a gap smaller than the 0.018--0.019 fold SD; the
+matched-pair comparison is the cleaner yardstick. Across the 60 unpruned pairs (\texttt{ccp\_alpha} $=$ 0), entropy wins 41 times with a mean
+Macro-F1 gain of only $+0.0023$ ($+0.0003$ for \texttt{max\_depth} $\leq$ 4). Including pruned pairs
+widens the apparent mean gap to $+0.0056$ for a mechanical reason: \texttt{ccp\_alpha} is measured in
+each criterion's impurity units, and entropy in bits is roughly double Gini impurity at a 26\,\% base
+rate. The same numeric \texttt{ccp\_alpha} therefore prunes Gini trees more aggressively. At
+\texttt{ccp\_alpha} $=$ 0.002, Gini yields fewer leaves in all 60 matched pairs (7.3 vs.\ 17.4 on
+average; 8.2 vs.\ 25.6 at \texttt{max\_depth} $=$ 8, \texttt{min\_samples\_leaf} $=$ 10). Controlling
+complexity via depth, leaf size, and pruning is still essential to curb in-sample overfitting
+(\cref{fig:q4b_tree_complexity}), yielding a selected entropy tree (\texttt{max\_depth} $=$ 8,
+\texttt{min\_samples\_leaf} $=$ 10, \texttt{ccp\_alpha} $=$ 0.002) with train-fold ROC-AUC 0.839
+versus 0.801 OOF.
+
+The illustrative depth-3 tree (entropy, \texttt{min\_samples\_leaf} $=$ 40, OOF Macro-F1 0.700 at
+threshold 0.40; \cref{fig:q4b_small_tree,tab:q4b_tree_paths}) yields clinically transparent rules
+across four contrasting paths:
+\begin{itemize}
+  \item \textbf{L1 (highest risk --- missing \texttt{adlp}, \texttt{scoma} $>$ 31.5, \texttt{scoma}
+    $>$ 75):} 289 training patients with 79.2\,\% mortality (229 deaths; predicted death). Patients without a recorded day-3 \texttt{adlp} who are also in deep coma face over three
+    times the 25.9\,\% cohort mortality rate.
+  \item \textbf{L3 (elevated risk --- missing \texttt{adlp}, \texttt{scoma} $\leq$ 31.5,
+    \texttt{hday} $>$ 2.5):} 896 patients with 43.3\,\% mortality (predicted death). Even without severe coma, missing self-report paired with delayed study entry may reflect a longer
+    pre-enrolment hospital course, pushing mortality above the 0.40 threshold.
+  \item \textbf{L5 (moderate risk --- missing \texttt{adlp}, \texttt{scoma} $\leq$ 31.5,
+    \texttt{hday} $\leq$ 2.5):} 1,614 patients with 22.2\,\% mortality (predicted survival). Early
+    study entry without severe coma brings risk below the cohort average despite missing
+    \texttt{adlp}.
+  \item \textbf{L8 (lowest risk --- recorded \texttt{adlp}, \texttt{hday} $\leq$ 4.5, \texttt{adlp}
+    $\leq$ 2.5):} 1,570 patients with 3.6\,\% mortality (57 deaths; predicted survival). Early-entry
+    patients able to report low functional disability rarely die in hospital.
+\end{itemize}
+Because the root split tests \texttt{adlp} missingness, this tree reinforces the
+\cref{sec:availability} caveat that predictive rules lean heavily on unmeasured self-report as a
+proxy for acute clinical severity.
+
+\subsubsection{Random forest (Q4c)}
+\restable{q4c_rf_complexity}
+\restable{q4c_max_features}
+\resfigure{q4c_rf_curves}{Random forest: ROC-AUC and Macro-F1 against maximum depth and number of trees
+  (training-fold vs held-out).}
+Averaging 100 deep trees sharply reduces variance relative to any single member tree
+(\cref{tab:q4c_max_features}). At the selected \texttt{max\_features} $=$ \texttt{sqrt} (7 of 49
+columns per split), individual deep trees average only 0.708 ROC-AUC and 0.205 Brier score, whereas
+the 100-tree ensemble jumps to 0.837 ROC-AUC, 0.138 Brier score, and 0.736 OOF Macro-F1 (versus 0.711
+for the best single tuned tree). In the exact Brier decomposition, averaging removes the
+prediction-variance (diversity) term of 0.067, leaving ensemble error governed by the pairwise error
+product (0.1369)---the error shared across member trees.
+
+Feature subsampling improves on pure bagging (\texttt{max\_features} $=$ 1.0, all 49 columns per split) on all
+three held-out measures, though by small margins: under bagging, OOF Macro-F1 drops to 0.723, ROC-AUC to 0.827, and ensemble Brier worsens
+to 0.140 (\cref{tab:q4c_max_features}). Because each candidate split sees only 7 random columns out
+of 49, dominant predictors cannot compete at every node, lowering pairwise prediction correlation
+($\bar\rho_{\text{pred}}$ falls from 0.409 under bagging to 0.383 for \texttt{sqrt} and 0.367 for
+\texttt{log2}). Notably, raw diversity is slightly smaller for \texttt{sqrt} than for bagging (0.067
+vs.\ 0.077) and error correlation $\bar\rho_{\text{err}}$ is slightly higher (0.669 vs.\ 0.644),
+because subsampling also regularises individual trees (single-tree Brier improves from 0.217 to
+0.205 and single-tree AUC from 0.701 to 0.708), yielding a lower shared pairwise error product
+overall (0.1369 vs.\ 0.1394).
+
+The depth and size curves confirm this variance-cancellation mechanism
+(\cref{tab:q4c_rf_complexity,fig:q4c_rf_curves}). Under \texttt{sqrt}, allowing trees to grow from
+\texttt{max\_depth} $=$ 4 to unlimited depth lifts held-out ROC-AUC (0.824 to 0.837, flat beyond depth 16) and steadily raises OOF Macro-F1
+(0.720 to 0.736) despite a 0.140 train-to-held-out gap (0.977 train AUC), because averaging
+cancels individual-tree variance while retaining low bias. Under pure bagging, OOF Macro-F1 stalls
+from depth 6 onward (0.722--0.724) and held-out ROC-AUC from depth 8 onward (0.826--0.827, vs.\ 0.824
+at depth 6) as higher tree correlation limits further gains. Adding more trees reduces Monte Carlo
+noise and plateaus smoothly without overfitting (\cref{fig:q4c_rf_curves}), supporting 100 trees as
+the selected size.
+
+\subsubsection{Boosting (Q4d)}
+\restable{q4d_boosting}
+\restable{q4d_probability_scale}
+\resfigure{q4d_boosting_curves}{AdaBoost and gradient boosting: performance against the number of
+  estimators for each learning rate.}
+Whereas random forests fit deep trees independently to average out variance, boosting fits shallow
+trees sequentially so each round corrects residual mistakes of the current ensemble, targeting bias
+first (\cref{tab:q4d_boosting,fig:q4d_boosting_curves}). Because later rounds keep fitting hard
+training observations, adding too many rounds eventually overfits---unlike random forests, whose
+held-out score plateaus as trees increase (\cref{fig:q4c_rf_curves} vs.\
+\cref{fig:q4d_boosting_curves}).
+
+Both boosted families display an inverse trade-off between learning rate and round count
+(\cref{tab:q4d_boosting,fig:q4d_boosting_curves}). In gradient boosting, larger depths and learning
+rates overfit quickly: at depth 4 and learning rate 0.2, held-out ROC-AUC peaks at 25 rounds (0.831)
+and drops to 0.807 by 1,000 rounds while training ROC-AUC reaches 1.000. Slowing the learning rate to
+the selected 0.02 (depth 4) achieves 0.734 OOF Macro-F1 at 200 rounds (held-out AUC 0.832, train AUC
+0.890; peak held-out AUC 0.834 at 300 rounds). AdaBoost overfits more slowly at low learning rates:
+the selected configuration (depth 2, rate 0.1, 750 rounds) reaches 0.728 OOF Macro-F1 and 0.832
+held-out AUC (train AUC 0.852) and holds 0.832 at 1,000 rounds. At rate 1.0 (depth 2), however,
+AdaBoost still peaks early at 40 rounds (0.821) and dips slightly (0.819 at 1,000 rounds) as training AUC climbs to 0.901.
+
+Tracking predicted probability scales across rounds explains why a fixed 0.50 cut-off is misleading
+early in boosting (\cref{tab:q4d_probability_scale}). After 10 rounds, depth-1 AdaBoost (P99 $=$
+0.319) and depth-4 gradient boosting (P99 $=$ 0.368) predict zero deaths above 0.50 (Macro-F1 at 0.50
+$=$ 0.426, identical to the dummy), despite already reaching 0.743--0.800 ROC-AUC. As rounds
+increase, gradient boosting spreads probabilities toward both extremes (P1--P99 widens from
+0.219--0.368 at 10 rounds to 0.039--0.830 at 200 rounds). By contrast, AdaBoost probabilities stay
+compressed toward the centre even at 1,000 rounds (0.220--0.646 for the selected depth-2 rate-0.1
+setting; 0.243--0.623 for depth 1), consistent with both its higher frozen threshold (0.44 vs.\ 0.36 for gradient boosting) and the finding that
+AdaBoost configurations are the most threshold-sensitive in the resolution check (up to 0.0012
+Macro-F1 for non-selected ones; \cref{sec:tuning}).
+
+\subsubsection{Comparison, cost and feature importance (Q4e)}
+\restable{q4e_validation}
+\restable{q4e_cost}
+\restable{q4e_mdi}
+\restable{q4e_permutation}
+% The generated header cell "Most MDI-inflated (MDI rank -> perm rank)" (a makecell inside a p{3.2cm}
+% column) is 5.4 pt wider than its column; \tabcolsep cannot change a p-column width. The text runs
+% into the 12 pt column gap without touching the next header, so the overflow is tolerated (\hfuzz)
+% inside this table's p-cells only (they start with \arraybackslash), instead of re-running
+% q4e_evaluate. The typeset output is unchanged; only the warning is silenced.
+{\renewcommand{\arraybackslash}{\let\\\tabularnewline\hfuzz=6pt\relax}%
+ \restable{q4e_mdi_vs_permutation}}
+\resfigure{q4e_importance}{Impurity-based (MDI, training) vs permutation importance (validation) per model.}
+All three tree ensembles beat the pruned decision tree on validation Macro-F1 at the frozen threshold
+(0.736--0.739 vs.\ 0.719), accuracy (0.790--0.799 vs.\ 0.774), ROC-AUC (0.845--0.853 vs.\ 0.828),
+and PR-AUC (0.654--0.665 vs.\ 0.581; \cref{tab:q4e_validation}). The pruned tree still posts higher
+death recall than random forest and gradient boosting (0.644 vs.\ 0.614 and 0.629) and edges past
+AdaBoost on fixed-0.5 Macro-F1 (0.688 vs.\ 0.683). Against the frozen Q2 logistic regression, all
+three ensembles lead on tuned Macro-F1 (vs.\ 0.728) and PR-AUC (vs.\ 0.639), while on ROC-AUC only
+random forest leads (0.853 vs.\ 0.849), gradient boosting ties (0.849), and AdaBoost trails slightly
+(0.845). Runtime costs diverge much more widely (\cref{tab:q4e_cost}): logistic regression (0.016~s
+fit, 3.2~ms predict) and the decision tree (0.027~s, 2.3~ms) are far faster than sequential boosting
+(gradient boosting 2.13~s fit; AdaBoost 4.40~s fit and 49.1~ms predict on one core). Random forest
+sits in between (0.344~s on one core) and is the only ensemble that parallelises fitting across cores
+(0.088~s on all 10 cores).
+
+{\emergencystretch=3em
+On validation permutation importance, all five models agree on the same top four
+predictors---\texttt{adlp}, \texttt{scoma}, \texttt{dzgroup}, and \texttt{hday}---with \texttt{adlp}
+alone dropping Macro-F1 by 0.049--0.087 when shuffled while most individual laboratories shift
+Macro-F1 by at most 0.005 (\cref{tab:q4e_permutation}). Training-based mean decrease in impurity (MDI) recovers the same top-four
+set for the pruned tree, random forest, and gradient boosting (Spearman rank correlation with
+permutation ROC-AUC 0.800--0.913;
+\cref{tab:q4e_mdi,tab:q4e_mdi_vs_permutation,fig:q4e_importance}). AdaBoost instead places \texttt{bun} and \texttt{meanbp} in its MDI top four, and its rank
+agreement with permutation ROC-AUC is the lowest of the four candidate tree models (0.692; 0.766 against
+Macro-F1 ranks), while rank agreement falls sharply on the overfit unpruned
+tree (0.538 and 0.586). Three empirical cases show how feature importance can mislead:\par}
+\begin{itemize}
+  \item \textbf{High-cardinality bias and overfitting in MDI.} Because MDI sums in-sample training
+    impurity drops, continuous features with many split points capture spurious training splits.
+    Appending a pure $N(0, 1)$ noise column gives it 3.7\,\% MDI share (rank 12 of 27) in random
+    forest and 6.1\,\% (rank 4 of 27) in the unpruned tree (\cref{tab:q4e_mdi_vs_permutation}),
+    despite a validation permutation ROC-AUC drop below 0.0008 across all refitted models. Real continuous features with many split points show the same inflation: \texttt{wblc} (431
+    distinct values)
+    drops from MDI rank 8 to permutation rank 18 in random forest (7 to 24 in AdaBoost),
+    \texttt{glucose} drops from 9 to 25 in the pruned tree, and the vital sign \texttt{hrt} drops
+    from 4 to 19 in the overfit unpruned tree (validation ROC-AUC 0.660). Cardinality alone is not
+    the cause: \texttt{age} (4,802 distinct values) ranks fifth under both measures in random
+    forest, so inflation depends on how much spurious in-sample splitting a feature absorbs.
+  \item \textbf{Training-versus-validation divergence on correlated features (\texttt{bun},
+    \texttt{crea}).} AdaBoost assigns \texttt{bun} 8.9\,\% MDI---second highest overall, above
+    \texttt{dzgroup} and \texttt{scoma} (\cref{tab:q4e_mdi})---yet shuffling \texttt{bun} on
+    validation lowers Macro-F1 by only $0.001 \pm 0.002$ (\cref{tab:q4e_permutation}). Although
+    \texttt{bun} and \texttt{crea} share strong renal-function signal (Spearman $r_s = 0.784$ in \cref{sec:audit-support2}), shuffling them jointly raises AdaBoost's Macro-F1 drop only modestly
+    to $0.0043 \pm 0.0039$ (above the single-column sum 0.0032, but well within one shuffle SD;
+    $0.0067 \pm 0.0047$ vs.\ sum 0.0092 in random forest). In-sample MDI therefore greatly overstates \texttt{bun}'s held-out contribution in AdaBoost; even the joint shuffle,
+    which also removes the renal signal shared with \texttt{crea}, costs little.
+  \item \textbf{Predictive weight is not causal importance (\texttt{adlp}).} Both MDI (52.6\,\% in
+    the pruned tree, 36.8\,\% in AdaBoost) and permutation (0.049--0.087 Macro-F1 drop across all
+    five models) rank \texttt{adlp} near the top. Encoding-level decomposition shows that nearly all
+    of this MDI weight comes from the missingness flag \texttt{missing\_adlp} rather than the score
+    itself (51.4\,\% of 52.6\,\% in the pruned tree; 34.6\,\% of 36.8\,\% in AdaBoost). As
+    established in \cref{sec:availability,sec:results-q4b}, missing self-report acts as a
+    documentation proxy for unmeasured acute severity, so high importance reflects predictive
+    association rather than a direct biological cause of death.
+\end{itemize}
+
+\subsection{Finalised candidates (Q5a)}\label{sec:results-q5a}
+\restable{q5a_candidates}
+\resfigure{q5a_fold_scores}{Per-fold Macro-F1 of the six frozen candidates (grey lines join the same CV
+  fold) with the fold mean $\pm$ SD and the validation score.}
+Six frozen candidates---logistic regression and \texttt{CategoricalNB} from Q2, plus decision tree,
+random forest, AdaBoost, and gradient boosting from Q4---advance to Q5 without re-tuning, reproducing
+their earlier validation predictions identically (\cref{tab:q5a_candidates}). The three tree ensembles lead on validation Macro-F1 (0.736--0.739) and PR-AUC
+(0.654--0.665), with CV Macro-F1 of 0.728--0.736 (fold SDs 0.009--0.013). Logistic regression
+follows closely: its CV Macro-F1 (0.728) equals AdaBoost's, its validation Macro-F1 is 0.728, and
+its validation ROC-AUC (0.849) matches gradient boosting. The pruned decision tree
+($0.710 \pm 0.019$ CV, 0.719 validation Macro-F1) and \texttt{CategoricalNB} ($0.701 \pm 0.011$ CV,
+0.708 validation) trail on predictive scores, though \texttt{CategoricalNB} is the fastest
+single-core candidate (0.008~s fit, 1.7~ms predict).
+
+Every candidate's validation Macro-F1 sits within one CV fold SD of its CV mean (+0.000 to +0.010
+above CV). Validation ROC-AUC also runs +0.011 to +0.027 above CV, consistent with a somewhat easier validation
+partition---as already seen in the leakage demonstration (0.849 validation vs.\ 0.830 CV;
+\cref{sec:leakage-demo})---alongside refitting on all 5,463 training rows rather than 4,370--4,371 per CV fold. Connecting the same CV fold across candidates suggests shared fold
+difficulty (\cref{fig:q5a_fold_scores}): per-fold Macro-F1 correlates at 0.63 on average across model
+pairs (each correlation over only five folds), with Fold~1 hardest for five of the six models. Marginal fold SDs (0.009--0.022) therefore
+overstate the uncertainty of pairwise model differences, motivating the paired patient-level
+bootstrap in \cref{sec:uncertainty}.

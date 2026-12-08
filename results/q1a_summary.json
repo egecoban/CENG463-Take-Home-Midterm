@@ -1,0 +1,65 @@
+{
+  "shape": [
+    9105,
+    48
+  ],
+  "n_columns_by_decision": {
+    "keep (main)": 25,
+    "drop": 22,
+    "target": 1
+  },
+  "feature_set_sizes": {
+    "main": 25,
+    "conservative": 24,
+    "liberal": 28,
+    "INVALID_post_t0": 31
+  },
+  "class_distribution": {
+    "n": {
+      "0": 6745,
+      "1": 2360
+    },
+    "pct": {
+      "0": 74.08,
+      "1": 25.92
+    }
+  },
+  "duplicates": {
+    "exact_duplicate_rows": 0,
+    "duplicates_ignoring_id": 0,
+    "id_unique": true,
+    "duplicates_on_main_features": 0
+  },
+  "anomalies": {
+    "value_rules_D15": {
+      "meanbp==0 -> NaN": 51,
+      "hrt==0 -> NaN": 83,
+      "resp==0 -> NaN": 65,
+      "alb>7 -> NaN": 3,
+      "glucose<10 -> NaN": 6
+    },
+    "rows_with_any_zero_vital": 103,
+    "rows_with_two_or_more_zero_vitals": 62,
+    "rows_meanbp0_and_hrt0": 47,
+    "alb_values_above_6": [
+      6.3,
+      8.6,
+      10.9,
+      29.0
+    ],
+    "glucose_values_below_20": [
+      0.0,
+      1.4,
+      1.6,
+      7.0,
+      9.0,
+      9.0,
+      10.0,
+      11.0
+    ],
+    "edu_above_25_n": 8,
+    "wblc_below_0.5_n": 162,
+    "dzclass_is_function_of_dzgroup": true
+  },
+  "n_high_corr_pairs": 23
+}

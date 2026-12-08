@@ -1,0 +1,188 @@
+{
+  "scenario_columns": [
+    "pafi",
+    "alb",
+    "bili",
+    "crea",
+    "bun",
+    "wblc",
+    "urine",
+    "glucose",
+    "ph",
+    "meanbp",
+    "hrt",
+    "resp",
+    "temp",
+    "sod",
+    "scoma"
+  ],
+  "severities": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "copies_per_level": 20,
+  "seed_rule": "default_rng([463, severity_index, copy]); adlp diagnostic default_rng([463, 1000, copy])",
+  "observed_cells_in_scenario_columns": 22378,
+  "realised_share_masked": {
+    "0.0": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "0.1": {
+      "mean": 0.0998,
+      "min": 0.0971,
+      "max": 0.1031
+    },
+    "0.25": {
+      "mean": 0.2501,
+      "min": 0.2446,
+      "max": 0.2557
+    },
+    "0.5": {
+      "mean": 0.4999,
+      "min": 0.4941,
+      "max": 0.5065
+    },
+    "0.75": {
+      "mean": 0.7499,
+      "min": 0.7426,
+      "max": 0.7564
+    }
+  },
+  "per_model": {
+    "lr": {
+      "clean_macro_f1": 0.7281277993430875,
+      "mean_corrupted_macro_f1": 0.6057049631663226,
+      "relative_drop": 0.1681337208759424,
+      "macro_f1_at_75": 0.48737672057660353,
+      "roc_auc_clean": 0.8494113656066642,
+      "roc_auc_at_75": 0.8126703239059694,
+      "pred_positive_rate_clean": 0.22624931356397585,
+      "pred_positive_rate_at_75": 0.024492037342119716
+    },
+    "catnb": {
+      "clean_macro_f1": 0.7081021063253585,
+      "mean_corrupted_macro_f1": 0.6136793609702857,
+      "relative_drop": 0.13334622861817536,
+      "macro_f1_at_75": 0.48003062635979366,
+      "roc_auc_clean": 0.8120249148773102,
+      "roc_auc_at_75": 0.8134580228920356,
+      "pred_positive_rate_clean": 0.31905546403075236,
+      "pred_positive_rate_at_75": 0.020950027457440967
+    },
+    "tree": {
+      "clean_macro_f1": 0.7194732355184636,
+      "mean_corrupted_macro_f1": 0.7069121361794509,
+      "relative_drop": 0.01745874442426062,
+      "macro_f1_at_75": 0.6930118745987525,
+      "roc_auc_clean": 0.8277733977459762,
+      "roc_auc_at_75": 0.7956443724793004,
+      "pred_positive_rate_clean": 0.30093355299286106,
+      "pred_positive_rate_at_75": 0.24519494783086215
+    },
+    "rf": {
+      "clean_macro_f1": 0.7386755729261423,
+      "mean_corrupted_macro_f1": 0.6750990716437211,
+      "relative_drop": 0.08606823294639798,
+      "macro_f1_at_75": 0.5885066167655989,
+      "roc_auc_clean": 0.8526372328529607,
+      "roc_auc_at_75": 0.8194232466610547,
+      "pred_positive_rate_clean": 0.2602965403624382,
+      "pred_positive_rate_at_75": 0.0771004942339374
+    },
+    "ada": {
+      "clean_macro_f1": 0.736180895968855,
+      "mean_corrupted_macro_f1": 0.6659252360635226,
+      "relative_drop": 0.09543260398366095,
+      "macro_f1_at_75": 0.5750667051524652,
+      "roc_auc_clean": 0.845480330690656,
+      "roc_auc_at_75": 0.8149651028382607,
+      "pred_positive_rate_clean": 0.2904997254255903,
+      "pred_positive_rate_at_75": 0.07375068643602416
+    },
+    "gb": {
+      "clean_macro_f1": 0.738478034920383,
+      "mean_corrupted_macro_f1": 0.6838443558845346,
+      "relative_drop": 0.07398145435935485,
+      "macro_f1_at_75": 0.6160074905407635,
+      "roc_auc_clean": 0.8492056262642761,
+      "roc_auc_at_75": 0.8195350290862032,
+      "pred_positive_rate_clean": 0.27073036792970895,
+      "pred_positive_rate_at_75": 0.09645799011532126
+    }
+  },
+  "best_model_count_per_level": {
+    "0.1": {
+      "ada": 5,
+      "gb": 6,
+      "rf": 9,
+      "tree": 0
+    },
+    "0.25": {
+      "ada": 0,
+      "gb": 5,
+      "rf": 11,
+      "tree": 4
+    },
+    "0.5": {
+      "ada": 0,
+      "gb": 0,
+      "rf": 0,
+      "tree": 20
+    },
+    "0.75": {
+      "ada": 0,
+      "gb": 0,
+      "rf": 0,
+      "tree": 20
+    }
+  },
+  "adlp_diagnostic_25_plus_25": {
+    "lr": {
+      "macro_f1": 0.65669,
+      "roc_auc": 0.81335,
+      "pred_positive_rate": 0.14333,
+      "delta_macro_f1_vs_25": -0.00145,
+      "delta_roc_auc_vs_25": -0.01533
+    },
+    "catnb": {
+      "macro_f1": 0.67586,
+      "roc_auc": 0.80068,
+      "pred_positive_rate": 0.21032,
+      "delta_macro_f1_vs_25": -0.00293,
+      "delta_roc_auc_vs_25": -0.00957
+    },
+    "tree": {
+      "macro_f1": 0.70352,
+      "roc_auc": 0.80453,
+      "pred_positive_rate": 0.29731,
+      "delta_macro_f1_vs_25": -0.00795,
+      "delta_roc_auc_vs_25": -0.01345
+    },
+    "rf": {
+      "macro_f1": 0.71124,
+      "roc_auc": 0.83177,
+      "pred_positive_rate": 0.214,
+      "delta_macro_f1_vs_25": -0.00289,
+      "delta_roc_auc_vs_25": -0.00998
+    },
+    "ada": {
+      "macro_f1": 0.70109,
+      "roc_auc": 0.81818,
+      "pred_positive_rate": 0.22537,
+      "delta_macro_f1_vs_25": -0.00406,
+      "delta_roc_auc_vs_25": -0.01354
+    },
+    "gb": {
+      "macro_f1": 0.70956,
+      "roc_auc": 0.82705,
+      "pred_positive_rate": 0.22306,
+      "delta_macro_f1_vs_25": -0.00243,
+      "delta_roc_auc_vs_25": -0.01096
+    }
+  }
+}

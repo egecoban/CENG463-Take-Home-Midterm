@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Leakage evidence for excluded columns (training partition, 29,018 vehicles; rows with a valid value). Exact relations: round(1 / (0.55 / city + 0.45 / highway)) reproduces comb08 for 81.6\,\% of rows from the rounded and 97.3\,\% from the unrounded city / highway values; co2TailpipeGpm $\times$ comb08 $\approx$ 8,887 for gasoline and 10,180 for diesel (grams of CO2 per gallon); all 1,640 gas-guzzler rows have comb08 $\leq$ 19.}
+\label{tab:q3a_leakage_evidence}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{5.6cm}rr}
+\toprule
+Column & Relation to comb08 & \makecell[b]{Train \\ rows} & \makecell[b]{Spearman \\ r} \\
+\midrule
+city08 & city MPG of the same test & 29,018 & 0.986 \\
+highway08 & highway MPG of the same test & 29,018 & 0.970 \\
+UCity & unadjusted city MPG & 29,015 & 0.987 \\
+comb08U & unrounded comb08 & 11,070 & 0.998 \\
+combA08 & combined MPG on E85 (FFVs) & 998 & 0.970 \\
+co2TailpipeGpm & tailpipe CO2 = fuel carbon / MPG & 29,018 & -0.995 \\
+barrels08 & annual barrels = distance / MPG & 29,018 & -0.993 \\
+fuelCost08 & annual fuel cost (distance / MPG, times price) & 29,018 & -0.877 \\
+youSaveSpend & 5-year cost vs. an average car & 29,018 & 0.877 \\
+feScore & EPA fuel-economy score (1--10 MPG bands) & 9,688 & 0.945 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

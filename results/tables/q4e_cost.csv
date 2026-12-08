@@ -1,0 +1,6 @@
+Model,Configuration,Fit_s (1 core),Fit_range s,Predict_ms (1 core),Fit_s (all cores),Predict_ms (all cores)
+Decision tree,"entropy, max depth 8, min leaf 10, ccp alpha 0.002",0.0267019160091877,0.026--0.027,2.3473339970223606,,
+Random forest,"100 trees, max depth unlimited, max features sqrt, min leaf 5",0.3435327090555802,0.343--0.345,12.869062484242022,0.08794112503528595,15.626895532477647
+AdaBoost,"750 trees of depth 2, learning rate 0.1",4.399727041949518,4.392--4.530,49.12343749310821,,
+Gradient boosting,"200 trees of depth 4, learning rate 0.02",2.1266534170135856,2.126--2.129,5.689145997166634,,
+Logistic regression (Q2),frozen Q2 model,0.016252791974693537,0.016--0.017,3.239416459109634,,

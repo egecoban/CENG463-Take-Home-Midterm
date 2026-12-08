@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Leakage screen on the training partition (stored 5 folds): out-of-fold ROC-AUC of a single-feature gradient-boosting model, and ROC-AUC of the feature's missing-value indicator (direction-free). Flag: AUC $>$ 0.80. All 25 features together: OOF ROC-AUC 0.831. Death rate missing: in-hospital death rate among rows where the feature is missing; RR = P(death $\mid$ missing) / P(death $\mid$ observed), i.e. relative to the rows where the feature is observed (not to the overall rate). For rare missingness the indicator's AUC is capped near 0.5 (AUC = 0.5 + (TPR $-$ FPR)/2), so the AUC rule cannot flag it; the RR can (vital-sign zeros, set to missing by the value rules: RR $\approx$ 2.2--2.3). sod and temp have one missing row each, so their rate and RR carry no information.}
+\label{tab:q1c_leakage_screen}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+feature & type & \makecell[b]{missing \\ pct} & \makecell[b]{single \\ feature \\ oof \\ auc} & \makecell[b]{missing \\ indicator \\ auc} & \makecell[b]{death \\ rate \\ missing} & \makecell[b]{risk \\ ratio} & flag \\
+\midrule
+dzgroup & categorical & 0.000 & 0.731 & -- & -- & -- & no \\
+adlp & numeric & 62.530 & 0.695 & 0.698 & 0.381 & 6.716 & no \\
+scoma & numeric & 0.000 & 0.686 & -- & -- & -- & no \\
+hday & numeric & 0.000 & 0.650 & -- & -- & -- & no \\
+resp & numeric & 0.714 & 0.605 & 0.506 & 0.590 & 2.296 & no \\
+pafi & numeric & 26.066 & 0.593 & 0.568 & 0.159 & 0.542 & no \\
+hrt & numeric & 1.043 & 0.587 & 0.509 & 0.596 & 2.333 & no \\
+ph & numeric & 25.590 & 0.577 & 0.566 & 0.160 & 0.546 & no \\
+meanbp & numeric & 0.677 & 0.569 & 0.505 & 0.568 & 2.208 & no \\
+wblc & numeric & 2.471 & 0.569 & 0.509 & 0.119 & 0.451 & no \\
+sod & numeric & 0.018 & 0.563 & 0.500 & 0.000 & 0.000 & no \\
+alb & numeric & 36.683 & 0.562 & 0.503 & 0.262 & 1.017 & no \\
+crea & numeric & 0.769 & 0.562 & 0.503 & 0.095 & 0.366 & no \\
+temp & numeric & 0.018 & 0.560 & 0.500 & 0.000 & 0.000 & no \\
+ca & categorical & 0.000 & 0.559 & -- & -- & -- & no \\
+bili & numeric & 27.897 & 0.548 & 0.511 & 0.243 & 0.918 & no \\
+num.co & numeric & 0.000 & 0.543 & -- & -- & -- & no \\
+age & numeric & 0.000 & 0.527 & -- & -- & -- & no \\
+glucose & numeric & 49.588 & 0.506 & 0.504 & 0.262 & 1.025 & no \\
+bun & numeric & 47.813 & 0.502 & 0.503 & 0.262 & 1.020 & no \\
+sex & categorical & 0.000 & 0.501 & -- & -- & -- & no \\
+race & categorical & 0.494 & 0.498 & 0.501 & 0.370 & 1.432 & no \\
+dementia & numeric & 0.000 & 0.493 & -- & -- & -- & no \\
+diabetes & numeric & 0.000 & 0.491 & -- & -- & -- & no \\
+urine & numeric & 53.560 & 0.489 & 0.503 & 0.261 & 1.019 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

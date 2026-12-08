@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Validation error rates of the finalized candidate by input characteristics (threshold 0.42). FNR: share of deaths predicted as survivors; FPR: share of survivors predicted as deaths (not defined per predicted-risk band, where all predictions are one class). Disease groups ordered by death rate.}
+\label{tab:q2e_error_rates}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{3.0cm}rrrrr}
+\toprule
+Grouping & Level & n & Death rate & Error rate & \makecell[b]{FNR \\ (missed deaths)} & \makecell[b]{FPR \\ (false alarms)} \\
+\midrule
+Disease group & CHF & 303 & 0.046 & 0.040 & 0.857 & 0.000 \\
+Disease group & Colon Cancer & 103 & 0.058 & 0.058 & 1.000 & 0.000 \\
+Disease group & Lung Cancer & 185 & 0.081 & 0.070 & 0.800 & 0.006 \\
+Disease group & COPD & 194 & 0.108 & 0.124 & 0.952 & 0.023 \\
+Disease group & Cirrhosis & 100 & 0.210 & 0.190 & 0.619 & 0.076 \\
+Disease group & ARF/MOSF w/Sepsis & 683 & 0.354 & 0.313 & 0.504 & 0.209 \\
+Disease group & MOSF w/Malig & 139 & 0.597 & 0.288 & 0.217 & 0.393 \\
+Disease group & Coma & 114 & 0.614 & 0.316 & 0.129 & 0.614 \\
+\midrule
+ADL (patient) at day 3 & not recorded & 1,094 & 0.399 & 0.301 & 0.406 & 0.231 \\
+ADL (patient) at day 3 & recorded & 727 & 0.050 & 0.048 & 0.972 & 0.000 \\
+\midrule
+Labs missing (of 9) & 0 & 337 & 0.252 & 0.199 & 0.353 & 0.147 \\
+Labs missing (of 9) & 1--2 & 445 & 0.256 & 0.227 & 0.561 & 0.112 \\
+Labs missing (of 9) & 3--5 & 943 & 0.276 & 0.196 & 0.415 & 0.113 \\
+Labs missing (of 9) & 6--9 & 96 & 0.135 & 0.115 & 0.769 & 0.012 \\
+\midrule
+Predicted risk band & 0.00--0.10 & 683 & 0.035 & 0.035 & -- & -- \\
+Predicted risk band & 0.10--0.20 & 318 & 0.135 & 0.135 & -- & -- \\
+Predicted risk band & 0.20--0.42 & 408 & 0.355 & 0.355 & -- & -- \\
+Predicted risk band & 0.42--0.60 & 221 & 0.557 & 0.443 & -- & -- \\
+Predicted risk band & 0.60--0.80 & 144 & 0.674 & 0.326 & -- & -- \\
+Predicted risk band & 0.80--1.00 & 47 & 0.851 & 0.149 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

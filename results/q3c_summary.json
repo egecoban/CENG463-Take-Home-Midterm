@@ -1,0 +1,163 @@
+{
+  "tree_best_depth": 16,
+  "tree_best_cv_rmse": 2.2250890650952355,
+  "tree_unlimited": {
+    "curve": "tree",
+    "setting": "unlimited",
+    "cv_rmse_folds": [
+      2.076,
+      2.117,
+      2.087,
+      2.603,
+      2.338
+    ],
+    "train_rmse_mean": 0.4835246306946603,
+    "train_rmse_sd": 0.0344337077680623,
+    "cv_rmse_mean": 2.2441865470282587,
+    "cv_rmse_sd": 0.22734604815019016,
+    "train_r2_mean": 0.9924993629283808,
+    "train_r2_sd": 0.000687691269477273,
+    "cv_r2_mean": 0.8293327220357835,
+    "cv_r2_sd": 0.026539919413976158,
+    "leaves_mean": 8204.2,
+    "depth_reached_mean": 39.8,
+    "n_columns_mean": null
+  },
+  "poly_best_degree": 4,
+  "poly": [
+    {
+      "curve": "poly",
+      "setting": 1,
+      "cv_rmse_folds": [
+        2.234,
+        2.154,
+        2.414,
+        2.898,
+        2.812
+      ],
+      "train_rmse_mean": 2.2925646101005976,
+      "train_rmse_sd": 0.08815121708201276,
+      "cv_rmse_mean": 2.5025774734810176,
+      "cv_rmse_sd": 0.3369426244401118,
+      "train_r2_mean": 0.8313959398727585,
+      "train_r2_sd": 0.004433063071348093,
+      "cv_r2_mean": 0.7907827529318767,
+      "cv_r2_sd": 0.011125391105205617,
+      "leaves_mean": null,
+      "depth_reached_mean": null,
+      "n_columns_mean": 98.4
+    },
+    {
+      "curve": "poly",
+      "setting": 2,
+      "cv_rmse_folds": [
+        2.031,
+        2.021,
+        2.203,
+        2.649,
+        2.568
+      ],
+      "train_rmse_mean": 2.0964571687693367,
+      "train_rmse_sd": 0.07775944686114769,
+      "cv_rmse_mean": 2.2942091251609376,
+      "cv_rmse_sd": 0.2970431131711339,
+      "train_r2_mean": 0.8589870170808508,
+      "train_r2_sd": 0.00410041607009763,
+      "cv_r2_mean": 0.8237855926505832,
+      "cv_r2_sd": 0.013159252333072682,
+      "leaves_mean": null,
+      "depth_reached_mean": null,
+      "n_columns_mean": 108.4
+    },
+    {
+      "curve": "poly",
+      "setting": 3,
+      "cv_rmse_folds": [
+        1.868,
+        2.371,
+        2.013,
+        2.435,
+        2.425
+      ],
+      "train_rmse_mean": 1.954570358477762,
+      "train_rmse_sd": 0.06741116488696917,
+      "cv_rmse_mean": 2.222411020687342,
+      "cv_rmse_sd": 0.2634051612713172,
+      "train_r2_mean": 0.8773397769864401,
+      "train_r2_sd": 0.00582242526650033,
+      "cv_r2_mean": 0.8288705799807177,
+      "cv_r2_sd": 0.05602507413465946,
+      "leaves_mean": null,
+      "depth_reached_mean": null,
+      "n_columns_mean": 128.4
+    },
+    {
+      "curve": "poly",
+      "setting": 4,
+      "cv_rmse_folds": [
+        1.801,
+        2.349,
+        2.148,
+        2.332,
+        2.386
+      ],
+      "train_rmse_mean": 1.8649012336717667,
+      "train_rmse_sd": 0.07115369884232546,
+      "cv_rmse_mean": 2.203301506448948,
+      "cv_rmse_sd": 0.24283579504105918,
+      "train_r2_mean": 0.8883784371497858,
+      "train_r2_sd": 0.004819444616096937,
+      "cv_r2_mean": 0.8309966975936242,
+      "cv_r2_sd": 0.056637068545137934,
+      "leaves_mean": null,
+      "depth_reached_mean": null,
+      "n_columns_mean": 163.4
+    },
+    {
+      "curve": "poly",
+      "setting": 5,
+      "cv_rmse_folds": [
+        2.039,
+        2.645,
+        1.924,
+        2.347,
+        2.318
+      ],
+      "train_rmse_mean": 1.8076855507448173,
+      "train_rmse_sd": 0.07026576759118183,
+      "cv_rmse_mean": 2.2545848694811665,
+      "cv_rmse_sd": 0.2829582079283123,
+      "train_r2_mean": 0.8951529575990061,
+      "train_r2_sd": 0.0037125880407345054,
+      "cv_r2_mean": 0.8176201172374563,
+      "cv_r2_sd": 0.0871275001467928,
+      "leaves_mean": null,
+      "depth_reached_mean": null,
+      "n_columns_mean": 219.4
+    },
+    {
+      "curve": "poly",
+      "setting": 6,
+      "cv_rmse_folds": [
+        15.753,
+        17.033,
+        2.228,
+        2.521,
+        3.435
+      ],
+      "train_rmse_mean": 1.761092343345838,
+      "train_rmse_sd": 0.06694773802734666,
+      "cv_rmse_mean": 8.19398944058323,
+      "cv_rmse_sd": 7.511429019688271,
+      "train_r2_mean": 0.9004766266579998,
+      "train_r2_sd": 0.0037351377426201866,
+      "cv_r2_mean": -3.899187787194767,
+      "cv_r2_sd": 6.570515232575673,
+      "leaves_mean": null,
+      "depth_reached_mean": null,
+      "n_columns_mean": 303.4
+    }
+  ],
+  "noise_floor": 1.0017480174687703,
+  "min_training_rmse_fitting_folds_mean": 0.48345422828568835
+}

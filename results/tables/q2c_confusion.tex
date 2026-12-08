@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Validation confusion matrices (counts), positive class = died. Each row lists the four cells of one 2 $\times$ 2 matrix.}
+\label{tab:q2c_confusion}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Threshold & \makecell[b]{TN \\ survived, predicted survived} & \makecell[b]{FP \\ survived, predicted died} & \makecell[b]{FN \\ died, predicted survived} & \makecell[b]{TP \\ died, predicted died} \\
+\midrule
+Dummy (majority) & 0.50 & 1,349 & 0 & 472 & 0 \\
+\midrule
+Logistic regression & 0.42 (tuned) & 1,197 & 152 & 212 & 260 \\
+Logistic regression & 0.50 & 1,246 & 103 & 268 & 204 \\
+\midrule
+k-NN & 0.33 (tuned) & 1,173 & 176 & 227 & 245 \\
+k-NN & 0.50 & 1,333 & 16 & 410 & 62 \\
+\midrule
+Categorical NB (binned) & 0.50 (tuned) & 1,076 & 273 & 164 & 308 \\
+Categorical NB (binned) & 0.50 & 1,076 & 273 & 164 & 308 \\
+\midrule
+Gaussian NB & 0.59 (tuned) & 1,138 & 211 & 200 & 272 \\
+Gaussian NB & 0.50 & 1,112 & 237 & 181 & 291 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

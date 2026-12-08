@@ -1,0 +1,227 @@
+{
+  "selected_tree": {
+    "base_id": 1016,
+    "params": {
+      "criterion": "entropy",
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "ccp_alpha": 0.002
+    },
+    "threshold": 0.4,
+    "oof_macro_f1": 0.7105102550012525,
+    "oof_pr_auc": 0.5689980020235722,
+    "oof_roc_auc": 0.8011702014046814,
+    "n_configs": 1320,
+    "description": "entropy, max depth 8, min leaf 10, ccp alpha 0.002"
+  },
+  "criterion": {
+    "pairs": [
+      {
+        "Pairs": "unpruned (ccp alpha 0)",
+        "n": 60,
+        "Mean_diff Macro-F1": 0.0023210522447612383,
+        "Median_diff Macro-F1": 0.0012720486240671014,
+        "Entropy_better": 41,
+        "Gini_better": 19,
+        "Equal": 0,
+        "Mean_diff ROC-AUC": 0.002709554274468952,
+        "Largest_|diff| Macro-F1": 0.015166349458893835
+      },
+      {
+        "Pairs": "unpruned, max depth $\\leq$ 4",
+        "n": 18,
+        "Mean_diff Macro-F1": 0.000277527156445307,
+        "Median_diff Macro-F1": 0.0011143173693548558,
+        "Entropy_better": 12,
+        "Gini_better": 6,
+        "Equal": 0,
+        "Mean_diff ROC-AUC": 0.0016839516022579086,
+        "Largest_|diff| Macro-F1": 0.0037462711733520226
+      },
+      {
+        "Pairs": "unpruned, max depth $>$ 4",
+        "n": 42,
+        "Mean_diff Macro-F1": 0.003196848711182352,
+        "Median_diff Macro-F1": 0.0030944821165353464,
+        "Entropy_better": 29,
+        "Gini_better": 13,
+        "Equal": 0,
+        "Mean_diff ROC-AUC": 0.003149098276845114,
+        "Largest_|diff| Macro-F1": 0.015166349458893835
+      },
+      {
+        "Pairs": "all (incl. ccp alpha $>$ 0)",
+        "n": 660,
+        "Mean_diff Macro-F1": 0.005571359602063019,
+        "Median_diff Macro-F1": 0.0013611075265326233,
+        "Entropy_better": 505,
+        "Gini_better": 155,
+        "Equal": 0,
+        "Mean_diff ROC-AUC": 0.0038687147786323115,
+        "Largest_|diff| Macro-F1": 0.048253099857027304
+      }
+    ],
+    "best": [
+      {
+        "Criterion": "entropy",
+        "Row": "best overall",
+        "Max depth": "8",
+        "Min leaf": 10,
+        "ccp alpha": "0.002",
+        "Leaves": "25.6",
+        "OOF_Macro-F1": 0.7105102550012525,
+        "Fold_Macro-F1": "0.710 $\\pm$ 0.019",
+        "OOF_ROC-AUC": 0.8011702014046814,
+        "OOF_PR-AUC": 0.5689980020235722,
+        "Train-fold_ROC-AUC": 0.8389345443672841
+      },
+      {
+        "Criterion": "entropy",
+        "Row": "best unpruned (ccp alpha 0)",
+        "Max depth": "6",
+        "Min leaf": 40,
+        "ccp alpha": "0",
+        "Leaves": "33.8",
+        "OOF_Macro-F1": 0.7033121700433246,
+        "Fold_Macro-F1": "0.703 $\\pm$ 0.024",
+        "OOF_ROC-AUC": 0.8011298911518472,
+        "OOF_PR-AUC": 0.5736578614996058,
+        "Train-fold_ROC-AUC": 0.8399613457035825
+      },
+      {
+        "Criterion": "gini",
+        "Row": "best overall",
+        "Max depth": "5",
+        "Min leaf": 40,
+        "ccp alpha": "0.002",
+        "Leaves": "8.4",
+        "OOF_Macro-F1": 0.704539360670435,
+        "Fold_Macro-F1": "0.704 $\\pm$ 0.018",
+        "OOF_ROC-AUC": 0.7967274356815888,
+        "OOF_PR-AUC": 0.5617914847995014,
+        "Train-fold_ROC-AUC": 0.8059235893774994
+      },
+      {
+        "Criterion": "gini",
+        "Row": "best unpruned (ccp alpha 0)",
+        "Max depth": "4",
+        "Min leaf": 20,
+        "ccp alpha": "0",
+        "Leaves": "14.8",
+        "OOF_Macro-F1": 0.7019059754187571,
+        "Fold_Macro-F1": "0.701 $\\pm$ 0.016",
+        "OOF_ROC-AUC": 0.7914220130975167,
+        "OOF_PR-AUC": 0.5539344849823568,
+        "Train-fold_ROC-AUC": 0.809808329357517
+      }
+    ]
+  },
+  "best_ccp_alpha_by_criterion": {
+    "entropy": 0.002,
+    "gini": 0.002
+  },
+  "small_tree": {
+    "params": {
+      "criterion": "entropy",
+      "max_depth": 3,
+      "min_samples_leaf": 40,
+      "ccp_alpha": 0.0
+    },
+    "used_selected_tree": false,
+    "oof_threshold": 0.4,
+    "oof_macro_f1": 0.7000272672889462,
+    "oof_roc_auc": 0.7890800048581708,
+    "oof_pr_auc": 0.5509926753375082,
+    "n_leaves": 8,
+    "paths": [
+      {
+        "leaf": "L1",
+        "conditions": [
+          "adlp missing",
+          "scoma $>$ 31.5",
+          "scoma $>$ 75"
+        ],
+        "n": 289,
+        "deaths": 229,
+        "death_rate": 0.7923875432525952
+      },
+      {
+        "leaf": "L2",
+        "conditions": [
+          "adlp missing",
+          "scoma $>$ 31.5",
+          "scoma $\\leq$ 75"
+        ],
+        "n": 617,
+        "deaths": 325,
+        "death_rate": 0.526742301458671
+      },
+      {
+        "leaf": "L3",
+        "conditions": [
+          "adlp missing",
+          "scoma $\\leq$ 31.5",
+          "hday $>$ 2.5"
+        ],
+        "n": 896,
+        "deaths": 388,
+        "death_rate": 0.4330357142857143
+      },
+      {
+        "leaf": "L4",
+        "conditions": [
+          "adlp recorded",
+          "hday $>$ 4.5",
+          "meanbp $\\leq$ 74"
+        ],
+        "n": 72,
+        "deaths": 19,
+        "death_rate": 0.2638888888888889
+      },
+      {
+        "leaf": "L5",
+        "conditions": [
+          "adlp missing",
+          "scoma $\\leq$ 31.5",
+          "hday $\\leq$ 2.5"
+        ],
+        "n": 1614,
+        "deaths": 358,
+        "death_rate": 0.2218091697645601
+      },
+      {
+        "leaf": "L6",
+        "conditions": [
+          "adlp recorded",
+          "hday $>$ 4.5",
+          "meanbp $>$ 74"
+        ],
+        "n": 90,
+        "deaths": 9,
+        "death_rate": 0.1
+      },
+      {
+        "leaf": "L7",
+        "conditions": [
+          "adlp recorded",
+          "hday $\\leq$ 4.5",
+          "adlp $>$ 2.5"
+        ],
+        "n": 315,
+        "deaths": 31,
+        "death_rate": 0.09841269841269841
+      },
+      {
+        "leaf": "L8",
+        "conditions": [
+          "adlp recorded",
+          "hday $\\leq$ 4.5",
+          "adlp $\\leq$ 2.5"
+        ],
+        "n": 1570,
+        "deaths": 57,
+        "death_rate": 0.03630573248407643
+      }
+    ]
+  }
+}

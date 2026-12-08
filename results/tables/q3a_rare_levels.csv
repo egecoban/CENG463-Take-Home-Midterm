@@ -1,0 +1,7 @@
+Feature,Levels_(train),Levels_with 50+ rows,Train rows_in levels < 50,Val rows_unseen level,Test rows_unseen level
+VClass,31,28,34,4,1
+drive,8,8,0,0,0
+fuelType1,4,3,46,0,0
+trans_type,2,2,0,0,0
+startStop,3,3,0,0,0
+make,108,50,447,61,185

@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Random forest, depth curve (100 trees, min leaf 5): training-fold (in-sample, fitting folds) vs held-out (pooled OOF) ROC-AUC and Macro-F1 (both at the configuration's own OOF threshold).}
+\label{tab:q4c_rf_complexity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Max features & Max depth & \makecell[b]{Train-fold \\ ROC-AUC} & \makecell[b]{Held-out \\ ROC-AUC} & Gap & \makecell[b]{Train-fold \\ Macro-F1} & \makecell[b]{OOF \\ Macro-F1} \\
+\midrule
+1.0 (bagging) & 4 & 0.842 & 0.817 & 0.025 & 0.722 & 0.711 \\
+1.0 (bagging) & 6 & 0.883 & 0.824 & 0.059 & 0.776 & 0.724 \\
+1.0 (bagging) & 8 & 0.927 & 0.826 & 0.101 & 0.835 & 0.722 \\
+1.0 (bagging) & 10 & 0.959 & 0.827 & 0.132 & 0.887 & 0.722 \\
+1.0 (bagging) & 12 & 0.976 & 0.826 & 0.149 & 0.911 & 0.723 \\
+1.0 (bagging) & 16 & 0.986 & 0.827 & 0.159 & 0.931 & 0.722 \\
+1.0 (bagging) & unlimited & 0.988 & 0.827 & 0.161 & 0.935 & 0.723 \\
+\midrule
+sqrt & 4 & 0.843 & 0.824 & 0.019 & 0.731 & 0.720 \\
+sqrt & 6 & 0.872 & 0.829 & 0.043 & 0.752 & 0.723 \\
+sqrt & 8 & 0.906 & 0.834 & 0.072 & 0.790 & 0.726 \\
+sqrt & 10 & 0.935 & 0.834 & 0.101 & 0.831 & 0.729 \\
+sqrt & 12 & 0.955 & 0.836 & 0.119 & 0.866 & 0.730 \\
+sqrt & 16 & 0.973 & 0.837 & 0.136 & 0.900 & 0.733 \\
+sqrt & unlimited & 0.977 & 0.837 & 0.140 & 0.909 & 0.736 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

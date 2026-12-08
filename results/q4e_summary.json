@@ -1,0 +1,404 @@
+{
+  "validation": {
+    "tree": {
+      "threshold": 0.4,
+      "val_macro_f1": 0.7194732355184636,
+      "val_macro_f1_at_0.5": 0.6883941937132899,
+      "val_accuracy": 0.7737506864360242,
+      "val_accuracy_at_0.5": 0.7819879187259747,
+      "val_roc_auc": 0.8277733977459762,
+      "val_pr_auc": 0.5814932878961253,
+      "val_recall_1": 0.6440677966101694,
+      "val_precision_1": 0.5547445255474452,
+      "cv_macro_f1_mean": 0.7096059034867472,
+      "cv_macro_f1_sd": 0.019345200392845215,
+      "oof_macro_f1": 0.7105102550012525,
+      "oof_roc_auc": 0.8011702014046814,
+      "fit_s": 0.0267019160091877,
+      "fit_s_min": 0.026390750077553093,
+      "fit_s_max": 0.02683299989439547,
+      "predict_s": 0.0023473339970223606,
+      "fit_s_parallel": null,
+      "predict_s_parallel": null
+    },
+    "rf": {
+      "threshold": 0.39,
+      "val_macro_f1": 0.7386755729261423,
+      "val_macro_f1_at_0.5": 0.691042876901798,
+      "val_accuracy": 0.7990115321252059,
+      "val_accuracy_at_0.5": 0.7979132344865458,
+      "val_roc_auc": 0.8526372328529607,
+      "val_pr_auc": 0.6648494278071917,
+      "val_recall_1": 0.614406779661017,
+      "val_precision_1": 0.6118143459915611,
+      "cv_macro_f1_mean": 0.7361843507563438,
+      "cv_macro_f1_sd": 0.012678062183408025,
+      "oof_macro_f1": 0.7362439861958757,
+      "oof_roc_auc": 0.8367370194005743,
+      "fit_s": 0.3435327090555802,
+      "fit_s_min": 0.34343104204162955,
+      "fit_s_max": 0.34465333307161927,
+      "predict_s": 0.012869062484242022,
+      "fit_s_parallel": 0.08794112503528595,
+      "predict_s_parallel": 0.015626895532477647
+    },
+    "ada": {
+      "threshold": 0.44,
+      "val_macro_f1": 0.736180895968855,
+      "val_macro_f1_at_0.5": 0.6825142238436122,
+      "val_accuracy": 0.7896760021965953,
+      "val_accuracy_at_0.5": 0.7962657880285557,
+      "val_roc_auc": 0.845480330690656,
+      "val_pr_auc": 0.6540530101291796,
+      "val_recall_1": 0.6546610169491526,
+      "val_precision_1": 0.5841209829867675,
+      "cv_macro_f1_mean": 0.7276411747748077,
+      "cv_macro_f1_sd": 0.008855740881793167,
+      "oof_macro_f1": 0.7276885311321735,
+      "oof_roc_auc": 0.8316276512280143,
+      "fit_s": 4.399727041949518,
+      "fit_s_min": 4.391671582940035,
+      "fit_s_max": 4.52950812492054,
+      "predict_s": 0.04912343749310821,
+      "fit_s_parallel": null,
+      "predict_s_parallel": null
+    },
+    "gb": {
+      "threshold": 0.36,
+      "val_macro_f1": 0.738478034920383,
+      "val_macro_f1_at_0.5": 0.6901786542501644,
+      "val_accuracy": 0.7962657880285557,
+      "val_accuracy_at_0.5": 0.7995606809445359,
+      "val_roc_auc": 0.8492056262642761,
+      "val_pr_auc": 0.6600460157609863,
+      "val_recall_1": 0.6292372881355932,
+      "val_precision_1": 0.6024340770791075,
+      "cv_macro_f1_mean": 0.7341974263333146,
+      "cv_macro_f1_sd": 0.012446570145238318,
+      "oof_macro_f1": 0.7342289888731296,
+      "oof_roc_auc": 0.8324418834346151,
+      "fit_s": 2.1266534170135856,
+      "fit_s_min": 2.126142624998465,
+      "fit_s_max": 2.129014416015707,
+      "predict_s": 0.005689145997166634,
+      "fit_s_parallel": null,
+      "predict_s_parallel": null
+    },
+    "lr": {
+      "threshold": 0.42,
+      "val_macro_f1": 0.7281277993430875,
+      "val_macro_f1_at_0.5": 0.6970820216502256,
+      "val_accuracy": 0.800109829763866,
+      "val_accuracy_at_0.5": 0.7962657880285557,
+      "val_roc_auc": 0.8494113656066642,
+      "val_pr_auc": 0.6389291122504582,
+      "val_recall_1": 0.5508474576271186,
+      "val_precision_1": 0.6310679611650486,
+      "cv_macro_f1_mean": 0.7280067160724824,
+      "cv_macro_f1_sd": 0.02226240838201588,
+      "oof_macro_f1": 0.7282728787829341,
+      "oof_roc_auc": 0.8310087754198896,
+      "fit_s": 0.016252791974693537,
+      "fit_s_min": 0.016198957921005785,
+      "fit_s_max": 0.0167496670037508,
+      "predict_s": 0.003239416459109634,
+      "fit_s_parallel": null,
+      "predict_s_parallel": null
+    },
+    "small_tree": {
+      "threshold": 0.4,
+      "val_macro_f1": 0.7125118950961647,
+      "val_macro_f1_at_0.5": 0.6451416055829817,
+      "val_accuracy": 0.7616694124107634,
+      "val_accuracy_at_0.5": 0.7660626029654036,
+      "val_roc_auc": 0.8019146323076729,
+      "val_pr_auc": 0.5235643209380184,
+      "val_recall_1": 0.6716101694915254,
+      "val_precision_1": 0.5318791946308725,
+      "cv_macro_f1_mean": null,
+      "cv_macro_f1_sd": null,
+      "oof_macro_f1": 0.7000272672889462,
+      "oof_roc_auc": 0.7890800048581708,
+      "fit_s": null,
+      "fit_s_min": null,
+      "fit_s_max": null,
+      "predict_s": null,
+      "fit_s_parallel": null,
+      "predict_s_parallel": null
+    }
+  },
+  "cost_machine": {
+    "machine": "arm64",
+    "logical_cores": 10,
+    "python": "3.14.10"
+  },
+  "mdi_top_encoded": {
+    "tree": {
+      "num_ind__missing_adlp": 0.5141442047429268,
+      "num__scoma": 0.20976458517870972,
+      "num__hday": 0.11114243404457998,
+      "cat__dzgroup_MOSF w/Malig": 0.03634541624419536,
+      "cat__dzgroup_ARF/MOSF w/Sepsis": 0.03454811086714401,
+      "num__hrt": 0.018845117540365563,
+      "num__age": 0.016894369707824014,
+      "num_ind__bili": 0.01659311311545477,
+      "num_ind__adlp": 0.011665707530393076,
+      "num__meanbp": 0.010617571499796443
+    },
+    "rf": {
+      "num__scoma": 0.13122324765816784,
+      "num_ind__missing_adlp": 0.09596395918983675,
+      "num__hday": 0.07514480075581452,
+      "num__age": 0.04768320809732287,
+      "num__meanbp": 0.04587054391398038,
+      "num_ind__wblc": 0.04352003667916967,
+      "num_ind__crea": 0.04244872977976985,
+      "num__hrt": 0.04152567086535932,
+      "num_ind__pafi": 0.03947668557145749,
+      "num_ind__bili": 0.03577510809614028
+    },
+    "ada": {
+      "num_ind__missing_adlp": 0.3460211836191228,
+      "num_ind__bun": 0.08628935715103496,
+      "num__meanbp": 0.06652106315364957,
+      "num__scoma": 0.05553652369619548,
+      "num_ind__alb": 0.052505130433621795,
+      "num__hday": 0.04553095505623245,
+      "num_ind__missing_wblc": 0.042317084470741666,
+      "num_ind__bili": 0.03402772703098638,
+      "cat__dzgroup_Colon Cancer": 0.02992255072256705,
+      "num__age": 0.02641852536958733
+    },
+    "gb": {
+      "num__scoma": 0.32345994275675666,
+      "num_ind__missing_adlp": 0.21409965940722217,
+      "num__hday": 0.08655362026966626,
+      "cat__dzgroup_MOSF w/Malig": 0.03876976405588429,
+      "num_ind__bili": 0.0347092860850067,
+      "num__meanbp": 0.03236206057525411,
+      "num__age": 0.0318385909313082,
+      "num_ind__crea": 0.025980080957285507,
+      "num_ind__alb": 0.024827920652524732,
+      "num_ind__pafi": 0.020765933047682032
+    }
+  },
+  "adlp_split": {
+    "tree": {
+      "adlp": 0.011665707530393076,
+      "missing_adlp": 0.5141442047429268
+    },
+    "rf": {
+      "adlp": 0.01899535106146109,
+      "missing_adlp": 0.09596395918983675
+    },
+    "ada": {
+      "adlp": 0.022026745538156874,
+      "missing_adlp": 0.3460211836191228
+    },
+    "gb": {
+      "adlp": 0.002917868853641432,
+      "missing_adlp": 0.21409965940722217
+    }
+  },
+  "crea_bun_pair": [
+    {
+      "family": "tree",
+      "metric": "macro_f1",
+      "crea": 0.0,
+      "bun": 0.0,
+      "joint": 0.0,
+      "joint_sd": 0.0
+    },
+    {
+      "family": "tree",
+      "metric": "roc_auc",
+      "crea": 0.0,
+      "bun": 0.0,
+      "joint": 0.0,
+      "joint_sd": 0.0
+    },
+    {
+      "family": "rf",
+      "metric": "macro_f1",
+      "crea": 0.0051436951908006125,
+      "bun": 0.00400820376290489,
+      "joint": 0.006743370200079576,
+      "joint_sd": 0.0047380269087014
+    },
+    {
+      "family": "rf",
+      "metric": "roc_auc",
+      "crea": 0.004087930796195457,
+      "bun": 0.002336685889945611,
+      "joint": 0.005547737809551249,
+      "joint_sd": 0.0018818913437670625
+    },
+    {
+      "family": "ada",
+      "metric": "macro_f1",
+      "crea": 0.002601535587806821,
+      "bun": 0.000633342873354829,
+      "joint": 0.00433627222184679,
+      "joint_sd": 0.003913178079604063
+    },
+    {
+      "family": "ada",
+      "metric": "roc_auc",
+      "crea": 0.0025588372638447304,
+      "bun": 0.0023201953319680296,
+      "joint": 0.003495500956975887,
+      "joint_sd": 0.0016745179035736768
+    },
+    {
+      "family": "gb",
+      "metric": "macro_f1",
+      "crea": 0.0037131665856691256,
+      "bun": 0.002563619776973118,
+      "joint": 0.006296039195915263,
+      "joint_sd": 0.004223953500935633
+    },
+    {
+      "family": "gb",
+      "metric": "roc_auc",
+      "crea": 0.0026170777265435894,
+      "bun": 0.0022595728997834535,
+      "joint": 0.004464805484707183,
+      "joint_sd": 0.001249739688856241
+    },
+    {
+      "family": "lr",
+      "metric": "macro_f1",
+      "crea": 0.002711392783843647,
+      "bun": 0.002808739786399143,
+      "joint": 0.002269631740746299,
+      "joint_sd": 0.003510280974367055
+    },
+    {
+      "family": "lr",
+      "metric": "roc_auc",
+      "crea": 0.0007544299397336474,
+      "bun": 0.002489969552671471,
+      "joint": 0.001003725295573721,
+      "joint_sd": 0.0010177611202025888
+    }
+  ],
+  "noise_columns": {
+    "rf": {
+      "mdi_noise_continuous": 0.03672205558479521,
+      "noise_continuous_used": true,
+      "mdi_noise_binary": 0.005672908210191357,
+      "mdi_rank_noise_continuous": 12,
+      "n_features": 27,
+      "perm_auc_noise_continuous": 0.0007155331632973734,
+      "perm_auc_noise_binary": -1.921280881838072e-05,
+      "val_auc_with_noise": 0.8515834076717217
+    },
+    "deep_tree": {
+      "mdi_noise_continuous": 0.06070859719465551,
+      "noise_continuous_used": true,
+      "mdi_noise_binary": 0.0020657702775553045,
+      "mdi_rank_noise_continuous": 4,
+      "n_features": 27,
+      "perm_auc_noise_continuous": 0.00018851587072257203,
+      "perm_auc_noise_binary": 0.0003425847981138356,
+      "val_auc_with_noise": 0.6557462527170159
+    },
+    "tree": {
+      "mdi_noise_continuous": 0.0,
+      "noise_continuous_used": false,
+      "mdi_noise_binary": 0.0,
+      "mdi_rank_noise_continuous": 11,
+      "n_features": 27,
+      "perm_auc_noise_continuous": 0.0,
+      "perm_auc_noise_binary": 0.0,
+      "val_auc_with_noise": 0.8277733977459762
+    },
+    "ada": {
+      "mdi_noise_continuous": 0.00865429190983441,
+      "noise_continuous_used": true,
+      "mdi_noise_binary": 0.001135639546065665,
+      "mdi_rank_noise_continuous": 16,
+      "n_features": 27,
+      "perm_auc_noise_continuous": 0.0002122308636235119,
+      "perm_auc_noise_binary": 0.0,
+      "val_auc_with_noise": 0.8452957934942392
+    },
+    "gb": {
+      "mdi_noise_continuous": 0.010742927333315042,
+      "noise_continuous_used": true,
+      "mdi_noise_binary": 0.0003213043170331003,
+      "mdi_rank_noise_continuous": 17,
+      "n_features": 27,
+      "perm_auc_noise_continuous": 0.00038226683921558,
+      "perm_auc_noise_binary": 7.957348611494405e-06,
+      "val_auc_with_noise": 0.8492590242615372
+    }
+  },
+  "deep_tree": {
+    "params": {
+      "criterion": "entropy",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "ccp_alpha": 0.0
+    },
+    "n_leaves": 680,
+    "val_roc_auc": 0.6595076704652536
+  },
+  "mdi_vs_perm": [
+    {
+      "Model": "Decision tree",
+      "Spearman_MDI vs perm F1": "0.704",
+      "Spearman_MDI vs perm AUC": "0.864",
+      "Top-5 MDI": "adlp, scoma, hday, dzgroup, hrt",
+      "Top-5 permutation": "adlp, scoma, dzgroup, hday, hrt",
+      "Most MDI-inflated_(MDI rank $\\rightarrow$ perm rank)": "glucose (9 $\\rightarrow$ 25), meanbp (8 $\\rightarrow$ 9), hday (3 $\\rightarrow$ 4)",
+      "Noise column_MDI share (rank of 27)": "0 (not used)",
+      "Val_ROC-AUC": "0.828"
+    },
+    {
+      "Model": "Random forest",
+      "Spearman_MDI vs perm F1": "0.702",
+      "Spearman_MDI vs perm AUC": "0.800",
+      "Top-5 MDI": "scoma, adlp, dzgroup, hday, age",
+      "Top-5 permutation": "adlp, scoma, dzgroup, hday, age",
+      "Most MDI-inflated_(MDI rank $\\rightarrow$ perm rank)": "wblc (8 $\\rightarrow$ 18), temp (12 $\\rightarrow$ 21), sod (17 $\\rightarrow$ 25)",
+      "Noise column_MDI share (rank of 27)": "0.037 (12)",
+      "Val_ROC-AUC": "0.853"
+    },
+    {
+      "Model": "AdaBoost",
+      "Spearman_MDI vs perm F1": "0.766",
+      "Spearman_MDI vs perm AUC": "0.692",
+      "Top-5 MDI": "adlp, bun, dzgroup, meanbp, scoma",
+      "Top-5 permutation": "adlp, dzgroup, scoma, hday, age",
+      "Most MDI-inflated_(MDI rank $\\rightarrow$ perm rank)": "wblc (7 $\\rightarrow$ 24), pafi (12 $\\rightarrow$ 25), alb (6 $\\rightarrow$ 13)",
+      "Noise column_MDI share (rank of 27)": "0.009 (16)",
+      "Val_ROC-AUC": "0.845"
+    },
+    {
+      "Model": "Gradient boosting",
+      "Spearman_MDI vs perm F1": "0.893",
+      "Spearman_MDI vs perm AUC": "0.913",
+      "Top-5 MDI": "scoma, adlp, hday, dzgroup, bili",
+      "Top-5 permutation": "adlp, scoma, dzgroup, hday, age",
+      "Most MDI-inflated_(MDI rank $\\rightarrow$ perm rank)": "urine (16 $\\rightarrow$ 25), alb (9 $\\rightarrow$ 14), pafi (10 $\\rightarrow$ 13)",
+      "Noise column_MDI share (rank of 27)": "0.011 (17)",
+      "Val_ROC-AUC": "0.849"
+    },
+    {
+      "Model": "Unpruned tree",
+      "Spearman_MDI vs perm F1": "0.586",
+      "Spearman_MDI vs perm AUC": "0.538",
+      "Top-5 MDI": "adlp, scoma, wblc, hrt, temp",
+      "Top-5 permutation": "adlp, scoma, hday, dzgroup, age",
+      "Most MDI-inflated_(MDI rank $\\rightarrow$ perm rank)": "hrt (4 $\\rightarrow$ 19), alb (9 $\\rightarrow$ 20), wblc (3 $\\rightarrow$ 14)",
+      "Noise column_MDI share (rank of 27)": "0.061 (4)",
+      "Val_ROC-AUC": "0.660"
+    }
+  ],
+  "permutation": {
+    "n_repeats": 30,
+    "seed": 463,
+    "partition": "validation"
+  }
+}

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Robustness to MCAR under-reporting of the 15 day-3 physiological columns (validation, n = 1,821). Macro-F1 at the frozen threshold, mean (SD) over 20 masked copies per level; the same copies for every model; 0\,\% is the clean set. AUC = ROC-AUC (mean); Pos. rate = share predicted `death'. Rel. drop = (clean $-$ mean of the 10--75\,\% levels) / clean, the Q5d robustness inputs.}
+\label{tab:q5b_robustness}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Model & \makecell[b]{F1 \\ 0\%} & \makecell[b]{F1 \\ 10\%} & \makecell[b]{F1 \\ 25\%} & \makecell[b]{F1 \\ 50\%} & \makecell[b]{F1 \\ 75\%} & \makecell[b]{AUC \\ 0\%} & \makecell[b]{AUC \\ 75\%} & \makecell[b]{Pos. rate \\ 0\%} & \makecell[b]{Pos. rate \\ 75\%} & \makecell[b]{Mean F1 \\ 10--75\%} & Rel. drop \\
+\midrule
+LR & 0.728 & 0.706 (0.005) & 0.658 (0.011) & 0.572 (0.010) & 0.487 (0.011) & 0.849 & 0.813 & 0.226 & 0.024 & 0.606 & 16.8\% \\
+CatNB & 0.708 & 0.700 (0.006) & 0.679 (0.005) & 0.596 (0.013) & 0.480 (0.009) & 0.812 & 0.813 & 0.319 & 0.021 & 0.614 & 13.3\% \\
+DT & 0.719 & 0.718 (0.003) & 0.711 (0.004) & 0.705 (0.005) & 0.693 (0.004) & 0.828 & 0.796 & 0.301 & 0.245 & 0.707 & 1.7\% \\
+RF & 0.739 & 0.731 (0.004) & 0.714 (0.005) & 0.667 (0.011) & 0.589 (0.009) & 0.853 & 0.819 & 0.260 & 0.077 & 0.675 & 8.6\% \\
+AdaBoost & 0.736 & 0.728 (0.006) & 0.705 (0.008) & 0.656 (0.011) & 0.575 (0.009) & 0.845 & 0.815 & 0.290 & 0.074 & 0.666 & 9.5\% \\
+GB & 0.738 & 0.731 (0.005) & 0.712 (0.007) & 0.676 (0.007) & 0.616 (0.010) & 0.849 & 0.820 & 0.271 & 0.096 & 0.684 & 7.4\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,230 @@
+\section{Data audit, preprocessing, and leakage controls}\label{sec:audit}
+
+\subsection{SUPPORT2 audit (Q1a, Q1e)}\label{sec:audit-support2}
+\restable{q1e_audit_grouped}
+\restable{q1a_class_distribution}
+\restable{q1a_high_correlations}
+The SUPPORT2 audit groups the 48 raw columns of 9,105 hospitalised adults (five U.S.\ medical
+centres, 1989--1994) into 1 binary target (\texttt{hospdead}), 25 retained predictors, and 22
+excluded columns (\cref{tab:q1e_audit_grouped}; per-column details in \cref{tab:q1e_audit_columns}).
+The 25 retained predictors comprise 19 continuous or integer-scaled features (15 day-3 physiological
+measurements---labs, vitals, and \texttt{scoma}---plus \texttt{adlp}, \texttt{age},
+\texttt{num.co}, and \texttt{hday}), 2 binary comorbidities (\texttt{diabetes}, \texttt{dementia}),
+and 4 categorical fields (\texttt{sex}, \texttt{race}, \texttt{ca}, \texttt{dzgroup}). Mortality is
+moderately imbalanced at 25.92\,\% (2,360 deaths vs.\ 6,745 survivors;
+\cref{tab:q1a_class_distribution}), motivating macro-averaged and precision--recall metrics. Except
+for overall class balance, full-dataset checks here are label-free; mortality-linked notes in
+\cref{tab:q1e_audit_grouped} come strictly from training (\cref{sec:availability}). Duplicate checks
+find zero repeated rows, whether on all columns, ignoring \texttt{id}, or on the 25 retained
+predictors.
+
+Raw missingness (before value cleaning) is heavy in \texttt{adlp} (62.0\,\%) and seven day-3 labs
+(25.1--53.4\,\%), but low in \texttt{wblc} (2.3\,\%), \texttt{crea} (0.7\,\%), and \texttt{race}
+(0.5\,\%; \cref{tab:q1e_audit_columns}). In raw counts, \texttt{race} is missing in 42 rows, while
+six physiology columns (\texttt{meanbp}, \texttt{hrt}, \texttt{resp}, \texttt{temp}, \texttt{sod},
+\texttt{scoma}) have only 1 naturally missing row each.
+
+Four audit findings govern preprocessing and modelling:
+\begin{itemize}
+  \item \textbf{Implausible values and skewness.} Zero vitals appear in 103 rows (\texttt{meanbp}
+    51, \texttt{hrt} 83, \texttt{resp} 65 in \cref{tab:q1e_audit_grouped}; 62 with $\geq 2$ zeros);
+    \cref{sec:availability} treats them as partial timing leakage, and \cref{sec:limitations}
+    discusses the residual peri-mortem risk. Extreme labs include \texttt{alb}~$>$~7~g/dL (3 rows,
+    max 29.0) and \texttt{glucose}~$<$~10~mg/dL (6 rows, min 0.0;
+    \cref{tab:q1e_audit_grouped,tab:q1e_audit_columns}). Values of \texttt{wblc}~$<$~0.5 (162 rows)
+    are kept as plausible severe neutropenia; their 10 exact zeros (next smallest value 0.05) may be
+    below-detection values or data-entry zeros and are kept unaltered under the locked value rules.
+    Among excluded columns, \texttt{totmcst} contains negative costs (minimum $-102.72$) and
+    \texttt{edu} exceeds 25 years in 8 rows. After cleaning, six retained features (\texttt{hday},
+    \texttt{wblc}, \texttt{bili}, \texttt{crea}, \texttt{glucose}, \texttt{scoma}) show training
+    skewness $> 2$ (\texttt{bun} 1.97), motivating \texttt{log1p} tests in \cref{sec:tuning}.
+  \item \textbf{Redundancy and collinearity.} \texttt{dzclass} deterministically coarsens
+    \texttt{dzgroup} and is dropped. Of 23 numeric pairs with $|r_s| \geq 0.6$
+    (\cref{tab:q1a_high_correlations}), 22 involve excluded columns, leaving
+    \texttt{crea}--\texttt{bun} ($r_s = 0.784$) as the sole retained pair.
+  \item \textbf{Problematic predictors and sensitive attributes.} The 22 excluded columns are
+    post-T0 stay, cost, do-not-resuscitate (DNR), and outcome variables, earlier model and physician scores, three
+    interview variables (\texttt{adls}, \texttt{edu}, \texttt{income}) with timing-linked
+    missingness, and three structural or provenance columns (\texttt{id}, \texttt{dzclass},
+    \texttt{adlsc}); \cref{sec:availability} audits each group and the informative \texttt{adlp}
+    missingness (training risk ratio $\mathrm{RR} = 6.72$). Baseline \texttt{sex} and \texttt{race} are
+    retained with explicit fairness caveats (\cref{sec:limitations}).
+  \item \textbf{Unobserved heterogeneity.} Phase~I (1989--1991) and Phase~II (1992--1994,
+    communication intervention~\cite{support1995jama}) across five hospitals are pooled without identifiers, leaving
+    temporal and cross-centre generalisation untestable (\cref{sec:limitations}).
+\end{itemize}
+
+\subsection{Prediction time and feature availability}\label{sec:availability}
+Following the maintainer's documentation~\cite{hbiostat}, we anchor prediction time at T0 = study
+day 3, when physiological assessments are recorded. The minimum stay \texttt{slos} is 3 days across
+all 9,105 rows, so no patient dies or is discharged before day 3, although the undocumented
+day-counting rule at \texttt{slos}~$=$~3 (96 training deaths) leaves a boundary caveat
+(\cref{sec:limitations}). Before empirical timing checks, 19 of the 22 excluded columns are dropped
+on temporal-availability, maintainer-guidance, or structural/provenance grounds
+(\cref{tab:q1e_audit_grouped}), using a conservative default whenever day-3 availability is
+unestablished. These comprise seven post-T0 stay, cost, and DNR columns (including
+\texttt{avtisst}, which covers days 3--25), three other outcomes, six earlier model/physician scores,
+and three structural/provenance columns (\texttt{id}, \texttt{dzclass}, externally pre-imputed
+\texttt{adlsc}). For the DNR columns, 51.9\,\% of 3,195 recorded DNR orders occur after day 3, and
+\texttt{dnrday} equals post-T0 \texttt{slos} for all 5,880 non-DNR patients.
+
+Two subtle timing risks were audited strictly on the 5,463 training rows
+(\path{scripts/q1_timing_audit.py}, never using validation or test rows). First, the 64 training rows
+with zero vitals (\texttt{meanbp}, \texttt{hrt}, or \texttt{resp}) show 60.9\,\% mortality vs.\
+25.5\,\% otherwise (22 died at \texttt{slos}~$=$~3; 27 within \texttt{slos}~$\leq$~5). Rather than
+filtering \texttt{slos}~$=$~3 via a post-T0 column, we set zero vitals to missing without
+indicators---with 1 natural missing row per vital, indicators would recreate the leak. Stateless
+limits likewise set \texttt{alb}~$>$~7~g/dL and \texttt{glucose}~$<$~10~mg/dL to missing
+(retaining their lab indicators), transparently fixed after viewing the label-free audit. Second,
+among interviews (\texttt{adlp} and \texttt{adls} labelled day 3; \texttt{edu} and \texttt{income}
+unlabelled), a 5-fold out-of-fold (OOF) \texttt{HistGradientBoostingClassifier} on 23 baseline and day-3
+physiology covariates (no outcome or interviews) predicts each variable's missingness. Observed
+minus predicted missingness across late (\texttt{slos}~$>$~10), middle (6--10), and early
+($\leq 5$) deaths stays flat for \texttt{adlp} (+8.1, +9.8, +8.6~pp; $-4.0$~pp survivors),
+indicating unmeasured day-3 severity rather than a post-T0 timing gradient. Excess missingness spikes
+in early deaths for \texttt{adls} ($-4.3$, +1.6, +25.7~pp) and rises monotonically for \texttt{edu}
+(+2.2, +9.9, +13.2~pp) and \texttt{income} (+0.0, +2.4, +8.0~pp). We therefore retain \texttt{adlp}
+(with an indicator) and drop \texttt{adls}, \texttt{edu}, and \texttt{income}, fixing the
+25-predictor main set (sensitivity sets in \cref{sec:leakage-demo}; indirect-timing and
+\texttt{missing\_adlp} caveat in \cref{sec:limitations}).
+
+After value cleaning, on the stored 5 training folds no single-feature OOF gradient-boosting model
+or direction-free missingness indicator crosses the 0.80 ROC-AUC flag, and all 25 predictors
+together reach 0.831 OOF ROC-AUC (\cref{tab:q1c_leakage_screen}). Top single predictors are
+\texttt{dzgroup} (0.731), \texttt{adlp} (0.695; indicator 0.698, 38.1\,\% vs.\ 5.7\,\% mortality,
+$\mathrm{RR} = 6.72$), \texttt{scoma} (0.686), and \texttt{hday} (0.650). No assessed category
+($n \geq 30$) hits 0\,\% or 100\,\% mortality (Colon Cancer 5.6\,\% to Coma 61.4\,\%;
+\cref{tab:q1c_category_rates}). Missingness risk ratios expose a structural AUC blind spot: the
+zero-vital missingness flags register AUCs of only 0.505--0.509 despite RRs of 2.21--2.33
+(56.8--59.6\,\% mortality). Because binary-flag AUC equals
+$0.5 + (\mathrm{TPR} - \mathrm{FPR})/2$, a $\sim$1\,\%-prevalent flag is capped near 0.52 even if
+all missing rows die, so domain inspection, not an AUC threshold, caught this leak. Conversely, all
+nine indicator day-3 labs have $\mathrm{RR} \leq 1.03$ (\texttt{pafi} 0.54, \texttt{ph} 0.55,
+\texttt{wblc} 0.45, \texttt{crea} 0.37), suggesting that unmeasured labs often mark milder patients.
+Meanwhile, \texttt{race}'s RR of 1.43 rests on just 27 missing training rows (10 deaths).
+\restable{q1c_leakage_screen}
+
+\subsection{Leakage-safe preprocessing (Q1c)}\label{sec:preprocessing}
+\restable{q1c_pipeline_structure}
+\restable{q1c_scaling_by_family}
+\restable{q1c_unknown_category}
+\restable{q1c_fold_refit_check}
+\restable{q1c_category_rates}
+\restable{q1c_transform_stats}
+\restable{q1c_invariance_diagnostics}
+% Local \emergencystretch: long unbreakable code names would otherwise overflow the margin; it
+% changes line breaking only.
+{\emergencystretch=3em
+Stateless value-cleaning rules from \cref{sec:availability} run row-wise before any fitted step. All
+data-dependent preprocessing lives inside a scikit-learn \texttt{Pipeline} and
+\texttt{ColumnTransformer} mapping 25 predictors to 49 columns (\cref{tab:q1c_pipeline_structure}):
+19 median-imputed continuous/integer features, 10 missingness indicators (nine labs plus
+\texttt{adlp}), 2 median-imputed binary comorbidities, and 18 one-hot levels. The \texttt{race}
+column is mode-imputed without a missing level (27 missing training rows), while complete
+\texttt{diabetes} and \texttt{dementia} need no indicators. Only the 19 continuous/integer columns
+are standardised, while the 30 binary columns remain in $\{0, 1\}$. Standardising a 0/1 flag
+divides it by $\sqrt{p(1 - p)}$, inflating its step size by $2.0\times$ at $p = 0.50$ and
+$4.6\times$ at $p = 0.05$ and distorting Euclidean distances. Full one-hot encoding avoids colliding
+unseen categories under \texttt{handle\_unknown="ignore"} with a dropped baseline level.
+
+Automated CV checks confirm that no fitted preprocessing step sees held-out rows
+(\cref{tab:q1c_fold_refit_check}): every fold fits strictly on its 4,370--4,371 fitting rows (max
+error 0.000 vs.\ directly computed statistics), 3--8 of 21 numeric medians shift per fold, and
+corrupting held-out rows leaves every fitted preprocessor bit-identical. Transformed training data
+($5{,}463 \times 49$) have zero NaNs, zero-mean ($|\text{mean}| \leq 2.21 \times 10^{-15}$)
+unit-SD scaled columns, and $\{0, 1\}$ binaries, whereas validation (1,821 rows) stays only
+approximately standardised under unchanged training parameters (\cref{tab:q1c_transform_stats}).
+Under a training-fitted L2 logistic regression, 25-row validation injections confirm that
+\texttt{handle\_unknown="ignore"} maps unseen \texttt{dzgroup} (max $|\Delta p|$ 0.242) and
+\texttt{race} (0.024) levels to all-zero blocks with finite predictions, whereas
+\texttt{handle\_unknown="error"} fails (\cref{tab:q1c_unknown_category}). An all-zero block still
+carries the limitation of encoding ``none of the seen levels'', while injected \texttt{age}
+missingness triggers training-median imputation without an indicator (max $|\Delta p|$ 0.078).
+
+Diagnostic 5-fold CV across four model families (not used for model selection) links preprocessing
+to model geometry (\cref{tab:q1c_scaling_by_family}). Without scaling, Euclidean k-NN ($k = 5$)
+drops from 0.744 to 0.662 ROC-AUC (83.7\,\% label agreement) as \texttt{urine} (unscaled variance
+$\sim 9.8 \times 10^{5}$) swamps 0/1 flags ($\leq 0.25$). Unscaled L2 logistic regression ($C = 1$)
+matches the scaled model's 0.831 stored-fold ROC-AUC only as an unconverged fit in all 5 folds (10,000 iterations; 0
+warnings when scaled; max $|\Delta p| = 0.065$). By contrast, unpruned trees (0.637 vs.\ 0.638;
+99.7\,\% label agreement) and Gaussian Naive Bayes (0.791 vs.\ 0.793; 99.6\,\%) are practically
+invariant. Invariance diagnostics (\cref{tab:q1c_invariance_diagnostics}) confirm identical tree
+structures in every fold; all 17 held-out rows that land in different leaves sit on split thresholds
+up to float32 rounding. In \texttt{GaussianNB}, the default \texttt{var\_smoothing} adds $10^{-9}$
+times the largest variance (1.0 scaled vs.\ $\sim 10^{6}$ unscaled), perturbing rare 0/1 flags and
+narrow-range \texttt{ph}; applying the same absolute constant in both cuts max $|\Delta p|$ from 0.62
+to $\leq 2.7 \times 10^{-7}$. Downstream pipelines follow directly
+(\cref{sec:methods-classification}): Q2 logistic regression and k-NN use the scaled 49-column
+pipeline (tuning fold-median vs.\ maintainer normal-value imputation for seven labs and optional
+\texttt{log1p}). Q2 \texttt{CategoricalNB} instead uses fold-fitted quantile discretisation, giving
+missing values their own bin for the 10 indicator numeric columns and for missing \texttt{race}
+(with \texttt{GaussianNB} kept as an alternative). All four Q4 tree models reuse the unscaled
+49-column pipeline.\par}
+
+\subsection{Controlled leakage demonstration (Q1d)}\label{sec:leakage-demo}
+\restable{q1d_leakage_results}
+\resfigure{q1d_leakage}{Controlled leakage demonstration (Q1d): the valid pipeline and the explicitly
+  labelled INVALID procedures on the same cross-validation splits of the training partition.}
+\restable{q1d_post_t0_add_one}
+\restable{q1d_excluded_screen}
+\restable{q1d_sensitivity}
+Both invalid procedures produce cross-validation gains that cannot be trusted
+(\cref{tab:q1d_leakage_results,fig:q1d_leakage}). They either exploit information unavailable on
+study day 3 or leak held-out labels into evaluation. Adding six post-T0 columns (\texttt{slos},
+\texttt{charges}, \texttt{totcst}, \texttt{avtisst}, \texttt{dnr}, \texttt{dnrday}) raises
+logistic-regression CV ROC-AUC (5-fold $\times$ 10 repeated CV) from 0.830 to 0.941 (+0.112) and Macro-F1 at 0.5 from 0.704 to
+0.864. Add-one checks show that \texttt{dnr} (+0.076) and \texttt{avtisst} (+0.056) drive most of
+this jump (\cref{tab:q1d_post_t0_add_one}). Validation AUC rises similarly (0.849 to 0.946), yet the
+gain is untrustworthy because both splits come from the same retrospective record. Their recorded
+values reflect whole-stay totals, length of stay, or final DNR status unavailable on day 3, so this
+gain could not be realised prospectively. The excluded-column screen also shows that AUC thresholds alone are
+insufficient (\cref{tab:q1d_excluded_screen}). While \texttt{d.time} (0.969) and \texttt{sfdm2}
+(0.923) exceed 0.80, post-T0 variables such as \texttt{death} (0.714), \texttt{totcst} (0.652), and
+\texttt{slos} (0.523) fall below it.
+
+Fitting preprocessing or selection before cross-validation can inflate CV scores without improving the
+model. Unsupervised imputation and scaling on all training rows add negligible bias (mean difference
+0.000, max $2.2 \times 10^{-4}$ in Demo 2a) because aggregate statistics are stable at
+$n = 5{,}463$. Supervised selection (\texttt{SelectKBest}) before CV leaks held-out labels into
+feature ranking. Upward bias grows from +0.002 on real features (Demo 2b) to +0.019 with 1,000 noise
+columns (Demo 2c), and reaches +0.119 on pure noise (Demo 2d). On pure noise, leaky CV reports 0.618
+AUC while valid CV (0.499) and validation (0.494) remain at chance. Across variants 2a--2d, leaky and
+valid pipelines produce identical validation models, so the CV gain is pure evaluation optimism. Finally, the descriptive sensitivity check shows that dropping \texttt{adlp} lowers CV AUC
+by 0.026 to 0.804, whereas adding the three excluded interview columns slightly reduces it to 0.829
+(\cref{tab:q1d_sensitivity}).
+
+\subsection{EPA Fuel Economy audit (Q3a)}\label{sec:audit-epa}
+\restable{q3a_audit_grouped}
+\restable{q3a_features}
+\restable{q3a_leakage_evidence}
+\restable{q3a_rare_levels}
+\restable{q3a_outliers}
+\restable{q3a_noise_floor}
+The EPA audit highlights target leakage, a right-skewed target, structural missingness, strong
+collinearity, high \texttt{make} cardinality, genuine outliers, and an irreducible noise floor.
+Fifteen raw columns come from the same EPA test
+(\cref{tab:q3a_audit_grouped,tab:q3a_leakage_evidence}): \texttt{city08} (Spearman $r_s = 0.986$),
+\texttt{highway08} (0.970), and unrounded \texttt{comb08U} (0.998), since \texttt{comb08} is the
+55/45 harmonic mean of city and highway MPG. Thirteen more are deterministic functions of MPG,
+including \texttt{co2TailpipeGpm} ($-0.995$), \texttt{barrels08} ($-0.993$), fuel costs, EPA
+ratings, and \texttt{guzzler}. Dropping these 28 leaky fields, EV columns, sparse interior volumes,
+free text, identifiers, and a redundant fuel-type column leaves 15 pre-test predictors (\cref{tab:q3a_features}). On the 29,018
+training vehicles, \texttt{comb08} spans 8--59 MPG (mean 20.8, SD 5.59) with moderate right skew
+(1.26; 0.13 on the log scale) driven by hybrids and compact cars.
+
+Missingness across all 48,454 in-scope rows is largely structural (\cref{tab:q3a_features}).
+\texttt{startStop} (31,607 missing; first recorded in 2000 but systematically only from model
+year 2013) and \texttt{drive} (1,178) receive a
+\texttt{not\_recorded} level, and \texttt{gears} is missing mainly for CVTs (2,107, paired with
+\texttt{cvt}). Only 2--3 rows lack \texttt{displ}, \texttt{cylinders}, or \texttt{trans\_type},
+which are imputed in the pipeline. On training, \texttt{displ} correlates tightly with
+\texttt{cylinders} (Spearman $r_s = 0.929$; both correlate with \texttt{comb08} at $-0.821$ and
+$-0.782$), and \texttt{year} with \texttt{gears} ($r_s = 0.814$). This collinearity can destabilise unregularised linear
+weights, motivating regularised and tree models. In \texttt{make} (\cref{tab:q3a_rare_levels}), 58
+of 108 training levels have under 50 rows and are merged; unseen makes still occur in validation (61
+rows) and test (185). Upper-tail outliers (\texttt{comb08} $>$ 34.5, 577 training rows,
+55\,\% hybrids) and extreme engines are real vehicles and are kept (\cref{tab:q3a_outliers}).
+Finally, 42.7\,\% of training rows share identical predictors, giving a pooled within-group SD of
+1.00 MPG (\cref{tab:q3a_noise_floor}). Unmeasured traits such as weight and aerodynamics therefore
+set an approximate RMSE floor of 1.00 MPG on duplicated configurations (a rough $R^2$ ceiling of
+0.968 relative to the total training variance).

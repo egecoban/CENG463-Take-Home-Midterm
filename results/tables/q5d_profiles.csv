@@ -1,0 +1,7 @@
+Profile,Weights,Selected,Runner-up,Margin,All min-max,Rank,ROC-AUC robustness
+Baseline,0.35 / 0.25 / 0.2 / 0.1 / 0.1,DT,RF,0.03740529769596601,DT,DT,RF
+Performance-first,0.6 / 0.15 / 0.1 / 0.075 / 0.075,RF,GB,0.03819314999915191,RF,RF,RF
+Interpretability-first,0.25 / 0.15 / 0.45 / 0.05 / 0.1,DT,LR,0.15904374381807118,DT,DT,LR
+Robustness-first,0.25 / 0.5 / 0.1 / 0.075 / 0.075,DT,GB,0.09592203003842892,DT,DT,RF
+Cost-first,0.25 / 0.15 / 0.1 / 0.4 / 0.1,DT,LR,0.07461083960262149,DT,DT,LR
+Equal,0.2 / 0.2 / 0.2 / 0.2 / 0.2,DT,LR,0.18363709598453715,DT,DT,LR

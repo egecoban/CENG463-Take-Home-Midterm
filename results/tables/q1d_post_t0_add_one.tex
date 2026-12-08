@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{INVALID: main feature set plus one post-T0 column at a time (same 50 CV splits). Paired difference to the valid main-set model, ROC-AUC.}
+\label{tab:q1d_post_t0_add_one}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+\makecell[b]{added \\ column} & meaning & \makecell[b]{cv \\ auc \\ mean} & \makecell[b]{paired \\ diff \\ auc \\ mean} & \makecell[b]{val \\ auc} \\
+\midrule
+dnr & DNR order, mostly after T0 (maintainer) & 0.906 & 0.076 & 0.913 \\
+avtisst & TISS days 3-25 (post-T0) & 0.886 & 0.056 & 0.896 \\
+dnrday & day of DNR order, mostly after T0 & 0.840 & 0.010 & 0.852 \\
+slos & days entry-$>$discharge (post-outcome) & 0.835 & 0.005 & 0.849 \\
+charges & whole-stay charges (post-T0) & 0.830 & -0.000 & 0.848 \\
+totcst & whole-stay cost (post-T0) & 0.829 & -0.000 & 0.850 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

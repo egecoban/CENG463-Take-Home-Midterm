@@ -1,0 +1,76 @@
+{
+  "tree": {
+    "base_id": 1016,
+    "params": {
+      "criterion": "entropy",
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "ccp_alpha": 0.002
+    },
+    "threshold": 0.4,
+    "oof_macro_f1": 0.7105102550012525,
+    "oof_pr_auc": 0.5689980020235722,
+    "oof_roc_auc": 0.8011702014046814,
+    "n_configs": 1320,
+    "description": "entropy, max depth 8, min leaf 10, ccp alpha 0.002"
+  },
+  "rf": {
+    "base_id": 91,
+    "params": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 5,
+      "n_estimators": 100
+    },
+    "threshold": 0.39,
+    "oof_macro_f1": 0.7362439861958757,
+    "oof_pr_auc": 0.6335069071097124,
+    "oof_roc_auc": 0.8367370194005743,
+    "n_configs": 525,
+    "description": "100 trees, max depth unlimited, max features sqrt, min leaf 5"
+  },
+  "ada": {
+    "base_id": 6,
+    "params": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 750
+    },
+    "threshold": 0.44,
+    "oof_macro_f1": 0.7276885311321735,
+    "oof_pr_auc": 0.6395774654485618,
+    "oof_roc_auc": 0.8316276512280143,
+    "n_configs": 90,
+    "description": "750 trees of depth 2, learning rate 0.1"
+  },
+  "gb": {
+    "base_id": 11,
+    "params": {
+      "max_depth": 4,
+      "learning_rate": 0.02,
+      "n_estimators": 200
+    },
+    "threshold": 0.36,
+    "oof_macro_f1": 0.7342289888731296,
+    "oof_pr_auc": 0.6368429080588511,
+    "oof_roc_auc": 0.8324418834346151,
+    "n_configs": 135,
+    "description": "200 trees of depth 4, learning rate 0.02"
+  },
+  "lr": {
+    "frozen_from": "q2_selected.json",
+    "q2_selected_sha256": "fea644cf8ba01da3cd14e003b03ffaa07e7b9291ff22395aac5d1d106d73adb0",
+    "params": {
+      "C": 1.0,
+      "class_weight": null,
+      "imputation": "normal",
+      "log": false
+    },
+    "threshold": 0.42,
+    "oof_macro_f1": 0.7282728787829341,
+    "oof_pr_auc": 0.6323067398692478,
+    "oof_roc_auc": 0.8310087754198896,
+    "train_roc_auc_mean": 0.8385209995121722,
+    "note": "normal-value imputation and scaling (Q2); the tree models use median imputation without scaling"
+  }
+}

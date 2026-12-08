@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Leakage-safety check inside 5-fold CV on the training partition: rows each fold's preprocessor was fitted on, examples of learned medians, number of the 21 numeric medians that differ from the all-training median, largest difference between learned parameters and statistics computed directly from the fitting rows, and whether the fold's fitted preprocessor is unchanged when its held-out rows are corrupted and the whole cross-validation is re-run.}
+\label{tab:q1c_fold_refit_check}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+fold & \makecell[b]{fit \\ rows} & \makecell[b]{rows \\ seen \\ by \\ preprocessor} & \makecell[b]{held \\ rows \\ seen} & \makecell[b]{median \\ bun} & \makecell[b]{median \\ urine} & \makecell[b]{median \\ pafi} & \makecell[b]{cols \\ median \\ differs \\ from \\ all \\ train} & \makecell[b]{max \\ abs \\ err \\ vs \\ direct \\ stats} & \makecell[b]{unchanged \\ after \\ corrupting \\ held \\ rows} \\
+\midrule
+0 & 4,370 & 4,370 & 0 & 23.000 & 1,938.000 & 224.000 & 3 & 0.000 & yes \\
+1 & 4,370 & 4,370 & 0 & 23.000 & 1,940.000 & 220.000 & 5 & 0.000 & yes \\
+2 & 4,370 & 4,370 & 0 & 24.000 & 1,968.500 & 220.000 & 8 & 0.000 & yes \\
+3 & 4,371 & 4,371 & 0 & 23.000 & 1,950.000 & 224.000 & 4 & 0.000 & yes \\
+4 & 4,371 & 4,371 & 0 & 23.000 & 1,945.000 & 222.500 & 3 & 0.000 & yes \\
+all train & 5,463 & 5,463 & -- & 23.000 & 1,950.000 & 222.500 & 0 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

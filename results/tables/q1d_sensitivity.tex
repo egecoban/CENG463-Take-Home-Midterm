@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Feature-set sensitivity analysis (descriptive only; the main set was fixed by availability reasoning before this comparison and is not chosen by score). Same 50 CV splits; paired difference to the main set, ROC-AUC.}
+\label{tab:q1d_sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\makecell[b]{feature \\ set} & \makecell[b]{n \\ columns} & \makecell[b]{cv \\ auc \\ mean} & \makecell[b]{cv \\ auc \\ sd} & \makecell[b]{paired \\ diff \\ vs \\ main \\ mean} & \makecell[b]{paired \\ diff \\ vs \\ main \\ sd} & \makecell[b]{cv \\ f1 \\ mean} & \makecell[b]{val \\ auc} \\
+\midrule
+main & 25 & 0.830 & 0.012 & 0.000 & 0.000 & 0.704 & 0.849 \\
+conservative & 24 & 0.804 & 0.014 & -0.026 & 0.006 & 0.685 & 0.820 \\
+liberal & 28 & 0.829 & 0.012 & -0.001 & 0.002 & 0.702 & 0.848 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Leakage demonstrations (logistic regression, training partition, 5-fold $\times$ 10 repeated stratified CV; INVALID procedures are deliberately wrong and shown only to demonstrate the problem). Paired differences: INVALID minus its valid counterpart on the same 50 splits (ROC-AUC). Validation: the procedure's final model fitted on the whole training partition, scored once (for 2a--2d it is identical to the valid final model, since the leak affects only the CV estimate). F1: Macro-F1 at threshold 0.5. Variant 2d (pure noise) was added after the first run because the validation check of 2c is confounded by the validation partition scoring about 0.02 above CV. Columns: CV mean ROC-AUC and SD over 50 splits; CV Macro-F1; validation ROC-AUC and Macro-F1; mean and SD of the paired difference; share of splits with a positive difference (any size: for 2a the largest |difference| is 2.2e-04).}
+\label{tab:q1d_leakage_results}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{2.1cm}p{2.9cm}rrrrrrrr}
+\toprule
+demonstration & procedure & CV AUC & SD & CV F1 & val AUC & val F1 & diff & diff SD & share$>$0 \\
+\midrule
+reference & valid: main set, pipeline refit per fold & 0.830 & 0.012 & 0.704 & 0.849 & 0.698 & -- & -- & -- \\
+1: post-T0 columns & INVALID: main + slos, charges, totcst, avtisst, dnr, dnrday & 0.941 & 0.009 & 0.864 & 0.946 & 0.869 & 0.112 & 0.011 & 1.000 \\
+2a: preprocessing on all rows & INVALID: imputation + scaling fitted before CV & 0.830 & 0.012 & 0.704 & 0.849 & 0.698 & 0.000 & 0.000 & 0.520 \\
+2b: selection k=10, real features & valid: preprocessing + selection refit per fold & 0.818 & 0.012 & 0.686 & 0.836 & 0.673 & -- & -- & -- \\
+2b: selection k=10, real features & INVALID: preprocessing + selection fitted before CV & 0.820 & 0.012 & 0.691 & 0.836 & 0.673 & 0.002 & 0.003 & 0.660 \\
+2c: selection k=50, real + 1,000 noise & valid: preprocessing + selection refit per fold & 0.817 & 0.013 & 0.690 & 0.835 & 0.684 & -- & -- & -- \\
+2c: selection k=50, real + 1,000 noise & INVALID: preprocessing + selection fitted before CV & 0.836 & 0.012 & 0.710 & 0.835 & 0.684 & 0.019 & 0.006 & 1.000 \\
+2d: selection k=50, 1,000 noise only & valid: scaling + selection refit per fold & 0.499 & 0.018 & 0.444 & 0.494 & 0.440 & -- & -- & -- \\
+2d: selection k=50, 1,000 noise only & INVALID: scaling + selection fitted before CV & 0.618 & 0.020 & 0.458 & 0.494 & 0.440 & 0.119 & 0.020 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

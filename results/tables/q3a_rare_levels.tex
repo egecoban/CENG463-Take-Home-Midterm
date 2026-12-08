@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Categorical predictors: levels in the training partition, levels with at least 50 training rows, and rows in rarer levels; validation / test rows whose level never occurs in training (label-free). For make, levels with fewer than 50 training rows are merged into one `infrequent' column, which also receives unseen makes (58 makes merged, 51 make columns). Handling of the rare levels of the other categoricals is decided with the pipelines (Q3b).}
+\label{tab:q3a_rare_levels}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Feature & \makecell[b]{Levels \\ (train)} & \makecell[b]{Levels \\ with 50+ rows} & \makecell[b]{Train rows \\ in levels $<$ 50} & \makecell[b]{Val rows \\ unseen level} & \makecell[b]{Test rows \\ unseen level} \\
+\midrule
+VClass & 31 & 28 & 34 & 4 & 1 \\
+drive & 8 & 8 & 0 & 0 & 0 \\
+fuelType1 & 4 & 3 & 46 & 0 & 0 \\
+trans\_type & 2 & 2 & 0 & 0 & 0 \\
+startStop & 3 & 3 & 0 & 0 & 0 \\
+make & 108 & 50 & 447 & 61 & 185 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

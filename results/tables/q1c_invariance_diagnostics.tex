@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Why scale-invariant families are not bit-identical in practice. Decision tree: structure of the scaled and unscaled trees compared node by node; held-out rows that end in different leaves, and how many of them have a value equal to the split threshold up to float32 rounding. Gaussian NB: largest difference in predicted probability with default \texttt{var\_smoothing} and with the same absolute smoothing constant in both scales (agreement up to $\sim$1e-7; exact invariance would need a per-feature constant).}
+\label{tab:q1c_invariance_diagnostics}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+fold & \makecell[b]{tree \\ structure \\ identical} & \makecell[b]{held \\ rows \\ different \\ leaf} & \makecell[b]{of \\ which \\ value \\ at \\ threshold} & \makecell[b]{nb \\ max \\ abs \\ diff \\ p \\ default} & \makecell[b]{nb \\ max \\ abs \\ diff \\ p \\ equal \\ smoothing} \\
+\midrule
+0 & yes & 3 & 3 & 4.5e-01 & 1.9e-07 \\
+1 & yes & 3 & 3 & 6.2e-01 & 8.9e-08 \\
+2 & yes & 4 & 4 & 5.8e-01 & 2.7e-07 \\
+3 & yes & 2 & 2 & 1.1e-01 & 8.8e-08 \\
+4 & yes & 5 & 5 & 3.9e-01 & 5.1e-08 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

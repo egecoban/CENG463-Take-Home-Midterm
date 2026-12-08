@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Numeric column pairs with $|r_s| \geq 0.6$ (Spearman; all rows, pairwise complete). Dropped outcome-type columns (e.g.\ death, slos) appear only for documentation; the target hospdead is excluded.}
+\label{tab:q1a_high_correlations}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+\makecell[b]{col \\ a} & \makecell[b]{col \\ b} & \makecell[b]{spearman \\ r} & \makecell[b]{both \\ in \\ main} \\
+\midrule
+adls & adlsc & 1.000 & no \\
+charges & totcst & 0.973 & no \\
+surv2m & surv6m & 0.969 & no \\
+totcst & totmcst & 0.954 & no \\
+charges & totmcst & 0.945 & no \\
+prg2m & prg6m & 0.895 & no \\
+crea & bun & 0.784 & yes \\
+sps & aps & 0.784 & no \\
+slos & totcst & 0.775 & no \\
+slos & dnrday & 0.767 & no \\
+sps & surv2m & -0.742 & no \\
+slos & totmcst & 0.740 & no \\
+slos & charges & 0.739 & no \\
+charges & avtisst & 0.719 & no \\
+death & d.time & -0.706 & no \\
+totmcst & avtisst & 0.705 & no \\
+totcst & avtisst & 0.703 & no \\
+sps & surv6m & -0.652 & no \\
+totcst & dnrday & 0.637 & no \\
+charges & dnrday & 0.617 & no \\
+charges & hday & 0.611 & no \\
+totmcst & dnrday & 0.604 & no \\
+totcst & hday & 0.603 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

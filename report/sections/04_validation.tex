@@ -1,0 +1,104 @@
+\section{Validation scheme, tuning grids, random seeds, and computing environment}\label{sec:validation}
+
+\subsection{SUPPORT2 partitions and stratification (Q1b)}\label{sec:split-support2}
+\restable{q1b_split_partitions}
+\restable{q1b_sampling_comparison}
+\resfigure{q1b_deviation_ecdf}{Class-proportion deviation of random vs stratified 60/20/20 splitting
+  over 1,000 repetitions (empirical distribution per partition).}
+\restable{q1b_sample_size}
+\resfigure{q1b_sample_size}{Validation-partition class-rate deviation against total sample size,
+  random vs stratified sampling.}
+\restable{q1b_split_dzgroup}
+\restable{q1b_cv_fold_comparison}
+We partition SUPPORT2 ($n = 9{,}105$; 25.92\,\% in-hospital mortality) using a stratified 60/20/20
+split (seed 463), allocating 5,463 rows to training and 1,821 rows each (472 deaths) to untouched
+validation and test sets (\cref{tab:q1b_split_partitions}). Because $9{,}105 = 5 \times 1{,}821$ and
+$2{,}360 = 5 \times 472$, every partition matches the full-data mortality rate with exact 0.000 pp
+deviation by construction. This layout leaves enough training rows for stable 5-fold
+cross-validation while preserving sizeable held-out partitions for validation diagnostics and
+single-use testing.
+
+% Local \emergencystretch: one line would otherwise overflow the margin by 4.9 pt; it changes line
+% breaking only.
+{\emergencystretch=3em
+Empirical resampling confirms why stratification is preferred over unstratified splitting
+(\cref{tab:q1b_sampling_comparison,fig:q1b_deviation_ecdf}). Across 1,000 random 60/20/20 splits,
+validation and test mortality rates drift by ${\sim}$0.71--0.73 pp on average and up to 3.13 pp,
+whereas stratified splits hold 0.000 pp deviation throughout. The sample-size sweep shows that this
+protection is most critical on smaller cohorts (\cref{tab:q1b_sample_size,fig:q1b_sample_size}): at
+$n = 200$ (40 validation rows), random validation rates deviate by 4.73 pp on average (up to
+19.0 pp), compared with 0.69 pp (max 1.50 pp) under stratification. Inside the training partition,
+\texttt{StratifiedKFold} similarly caps worst-fold class deviation at 0.064 pp (matching our stored
+folds), versus a 1.793 pp mean and 4.730 pp maximum for random \texttt{KFold}
+(\cref{tab:q1b_cv_fold_comparison}).\par}
+
+Stratified splitting still fails or falls short in three settings. First, stratifying on the outcome
+does not balance covariates: \texttt{dzgroup} shares fluctuate almost identically under random and
+stratified splits (mean max deviation ${\sim}$1.18--1.21 pp in validation and test; e.g., CHF is
+14.75\,\% in training vs.\ 16.64\,\% in validation, \cref{tab:q1b_split_dzgroup}). Second, both
+random and outcome-stratified splits leak group identity whenever multiple rows belong to one entity.
+That risk is inactive in SUPPORT2 because \texttt{id} is unique (one row per patient), whereas EPA
+requires grouped splitting by \texttt{make} + \texttt{baseModel} (\cref{sec:split-epa}). Third,
+outcome stratification cannot detect temporal or site shift. Because SUPPORT2 merges Phase I/II
+(1989--1994) and five hospitals without identifiers, cross-centre and temporal generalisation remain
+untestable (\cref{sec:limitations}).
+
+\subsection{EPA partitions (Q3a)}\label{sec:split-epa}
+\restable{q3a_split_balance}
+\resfigure{q3a_split_check}{EPA grouped split (make + baseModel): target distribution and model-year
+  coverage per partition.}
+
+\subsection{Tuning grids and selection rules}\label{sec:tuning}
+\restable{tuning_grids}
+\restable{q2b_tuning_summary}
+\resfigure{q2b_tuning_curves}{Q2b tuning curves on the training partition (stored 5 folds).}
+\restable{q2b_preprocessing}
+\restable{q2b_edge_check}
+\restable{q3b_tuning_summary}
+\restable{q4a_comparison}
+\restable{q4a_edge_check}
+\restable{q4a_threshold_resolution}
+All SUPPORT2 classifiers are tuned on the 5,463 training rows over the same 5 stored folds, with
+preprocessing refitted inside every fold
+(\cref{tab:tuning_grids,tab:q2b_tuning_summary,fig:q2b_tuning_curves,tab:q4a_comparison}). Q2
+searches 193 configurations across four baseline families (five estimators, counting
+\texttt{CategoricalNB} and \texttt{GaussianNB} separately), including controlled preprocessing
+comparisons (\cref{tab:q2b_preprocessing}): applying \texttt{log1p} to the six skewed predictors
+improves k-NN (+0.010 to +0.011 OOF Macro-F1) but lowers logistic regression ($-0.005$ to $-0.006$)
+and \texttt{GaussianNB} ($-0.005$). Normal-value and median imputation tie at 0.728 OOF Macro-F1 for
+logistic regression and slightly favour normal-value for k-NN (0.720 vs.\ 0.718). Q4 searches 2,070
+selectable configurations across decision trees (1,320), random forests (525), AdaBoost (90), and
+gradient boosting (135), keeping the frozen Q2 logistic regression as an untuned reference.
+
+Each classification configuration is selected by pooled OOF Macro-F1 at its own best threshold on a
+0.01--0.99 grid (ties broken toward 0.5), with OOF PR-AUC as tie-breaker. Tuning the decision
+threshold is essential under 25.9\,\% mortality prevalence: at the default 0.50 cut-off, k-NN falls
+from 0.720 (at 0.33) to 0.552 and the decision tree falls from 0.711 (at 0.40) to 0.660. Because
+choosing thresholds on OOF predictions adds slight optimism equally across configurations, OOF
+scores serve only for selection and never as unbiased performance estimates. A $10\times$ finer
+threshold check (step 0.001; \cref{tab:q4a_threshold_resolution}) confirms that 0.01 resolution is
+sufficient: even for AdaBoost, whose compressed probabilities (0.160--0.760) are most sensitive,
+finer steps gain at most 0.0012 Macro-F1 (far below its 0.009 fold SD), and $< 0.0004$ for the
+other Q4 families.
+
+Unscored edge checks verify every hyperparameter selected on a non-natural grid border
+(\cref{tab:q2b_edge_check,tab:q4a_edge_check}). Extending \texttt{CategoricalNB} \texttt{alpha} past
+5, \texttt{GaussianNB} \texttt{var\_smoothing} past 0.1, or gradient boosting \texttt{max\_depth}
+past 4 lowers OOF Macro-F1. AdaBoost \texttt{max\_depth} $=$ 3 improves OOF Macro-F1 by only 0.0020
+(0.7297 vs.\ 0.7277), well within the 0.009 fold SD, so all pre-set grids remain locked.
+
+For EPA regression, six model families (126 configurations total; \cref{tab:q3b_tuning_summary}) are
+tuned on the 29,018 training vehicles over 5 grouped folds (\texttt{make} + \texttt{baseModel}) by
+lowest mean held-out RMSE, with zero convergence warnings. Ridge (33 log-spaced alphas) and Lasso
+(19 alphas) match OLS closely (CV RMSE 2.500 vs.\ 2.503 MPG). Tree grids lower CV RMSE to 2.138 MPG
+for the decision tree (45 configs) and 1.740 MPG for the random forest (27 configs), despite the
+expected in-sample gap of fully grown forest trees (train-fold RMSE 0.521 MPG).
+
+\subsection{Random seeds and computing environment}\label{sec:environment}
+The fixed splits, fold assignments, models and bootstrap/masking procedures use the seed 463
+(\path{src/config.py}; the robustness and bootstrap studies derive per-copy seeds from it, and the
+validation copy of the Q4e noise column uses 464); only the 1,000-repetition split comparisons of
+\cref{sec:split-support2} use seeds 0--999 by design, and the EPA \texttt{GroupKFold} is unshuffled.
+Partitions are written once to \path{data/splits/} and verified on every load. \Cref{tab:environment} summarises the hardware
+and software; the selection files and test records are pinned by SHA-256 (\cref{tab:locks}).
+\input{tables/environment}

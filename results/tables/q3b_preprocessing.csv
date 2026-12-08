@@ -1,0 +1,5 @@
+Model,Continuous (4),Binary (5),"make, VClass",Other categoricals (4),Reference level,Scaling
+Dummy (mean),median imputation,as is,"one-hot, < 50 rows merged",one-hot,--,none (ignores X)
+OLS,median imputation,as is,"one-hot, < 50 rows merged",one-hot,first level dropped (full rank),all columns standardised
+"Ridge, Lasso",median imputation,as is,"one-hot, < 50 rows merged",one-hot,none (symmetric penalty),all columns standardised
+"Decision tree, random forest",median imputation,as is,"one-hot, < 50 rows merged",one-hot,none,none (split invariant)

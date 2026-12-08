@@ -1,0 +1,121 @@
+\section{Methods and experimental design (Questions 1--5)}\label{sec:methods}
+
+\subsection{Experimental protocol (Q1e)}\label{sec:protocol}
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.92\linewidth,height=0.82\textheight,keepaspectratio]{protocol.pdf}
+  \caption{Experimental protocols. (A) SUPPORT2 classification (Questions 1, 2, 4, 5); (B) EPA Fuel
+    Economy regression (Question 3). Every learned transformation is fitted inside the training
+    folds; each test partition is scored once, after all candidates were frozen (before that, only
+    descriptive split checks).}
+  \label{fig:protocol}
+\end{figure}
+Both studies follow a five-stage protocol that separates model development from final evaluation
+(\cref{fig:protocol}). Each raw file is SHA-256 pinned, and all scope, feature-availability, and
+value-cleaning rules are stateless and locked before fitting any model (SUPPORT2's interview
+exclusions and zero-vital rules were informed by training-only audits in \cref{sec:availability},
+never using validation or test rows). In SUPPORT2 (Panel A; 9,105 rows), prediction is fixed at study
+day 3 (25 predictors, 22 exclusions) with a stratified 60/20/20 split (5,463 / 1,821 / 1,821; seed
+463) and one fixed 5-fold assignment inside training. In EPA (Panel B; 48,454 liquid-fuel vehicles),
+28 leaky fields are removed and a grouped 60/20/20 split by \texttt{make} + \texttt{baseModel}
+(29,018 / 9,725 / 9,711; seed 463) pairs with \texttt{GroupKFold(5)} so no vehicle family spans two
+partitions.
+
+Every data-dependent transformation is refitted strictly inside the training folds. Validation is
+used only to score tuned candidates and run diagnostics, never for fitting. Once models, thresholds,
+and selection rules are frozen on training fits alone (no refitting on training plus validation) and
+SHA-256 locked (\cref{tab:locks}), each test partition is opened via an explicit flag and evaluated
+once.
+
+\subsection{Failure modes that could invalidate the results (Q1e)}\label{sec:failure-modes}
+Four concrete failure modes could invalidate a clinical or engineering study if left uncontrolled:
+\begin{itemize}
+  \item \textbf{Post-T0 temporal leakage.} Including retrospective fields whose recorded values are
+    unavailable on study day 3 (\texttt{dnr}, \texttt{avtisst}, \texttt{slos}, stay charges)
+    inflates SUPPORT2 CV ROC-AUC from 0.830 to 0.941 and validation AUC from 0.849 to 0.946
+    (\cref{sec:leakage-demo}). Validation fails to catch this leak because both splits share the
+    retrospective table, and several post-T0 columns (\texttt{slos} 0.523, \texttt{death} 0.714)
+    fall below a 0.80 AUC screen. We prevent this by anchoring T0 at day 3 before modelling and
+    excluding all post-T0 or undocumented-timing variables.
+  \item \textbf{Fitting preprocessing or selection outside cross-validation.} Running supervised
+    selection before CV leaks held-out labels into feature ranking, pushing pure-noise CV AUC to
+    0.618 while validation stays at chance (0.494; \cref{sec:leakage-demo}). We guard against this
+    by placing every learned step inside scikit-learn pipelines refitted per fold, confirmed by
+    automated fold-refit and held-out corruption checks (\cref{sec:preprocessing}).
+  \item \textbf{Outcome-linked measurement artefacts missed by AUC screens.} Zero vital signs in
+    SUPPORT2 carry 60.9\,\% training mortality and partly reflect peri-mortem recordings, yet their
+    missingness indicators register AUCs of only 0.505--0.509 because a 1\,\%-prevalent binary flag
+    is mathematically capped near 0.52 (\cref{sec:availability}). Combining domain inspection with
+    missingness risk ratios caught these artefacts; zero vitals are converted to NaN without
+    indicators, and interview missingness was audited empirically.
+  \item \textbf{Unobserved shift and grouped record leakage.} Random splits on EPA would place sister
+    trims of the same model in both training and test, likely inflating accuracy (not measured here); we prevent this with
+    grouped splitting by \texttt{make} + \texttt{baseModel}. In SUPPORT2, patients are unique
+    (\texttt{id}), but Phase I/II (1989--1994) and five centres are pooled without identifiers, so
+    stratified splits cannot test temporal or cross-centre drift. Because no resampling on this
+    dataset can measure unobserved phase or centre drift, we carry the missing identifiers forward
+    as an explicit external-validity limitation (\cref{sec:limitations}).
+\end{itemize}
+
+\subsection{Classification models (Q2a, Q4a)}\label{sec:methods-classification}
+SUPPORT2 classification evaluates eight model families across Q2 and Q4 on the 25-predictor main
+set, locked splits, and 5 stored folds (seed 463). Q2 compares four baseline families: a
+majority-class dummy classifier (fixed threshold 0.5), L2-regularised logistic regression, Euclidean
+k-NN, and Naive Bayes. As detailed in \cref{sec:preprocessing}, logistic regression and k-NN use the
+scaled 49-column pipeline (tuning fold-median versus normal-value lab imputation and optional
+\texttt{log1p} transforms on skewed features), while Naive Bayes uses \texttt{CategoricalNB} on a
+fold-fitted quantile-discretised representation. \texttt{GaussianNB} on the continuous/one-hot
+pipeline is retained only as a representation alternative because Gaussian likelihoods are
+misspecified on 0/1 indicators.
+
+% Long class names may break at the CamelCase boundary (\allowbreak, no hyphen) and a local
+% \emergencystretch is set; both change line breaking only.
+{\emergencystretch=3em
+Q4 compares four tree and ensemble families: \texttt{DecisionTree\allowbreak Classifier},
+\texttt{RandomForest\allowbreak Classifier}, \texttt{AdaBoost\allowbreak Classifier} (default SAMME), and
+\texttt{GradientBoosting\allowbreak Classifier} (exact trees so impurity-based importances are directly
+available). All four reuse the unscaled 49-column median-imputed pipeline (\cref{sec:preprocessing}),
+with the frozen Q2 logistic regression (\texttt{C} $=$ 1, normal-value imputation, scaled, threshold
+0.42) serving as an untuned non-tree reference.\par}
+
+\subsection{Regression models (Q3b)}\label{sec:methods-regression}
+\restable{q3b_preprocessing}
+{\emergencystretch=3em
+EPA regression evaluates six families on the 15 pre-test predictors inside \texttt{GroupKFold(5)}
+pipelines fitted strictly on each fold's training rows (\cref{tab:q3b_preprocessing}): a mean dummy
+baseline, ordinary least squares (OLS), Ridge, Lasso, a decision tree, and a 300-tree random forest.
+Across pipelines, the four continuous predictors are median-imputed and the five binary flags enter
+without re-encoding. High-cardinality \texttt{make} and \texttt{VClass} are one-hot encoded with
+levels below 50 fitting rows merged into an \texttt{infrequent} column that also absorbs unseen
+levels, whereas \texttt{fuelType1}, \texttt{drive}, \texttt{trans\_type} (mode-imputed), and
+\texttt{startStop} use standard one-hot encoding (\texttt{handle\_unknown="ignore"}).\par}
+
+Two choices distinguish linear from tree pipelines. First, OLS drops the first level per one-hot
+block for full column rank with an intercept (101 of 101 columns on training, versus rank 101 of 107
+without dropping), whereas Ridge, Lasso, and trees keep all levels so regularisation penalises
+categories symmetrically. Second, linear pipelines standardise all encoded columns---including
+binary flags---at the end (with Q3c polynomial OLS also scaling continuous inputs before
+\texttt{PolynomialFeatures}), while trees remain unscaled because splits are invariant to monotonic
+rescaling.
+
+\subsection{Robustness, uncertainty and selection design (Q5)}\label{sec:methods-q5}
+% Local \emergencystretch: long unbreakable class names would otherwise overflow the margin; it
+% changes line breaking only.
+{\emergencystretch=3em
+Q5 compares six frozen SUPPORT2 models without re-tuning: logistic regression and
+\texttt{CategoricalNB} (Q2), plus decision tree, random forest, AdaBoost, and gradient boosting
+(Q4), each keeping its training fit and threshold. Robustness (Q5b) masks observed values MCAR
+across the 15 day-3 physiological columns on validation ($n = 1{,}821$) at 0, 10, 25, 50, and
+75\,\% over 20 shared copies per non-zero severity, leaving demographics, admission fields, and
+\texttt{adlp} intact (plus an unscored +25\,\% \texttt{adlp} diagnostic).\par}
+
+Uncertainty (Q5c) applies a paired patient-level validation bootstrap ($B = 10{,}000$, seed 463) to
+random forest (RF) versus logistic regression (LR; primary), gradient boosting (GB), and the decision
+tree (DT) on Macro-F1, ROC-AUC, and PR-AUC, reporting 95\,\% percentile and
+basic intervals (bias-corrected and accelerated, BCa, for Macro-F1) plus an OOF check. Multi-criteria selection (Q5d) weights
+performance (0.35; validation Macro-F1 and PR-AUC), robustness (0.25; 10--75\,\% mean Macro-F1),
+interpretability (0.20), cost (0.10; $\log_{10}$ fit/predict time), and simplicity (0.10), tested
+across six weight profiles, 5,000 Dirichlet(1) draws, and rank normalisation. The performance
+formula was fixed after validation scores were visible, mirroring the pre-set tuning metrics.
+Before test access, the rule and winner are SHA-256 locked
+(\texttt{results/q5\_selection\_rule.json}), and all six models are scored once on test without
+refitting on training plus validation (Q5e).

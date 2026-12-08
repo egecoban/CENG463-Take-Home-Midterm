@@ -1,0 +1,64 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Per-column audit of SUPPORT2 (all rows, before the value rules). Range: minimum -- maximum for numeric (num.) columns, number of levels for categorical (cat.) columns.}
+\label{tab:q1e_audit_columns}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrlll}
+\toprule
+Column & Type & Missing (\%) & Range or levels & Decision & Reason \\
+\midrule
+hospdead & num. & 0.0 & 0 -- 1 & target & in-hospital death \\
+\midrule
+adlp & num. & 62.0 & 0 -- 7 & keep (main) & ADL patient, day 3; + missing indicator \\
+age & num. & 0.0 & 18.04 -- 101.85 & keep (main) & baseline \\
+alb & num. & 37.0 & 0.40 -- 29 & keep (main) & day-3 lab; + missing indicator \\
+bili & num. & 28.6 & 0.10 -- 63 & keep (main) & day-3 lab; + missing indicator \\
+bun & num. & 47.8 & 1 -- 300 & keep (main) & day-3 lab; + missing indicator \\
+ca & cat. & 0.0 & 3 levels & keep (main) & cancer status at entry \\
+crea & num. & 0.7 & 0.10 -- 21.50 & keep (main) & day-3 lab; + missing indicator \\
+dementia & num. & 0.0 & 0 -- 1 & keep (main) & comorbidity (chart) \\
+diabetes & num. & 0.0 & 0 -- 1 & keep (main) & comorbidity (chart) \\
+dzgroup & cat. & 0.0 & 8 levels & keep (main) & disease group at entry \\
+glucose & num. & 49.4 & 0 -- 1,092 & keep (main) & day-3 lab; + missing indicator \\
+hday & num. & 0.0 & 1 -- 148 & keep (main) & hospital day at study entry \\
+hrt & num. & $<$0.1 & 0 -- 300 & keep (main) & day-3 vital; zero $\rightarrow$ NaN, no indicator \\
+meanbp & num. & $<$0.1 & 0 -- 195 & keep (main) & day-3 vital; zero $\rightarrow$ NaN, no indicator \\
+num.co & num. & 0.0 & 0 -- 9 & keep (main) & comorbidity count (chart) \\
+pafi & num. & 25.5 & 12 -- 890.38 & keep (main) & day-3 lab; + missing indicator \\
+ph & num. & 25.1 & 6.83 -- 7.77 & keep (main) & day-3 lab; + missing indicator \\
+race & cat. & 0.5 & 5 levels & keep (main) & baseline; sensitive; NaN $\rightarrow$ mode \\
+resp & num. & $<$0.1 & 0 -- 90 & keep (main) & day-3 vital; zero $\rightarrow$ NaN, no indicator \\
+scoma & num. & $<$0.1 & 0 -- 100 & keep (main) & day-3 coma score \\
+sex & cat. & 0.0 & 2 levels & keep (main) & baseline; sensitive \\
+sod & num. & $<$0.1 & 110 -- 181 & keep (main) & day-3 lab \\
+temp & num. & $<$0.1 & 31.70 -- 41.70 & keep (main) & day-3 vital \\
+urine & num. & 53.4 & 0 -- 9,000 & keep (main) & day-3 lab; + missing indicator \\
+wblc & num. & 2.3 & 0 -- 200 & keep (main) & day-3 lab; + missing indicator \\
+\midrule
+adls & num. & 31.5 & 0 -- 7 & drop & surrogate interview; missingness tied to early death \\
+adlsc & num. & 0.0 & 0 -- 7.07 & drop & pre-imputed by data providers \\
+aps & num. & $<$0.1 & 0 -- 143 & drop & score from earlier model (maintainer) \\
+avtisst & num. & 0.9 & 1 -- 83 & drop & TISS days 3-25 (post-T0) \\
+charges & num. & 1.9 & 1,169 -- 1,435,423 & drop & whole-stay charges (post-T0) \\
+d.time & num. & 0.0 & 3 -- 2,029 & drop & follow-up time (post-outcome) \\
+death & num. & 0.0 & 0 -- 1 & drop & other outcome (death by 1994) \\
+dnr & cat. & 0.3 & 3 levels & drop & DNR order, mostly after T0 (maintainer) \\
+dnrday & num. & 0.3 & $-$88 -- 285 & drop & day of DNR order, mostly after T0 \\
+dzclass & cat. & 0.0 & 4 levels & drop & deterministic function of dzgroup \\
+edu & num. & 17.9 & 0 -- 31 & drop & interview; missingness tied to early death \\
+id & num. & 0.0 & 1 -- 9,105 & drop & identifier \\
+income & cat. & 32.8 & 4 levels & drop & interview; missingness tied to early death \\
+prg2m & num. & 18.1 & 0 -- 1 & drop & physician estimate (maintainer) \\
+prg6m & num. & 17.9 & 0 -- 1 & drop & physician estimate (maintainer) \\
+sfdm2 & cat. & 15.4 & 5 levels & drop & other outcome (month-2 disability) \\
+slos & num. & 0.0 & 3 -- 343 & drop & days entry$\rightarrow$discharge (post-outcome) \\
+sps & num. & $<$0.1 & 0.20 -- 99.19 & drop & score from earlier model (maintainer) \\
+surv2m & num. & $<$0.1 & 0 -- 0.97 & drop & model survival estimate (maintainer) \\
+surv6m & num. & $<$0.1 & 0 -- 0.95 & drop & model survival estimate (maintainer) \\
+totcst & num. & 9.8 & 0 -- 633,212 & drop & whole-stay cost (post-T0) \\
+totmcst & num. & 38.2 & $-$102.72 -- 710,682 & drop & whole-stay micro-cost (post-T0) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

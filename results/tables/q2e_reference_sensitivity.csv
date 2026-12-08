@@ -1,0 +1,4 @@
+Reference patient,P(death)_of reference,FN_insufficient push (n),FN top driver_(others),FP top driver
+training mean (used),0.17717557162820258,103,coma score (35),ADL (53)
+training median,0.2327396292443485,126,age / comorb. / hday (25),coma score (87)
+mean survivor (train),0.1168143061757976,139,age / comorb. / hday (22),ADL (57)

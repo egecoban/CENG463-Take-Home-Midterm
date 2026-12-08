@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Observed vs predicted missingness of the interview variables (training partition, out-of-fold over the stored 5 folds). A gradient-boosting model predicts whether the variable is missing from 23 baseline and day-3 physiological covariates (no outcome, no interview variable). Excess = observed $-$ predicted missing rate, in percentage points; groups by outcome and length of stay (slos, days), used only to describe the rows. A positive excess concentrated in early deaths points to timing (the interview was not done because the patient died), not to severity.}
+\label{tab:q1_timing_excess}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrr}
+\toprule
+variable & group & n & \makecell[b]{observed \\ missing} & \makecell[b]{predicted \\ missing} & \makecell[b]{excess \\ pp} \\
+\midrule
+adlp & survived & 4,047 & 0.523 & 0.563 & -4.0 \\
+adlp & died, slos $>$ 10 & 688 & 0.881 & 0.800 & +8.1 \\
+adlp & died, slos 6--10 & 386 & 0.940 & 0.843 & +9.8 \\
+adlp & died, slos $\leq$ 5 & 342 & 0.968 & 0.882 & +8.6 \\
+\midrule
+adls & survived & 4,047 & 0.307 & 0.303 & +0.4 \\
+adls & died, slos $>$ 10 & 688 & 0.224 & 0.267 & -4.3 \\
+adls & died, slos 6--10 & 386 & 0.319 & 0.303 & +1.6 \\
+adls & died, slos $\leq$ 5 & 342 & 0.611 & 0.354 & +25.7 \\
+\midrule
+edu & survived & 4,047 & 0.152 & 0.141 & +1.1 \\
+edu & died, slos $>$ 10 & 688 & 0.190 & 0.168 & +2.2 \\
+edu & died, slos 6--10 & 386 & 0.295 & 0.197 & +9.9 \\
+edu & died, slos $\leq$ 5 & 342 & 0.365 & 0.233 & +13.2 \\
+\midrule
+income & survived & 4,047 & 0.314 & 0.308 & +0.7 \\
+income & died, slos $>$ 10 & 688 & 0.346 & 0.346 & +0.0 \\
+income & died, slos 6--10 & 386 & 0.391 & 0.367 & +2.4 \\
+income & died, slos $\leq$ 5 & 342 & 0.453 & 0.373 & +8.0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

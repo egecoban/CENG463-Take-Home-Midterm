@@ -1,0 +1,61 @@
+% CENG 463 Take-Home Midterm -- report. Build from this folder:  tectonic main.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,makecell,adjustbox,array,tabularx}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage[section]{placeins}
+\usepackage{etoolbox}
+% Keep each subsection's tables and figures inside that subsection.
+\pretocmd{\subsection}{\FloatBarrier}{}{}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+% ---- project-wide settings ------------------------------------------------------------------
+\newcommand{\studentname}{Ege \c{C}oban}
+\newcommand{\studentid}{310201074}
+% Repository link: put the URL between the braces; the title page and Section 9 then show it.
+\newcommand{\repourl}{https://github.com/egecoban/CENG463-Take-Home-Midterm}
+\newcommand{\ifrepo}[1]{\if\relax\detokenize\expandafter{\repourl}\relax\else#1\fi}
+\graphicspath{{../results/figures/}{figures/}}
+\setcounter{totalnumber}{6}\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
+
+% A generated table from results/tables (each file carries its own caption and \label{tab:<name>}).
+\newcommand{\restable}[1]{\input{../results/tables/#1.tex}}
+% A generated figure from results/figures: \resfigure[width]{name}{caption}; label fig:<name>.
+\newcommand{\resfigure}[3][\linewidth]{%
+  \begin{figure}[htbp]\centering\includegraphics[width=#1]{#2.pdf}\caption{#3}\label{fig:#2}\end{figure}}
+% Placeholder for the student's own text (shown in the PDF so nothing is forgotten).
+\newcommand{\usertodo}[1]{\par\noindent\textcolor{red!70!black}{\small\textbf{[TODO -- student commentary: #1]}}\par}
+
+\title{CENG 463 Machine Learning -- Take-Home Midterm\\[2pt]
+  
+  \large In-hospital mortality (SUPPORT2) and fuel economy (EPA): classification, regression,
+  tree ensembles and model selection}
+\author{\studentname\quad(\studentid)\ifrepo{\\[2pt]\small Code and results: \url{\repourl}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_data_audit}
+\input{sections/03_methods}
+\input{sections/04_validation}
+\input{sections/05_results}
+\input{sections/06_error_robustness}
+\input{sections/07_selection_test}
+\input{sections/08_llm_disclosure}
+\input{sections/09_references_appendix}
+
+\end{document}

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Effect of standardising the continuous columns, per model family (training partition, stored 5 folds, default hyper-parameters except max\_iter = 10000 for logistic regression; demonstration only, not model selection). Imputation, indicators and one-hot encoding are identical in both rows. Unscaled logistic regression did not converge (lbfgs) in any fold, so its row is not a converged fit. Agreement columns compare out-of-fold predictions of the scaled and unscaled variants.}
+\label{tab:q1c_scaling_by_family}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{p{3.2cm}lrrrrrrr}
+\toprule
+model & preprocessing & \makecell[b]{roc \\ auc \\ mean} & \makecell[b]{roc \\ auc \\ sd} & \makecell[b]{macro \\ f1 \\ at \\ 0.5 \\ mean} & \makecell[b]{macro \\ f1 \\ at \\ 0.5 \\ sd} & \makecell[b]{convergence \\ warnings} & \makecell[b]{same \\ label \\ share} & \makecell[b]{max \\ abs \\ diff \\ p} \\
+\midrule
+Logistic regression (L2, C=1) & scaled & 0.831 & 0.017 & 0.704 & 0.021 & 0 & 0.996 & 0.065 \\
+Logistic regression (L2, C=1) & unscaled & 0.831 & 0.017 & 0.705 & 0.022 & 5 & -- & -- \\
+kNN (k=5, Euclidean) & scaled & 0.744 & 0.017 & 0.654 & 0.017 & 0 & 0.837 & 1.000 \\
+kNN (k=5, Euclidean) & unscaled & 0.662 & 0.011 & 0.603 & 0.013 & 0 & -- & -- \\
+Gaussian NB & scaled & 0.791 & 0.016 & 0.677 & 0.012 & 0 & 0.996 & 0.619 \\
+Gaussian NB & unscaled & 0.793 & 0.015 & 0.677 & 0.012 & 0 & -- & -- \\
+Decision tree (unpruned) & scaled & 0.637 & 0.009 & 0.634 & 0.010 & 0 & 0.997 & 1.000 \\
+Decision tree (unpruned) & unscaled & 0.638 & 0.010 & 0.635 & 0.011 & 0 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

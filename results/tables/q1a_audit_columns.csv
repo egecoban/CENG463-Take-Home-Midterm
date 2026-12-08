@@ -1,0 +1,49 @@
+column,type,missing_n,missing_pct,n_unique,min,median,max,zeros_n,skew,decision,reason
+hospdead,numeric,0,0.0,2,0.0,0.0,1.0,6745,1.0992441829551765,target,in-hospital death
+adlp,numeric,5641,61.95496979681494,8,0.0,0.0,7.0,1849,1.693219177526842,keep (main),"ADL patient, day 3; + missing indicator"
+age,numeric,0,0.0,7323,18.04199,64.85699,101.84796,0,-0.5021163950926829,keep (main),baseline
+alb,numeric,3372,37.03459637561779,60,0.3999634,2.8999023,29.0,0,4.894392985928474,keep (main),day-3 lab; + missing indicator
+bili,numeric,2601,28.5667215815486,295,0.09999084,0.89990234,63.0,0,4.817304545049089,keep (main),day-3 lab; + missing indicator
+bun,numeric,4352,47.79791323448654,159,1.0,23.0,300.0,0,1.8803816363046506,keep (main),day-3 lab; + missing indicator
+ca,categorical,0,0.0,3,,,,,,keep (main),cancer status at entry
+crea,numeric,67,0.7358594179022515,130,0.09999084,1.19995117,21.5,0,3.2250922695130413,keep (main),day-3 lab; + missing indicator
+dementia,numeric,0,0.0,2,0.0,0.0,1.0,8809,5.272845299712481,keep (main),comorbidity (chart)
+diabetes,numeric,0,0.0,2,0.0,0.0,1.0,7327,1.5376493450415543,keep (main),comorbidity (chart)
+dzgroup,categorical,0,0.0,8,,,,,,keep (main),disease group at entry
+glucose,numeric,4500,49.42339373970346,439,0.0,135.0,1092.0,1,2.5779633405466056,keep (main),day-3 lab; + missing indicator
+hday,numeric,0,0.0,85,1.0,1.0,148.0,0,5.850332938953031,keep (main),hospital day at study entry
+hrt,numeric,1,0.010982976386600769,186,0.0,100.0,300.0,83,0.20597815070305533,keep (main),"day-3 vital; zero -> NaN, no indicator"
+meanbp,numeric,1,0.010982976386600769,164,0.0,77.0,195.0,51,0.2550592621264041,keep (main),"day-3 vital; zero -> NaN, no indicator"
+num.co,numeric,0,0.0,10,0.0,2.0,9.0,1177,0.823294012697727,keep (main),comorbidity count (chart)
+pafi,numeric,2325,25.53542009884679,1457,12.0,224.0,890.375,0,0.8356119345961314,keep (main),day-3 lab; + missing indicator
+ph,numeric,2284,25.085118066996152,77,6.829102,7.419922,7.769531,0,-1.0289379930234028,keep (main),day-3 lab; + missing indicator
+race,categorical,42,0.46128500823723234,5,,,,,,keep (main),baseline; sensitive; NaN -> mode
+resp,numeric,1,0.010982976386600769,66,0.0,24.0,90.0,65,0.4837805742936383,keep (main),"day-3 vital; zero -> NaN, no indicator"
+scoma,numeric,1,0.010982976386600769,11,0.0,0.0,100.0,6401,2.333585065576276,keep (main),day-3 coma score
+sex,categorical,0,0.0,2,,,,,,keep (main),baseline; sensitive
+sod,numeric,1,0.010982976386600769,60,110.0,137.0,181.0,0,0.3573931212703002,keep (main),day-3 lab
+temp,numeric,1,0.010982976386600769,98,31.69922,36.69531,41.69531,0,0.31318538286140996,keep (main),day-3 vital
+urine,numeric,4862,53.39923119165294,1494,0.0,1968.0,9000.0,93,0.9720198109272472,keep (main),day-3 lab; + missing indicator
+wblc,numeric,212,2.328390993959363,499,0.0,10.5996094,200.0,10,4.260828887915123,keep (main),day-3 lab; + missing indicator
+adls,numeric,2867,31.488193300384403,8,0.0,1.0,7.0,3108,1.2016372933586792,drop,surrogate interview; timing pattern (F-12)
+adlsc,numeric,0,0.0,1735,0.0,1.0,7.0732422,3108,0.9377151934462843,drop,pre-imputed by data providers
+aps,numeric,1,0.010982976386600769,125,0.0,34.0,143.0,1,0.944985579454459,drop,score from earlier model (maintainer)
+avtisst,numeric,82,0.900604063701263,352,1.0,19.5,83.0,0,0.766344899232588,drop,TISS days 3-25 (post-T0)
+charges,numeric,172,1.8890719384953323,8501,1169.0,25024.0,1435423.0,0,4.687144249429093,drop,whole-stay charges (post-T0)
+d.time,numeric,0,0.0,1724,3.0,233.0,2029.0,0,1.199261715188014,drop,follow-up time (post-outcome)
+death,numeric,0,0.0,2,0.0,1.0,1.0,2904,-0.7770721286038315,drop,other outcome (death by 1994)
+dnr,categorical,30,0.3294892915980231,3,,,,,,drop,"DNR order, mostly after T0 (maintainer)"
+dnrday,numeric,30,0.3294892915980231,177,-88.0,9.0,285.0,44,4.269235370133606,drop,"day of DNR order, mostly after T0"
+dzclass,categorical,0,0.0,4,,,,,,drop,deterministic function of dzgroup
+edu,numeric,1634,17.946183415705654,31,0.0,12.0,31.0,43,-0.058267276081617796,drop,interview; timing pattern (F-12)
+id,numeric,0,0.0,9105,1.0,4553.0,9105.0,0,0.0,drop,identifier
+income,categorical,2982,32.75123558484349,4,,,,,,drop,interview; timing pattern (F-12)
+prg2m,numeric,1649,18.110928061504666,51,0.0,0.699999809,1.0,215,-0.6275741627713299,drop,physician estimate (maintainer)
+prg6m,numeric,1633,17.935200439319054,87,0.0,0.5,1.0,346,-0.19990915583894814,drop,physician estimate (maintainer)
+sfdm2,categorical,1400,15.376166941241076,5,,,,,,drop,other outcome (month-2 disability)
+slos,numeric,0,0.0,167,3.0,11.0,343.0,0,4.6246152355477985,drop,days entry->discharge (post-outcome)
+sps,numeric,1,0.010982976386600769,604,0.1999817,23.8984375,99.1875,0,1.6046617563142853,drop,score from earlier model (maintainer)
+surv2m,numeric,1,0.010982976386600769,949,0.0,0.715942383,0.969970703,139,-1.0411186168258455,drop,model survival estimate (maintainer)
+surv6m,numeric,1,0.010982976386600769,936,0.0,0.574951172,0.947998047,202,-0.5502840735996062,drop,model survival estimate (maintainer)
+totcst,numeric,888,9.752883031301483,8197,0.0,14452.7344,633212.0,17,3.9552302858447295,drop,whole-stay cost (post-T0)
+totmcst,numeric,3475,38.165842943437674,5516,-102.71997,13223.5,710682.0,102,4.363699998207686,drop,whole-stay micro-cost (post-T0)

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Sensitivity of the selection. Weights: performance / robustness / interpretability / cost / simplicity. Selected, runner-up and margin (difference of weighted totals) under the frozen normalisation; then the winner when every criterion is min-max scaled, when every criterion is replaced by its rank, and (diagnostic, not part of the rule) when robustness uses the mean ROC-AUC over the corrupted levels. Over 5,000 Dirichlet(1) weight vectors the frozen normalisation selects DT 78.7\%, RF 11.8\%, LR 8.4\%, GB 0.6\%, CatNB 0.4\%.}
+\label{tab:q5d_profiles}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllrlll}
+\toprule
+Profile & Weights & Selected & Runner-up & Margin & All min-max & Rank & ROC-AUC robustness \\
+\midrule
+Baseline & 0.35 / 0.25 / 0.2 / 0.1 / 0.1 & DT & RF & 0.037 & DT & DT & RF \\
+Performance-first & 0.6 / 0.15 / 0.1 / 0.075 / 0.075 & RF & GB & 0.038 & RF & RF & RF \\
+Interpretability-first & 0.25 / 0.15 / 0.45 / 0.05 / 0.1 & DT & LR & 0.159 & DT & DT & LR \\
+Robustness-first & 0.25 / 0.5 / 0.1 / 0.075 / 0.075 & DT & GB & 0.096 & DT & DT & RF \\
+Cost-first & 0.25 / 0.15 / 0.1 / 0.4 / 0.1 & DT & LR & 0.075 & DT & DT & LR \\
+Equal & 0.2 / 0.2 / 0.2 / 0.2 / 0.2 & DT & LR & 0.184 & DT & DT & LR \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

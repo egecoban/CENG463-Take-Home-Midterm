@@ -1,0 +1,6 @@
+Model,Configs,Selected configuration,Threshold,OOF_Macro-F1,Fold_Macro-F1,OOF_Macro-F1_at 0.5,OOF_ROC-AUC,OOF_PR-AUC
+Dummy (majority),1,always predicts the majority class,0.50,0.4255520504731861,0.426 $\pm$ 0.000,0.4255520504731861,0.5,0.2591982427237781
+Logistic regression,88,"C = 1, no class weights, normal-value imputation, no log",0.42,0.7282728787829341,0.728 $\pm$ 0.022,0.704727085092824,0.8310087754198896,0.6323067398692478
+k-NN,64,"k = 75, uniform weights, normal-value imputation, log of skewed columns",0.33,0.7197043414794609,0.720 $\pm$ 0.017,0.5517072706593585,0.8074500501871372,0.5947156797066698
+Categorical NB (binned),30,"8 quantile bins, alpha = 5",0.50,0.7013693630563951,0.701 $\pm$ 0.011,0.7013693630563951,0.8009554751444539,0.5672604386127624
+Gaussian NB,10,"var_smoothing = 0.1, no log",0.59,0.7028932455361521,0.703 $\pm$ 0.020,0.6985227387970241,0.7987733991420024,0.5685063275530777

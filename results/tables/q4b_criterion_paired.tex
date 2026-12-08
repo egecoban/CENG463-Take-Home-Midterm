@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Paired Gini vs entropy comparison at identical (max depth, min leaf, ccp alpha): difference = entropy $-$ Gini in OOF Macro-F1 (each at its own threshold) and OOF ROC-AUC. ccp alpha is in impurity units of the criterion (entropy in bits is about twice the Gini impurity at a 26\% base rate), so the pruned pairs do not prune equally; the unpruned pairs are the clean comparison.}
+\label{tab:q4b_criterion_paired}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}rrrrrrrr}
+\toprule
+Pairs & n & \makecell[b]{Mean \\ diff Macro-F1} & \makecell[b]{Median \\ diff Macro-F1} & \makecell[b]{Entropy \\ better} & \makecell[b]{Gini \\ better} & Equal & \makecell[b]{Mean \\ diff ROC-AUC} & \makecell[b]{Largest \\ \textbar{}diff\textbar{} Macro-F1} \\
+\midrule
+unpruned (ccp alpha 0) & 60 & 0.0023 & 0.0013 & 41 & 19 & 0 & 0.0027 & 0.0152 \\
+unpruned, max depth $\leq$ 4 & 18 & 0.0003 & 0.0011 & 12 & 6 & 0 & 0.0017 & 0.0037 \\
+unpruned, max depth $>$ 4 & 42 & 0.0032 & 0.0031 & 29 & 13 & 0 & 0.0031 & 0.0152 \\
+all (incl. ccp alpha $>$ 0) & 660 & 0.0056 & 0.0014 & 505 & 155 & 0 & 0.0039 & 0.0483 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

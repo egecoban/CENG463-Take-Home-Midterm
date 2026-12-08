@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Large validation residuals of the random forest: the 10 make + baseModel groups with the largest absolute residual, one vehicle (the worst) per group (residual = actual $-$ predicted, MPG), with the Lasso prediction for comparison. Vehicle identity is taken from the raw file and is descriptive only. Group rows: validation vehicles of the same make + baseModel group (in brackets: how many have $|$residual$|$ $>$ 5 MPG; 180 vehicles in total). None of these vehicles has a training vehicle with exactly the same 15 predictor values.}
+\label{tab:q3e_large_residuals}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}l>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.9cm}rrrrrl}
+\toprule
+Vehicle & Type & Engine & VClass & Transmission & Actual & \makecell[b]{Pred. \\ Random forest} & \makecell[b]{Resid. \\ Random forest} & \makecell[b]{Pred. \\ Lasso} & \makecell[b]{Resid. \\ Lasso} & \makecell[b]{Group \\ rows (\textbar{}res.\textbar{} $>$ 5)} \\
+\midrule
+2026 Kia Niro FE & hybrid & 1.6 L, 4 cyl & Small Sport Utility Vehicle 2WD & Automatic (AM-S6) & 53.0 & 39.5 & 13.5 & 32.0 & 21.0 & 27 (21) \\
+2023 Kia Sportage Hybrid FWD & hybrid & 1.6 L, 4 cyl & Small Sport Utility Vehicle 2WD & Automatic (AM-S6) & 43.0 & 33.5 & 9.5 & 30.1 & 12.9 & 151 (6) \\
+1988 Yugo GV & Regular & 1.3 L, 4 cyl & Subcompact Cars & Manual 5-spd & 24.0 & 33.0 & -9.0 & 25.6 & -1.6 & 5 (5) \\
+2014 Mitsubishi Mirage & Regular & 1.2 L, 3 cyl & Compact Cars & Automatic (variable gear ratios) & 39.0 & 30.3 & 8.7 & 31.6 & 7.4 & 129 (21) \\
+2023 Hyundai Sonata Hybrid Blue & hybrid & 2 L, 4 cyl & Large Cars & Automatic (AM-S6) & 52.0 & 44.4 & 7.6 & 34.4 & 17.6 & 170 (12) \\
+2014 Kia Optima Hybrid & hybrid & 2.4 L, 4 cyl & Midsize Cars & Automatic (AM6) & 37.0 & 29.8 & 7.2 & 31.7 & 5.3 & 87 (14) \\
+2014 Mazda 3 4-Door & Regular & 2.5 L, 4 cyl & Compact Cars & Automatic (S6) & 32.0 & 24.8 & 7.2 & 26.4 & 5.6 & 162 (19) \\
+2014 Mazda 6 & Regular & 2.5 L, 4 cyl & Midsize Cars & Automatic (S6) & 32.0 & 25.0 & 7.0 & 26.1 & 5.9 & 71 (3) \\
+1984 Nissan Pickup Cab Chassis & Regular & 2.4 L, 4 cyl & Special Purpose Vehicles & Manual 5-spd & 13.0 & 19.9 & -6.9 & 19.0 & -6.0 & 11 (2) \\
+1990 Subaru Justy & Regular & 1.2 L, 3 cyl & Subcompact Cars & Manual 5-spd & 30.0 & 36.9 & -6.9 & 26.6 & 3.4 & 27 (9) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

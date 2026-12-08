@@ -1,0 +1,16 @@
+Feature,Type,Source,Training values,Missing_(in scope),Handling
+year,continuous,year,1984 to 2027 (median 2005),0,--
+displ,continuous,displ,0.9 to 8.4 (median 3),2,imputed in the pipeline (Q3b)
+cylinders,continuous,cylinders,2 to 16 (median 6),3,Mazda RX-7 (rotary) and 2 Subaru RX Turbo rows without engine data; imputed in the pipeline
+gears,continuous,trany (gear count),1 to 10 (median 5),2107,CVT (flag cvt) or trany missing; imputed in the pipeline. Dual-range `4-spd Doubled' = 8
+turbo,binary,tCharger,23.7 % = 1,0,empty = no turbocharger
+supercharger,binary,sCharger,2.3 % = 1,0,empty = no supercharger
+cvt,binary,trany,4.6 % = 1,0,--
+is_hybrid,binary,atvType,4.4 % = 1,0,empty = conventional
+is_ffv,binary,atvType,3.4 % = 1,0,empty = conventional
+VClass,categorical,VClass,31 levels,0,--
+drive,categorical,drive,8 levels,1178,own level `not_recorded'
+fuelType1,categorical,fuelType1,4 levels,0,--
+trans_type,categorical,trany (first word),2 levels,2,trany missing; imputed in the pipeline
+startStop,categorical,startStop,3 levels,31607,own level `not_recorded' (recorded from 2000 on)
+make,categorical,make,108 levels,0,"one-hot, makes with < 50 training rows merged"

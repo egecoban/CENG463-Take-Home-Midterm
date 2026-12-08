@@ -1,0 +1,66 @@
+{
+  "selected_alpha": {
+    "ridge": 562.341325,
+    "lasso": 0.01
+  },
+  "convergence_warnings_q3d": 0,
+  "spearman": {
+    "displ-cylinders": 0.9287435642998837,
+    "year-gears": 0.813722234430115
+  },
+  "selected_nonzero": {
+    "ridge": 106,
+    "lasso": 93,
+    "n_coef": 106
+  },
+  "lasso_zeroed_at_selected": [
+    "VClass_Small Sport Utility Vehicle 2WD",
+    "VClass_infrequent_sklearn",
+    "drive_Rear-Wheel Drive",
+    "fuelType1_Regular Gasoline",
+    "make_Alfa Romeo",
+    "make_Buick",
+    "make_Dodge",
+    "make_Jaguar",
+    "make_Mazda",
+    "make_Oldsmobile",
+    "make_Rolls-Royce",
+    "startStop_N",
+    "trans_type_Manual"
+  ],
+  "fold_sd": {
+    "OLS": {
+      "year": 0.093,
+      "displ": 0.0612,
+      "cylinders": 0.0357,
+      "gears": 0.0782,
+      "turbo": 0.0381,
+      "supercharger": 0.0224,
+      "cvt": 0.0469,
+      "is_hybrid": 0.0903,
+      "is_ffv": 0.0186
+    },
+    "Ridge": {
+      "year": 0.0768,
+      "displ": 0.0406,
+      "cylinders": 0.0303,
+      "gears": 0.0676,
+      "turbo": 0.034,
+      "supercharger": 0.0211,
+      "cvt": 0.0489,
+      "is_hybrid": 0.0878,
+      "is_ffv": 0.0181
+    },
+    "Lasso": {
+      "year": 0.0956,
+      "displ": 0.0572,
+      "cylinders": 0.0398,
+      "gears": 0.079,
+      "turbo": 0.0327,
+      "supercharger": 0.0197,
+      "cvt": 0.0496,
+      "is_hybrid": 0.0903,
+      "is_ffv": 0.0192
+    }
+  }
+}

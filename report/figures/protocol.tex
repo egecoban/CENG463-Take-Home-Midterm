@@ -1,0 +1,151 @@
+% Experimental protocols: (A) SUPPORT2 classification, Q1/Q2/Q4/Q5 (Q1e, D-33);
+% (B) EPA Fuel Economy regression, Q3 (D-49 ... D-56), added 2026-12-04.
+% Build: tectonic report/figures/protocol.tex   ->  report/figures/protocol.pdf
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{666666}
+\definecolor{trainc}{HTML}{257DE0}
+\definecolor{valc}{HTML}{F47230}
+\definecolor{testc}{HTML}{666666}
+\definecolor{invalidc}{HTML}{EC4647}
+\definecolor{epac}{HTML}{00B894}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize, text=ink,
+    >={Stealth[length=2.2mm]},
+    nohyph/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    box/.style={draw=ink2, line width=0.5pt, rounded corners=2pt, align=left,
+                inner sep=4pt, text width=#1, nohyph},
+    box/.default=14.6cm,
+    part/.style={draw=ink2, line width=0.5pt, rounded corners=2pt, inner sep=4pt, anchor=north},
+    arrow/.style={->, draw=ink2, line width=0.7pt},
+    tag/.style={font=\sffamily\scriptsize\bfseries, text=ink2},
+    section/.style={font=\sffamily\small\bfseries, text=ink, anchor=south west},
+]
+
+% ---- fixed before any model is fitted ------------------------------------------------------
+\node[box] (raw) {\textbf{1\quad Raw data}\quad SUPPORT2 (UCI 880): 9,105 patients $\times$ 48 columns;
+  target: in-hospital death (25.9\,\%). File pinned by SHA-256.};
+
+\node[box, below=3.5mm of raw] (rules) {\textbf{2\quad Fixed before any model is fitted} (stateless rules; no fitted parameters)\\[1pt]
+  \textbullet\ Prediction time = study day 3: 25 predictors available then; 22 columns excluded
+  (post-day-3 stay data, earlier model scores, other outcomes, interview variables, redundant columns).\\
+  \textbullet\ Stateless value rules: zero vital signs, albumin $>$ 7 and glucose $<$ 10 $\rightarrow$ missing.};
+
+\node[box, below=3.5mm of rules] (split) {\textbf{3\quad Stratified split} on the outcome, 60\,/\,20\,/\,20, seed 463;
+  row indices saved and verified against the raw file on every load.};
+
+% ---- three partitions --------------------------------------------------------------------
+\coordinate (row) at ($(split.south)+(0,-7mm)$);
+
+\node[part, fill=trainc!7, draw=trainc] (train) at ($(row)+(-5.05cm,0)$) {%
+  \begin{minipage}[t][5.25cm][t]{4.5cm}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \textbf{Training}\hfill 5,463\\[3pt]
+  \textbf{Fixed 5-fold CV}, same folds for every model. In each fold the whole pipeline is
+  fitted on 4 folds and scored on the 5th:\\[1pt]
+  \quad impute $\rightarrow$ missing indicators $\rightarrow$ scale (LR, k-NN only) $\rightarrow$ one-hot $\rightarrow$ model (Categorical NB: quantile bins)\\[3pt]
+  Hyper-parameter grids; decision threshold chosen on out-of-fold predictions.\\[3pt]
+  {\color{invalidc}\textbf{INVALID} leakage demonstrations (Q1d): fitted and cross-validated here only, labelled as such.}
+  \end{minipage}};
+
+\node[part, fill=valc!7, draw=valc] (val) at (row) {%
+  \begin{minipage}[t][5.25cm][t]{4.5cm}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \textbf{Validation}\hfill 1,821\\[3pt]
+  Models are \emph{scored} here, never fitted.\\[3pt]
+  Comparison of tuned candidates; error analysis; permutation importance; robustness
+  checks; paired bootstrap.\\[3pt]
+  Q1d procedures: one score each, for illustration only (nothing selected).
+  \end{minipage}};
+
+\node[part, fill=testc!7, draw=testc] (test) at ($(row)+(5.05cm,0)$) {%
+  \begin{minipage}[t][5.25cm][t]{4.5cm}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \textbf{Test}\hfill 1,821\\[3pt]
+  \textbf{Locked}: the partition loader raises an error unless an explicit test flag is set;
+  only the final evaluation script sets it.\\[3pt]
+  Scored exactly once (at split creation only its size, class counts and disease-group shares are reported).
+  \end{minipage}};
+
+\foreach \p in {train, val, test} {
+  \draw[arrow] (split.south -| \p.north) -- (\p.north);
+}
+
+% ---- freeze and final evaluation ---------------------------------------------------------
+\node[box=9.1cm, below=8mm of train.south west, anchor=north west] (frozen) {%
+  \textbf{4\quad Frozen candidates}\quad models fitted on the training partition, their thresholds and
+  the selection rule; nothing is refitted on training + validation.};
+
+\node[box=4.5cm, anchor=north, fill=testc!7, draw=testc] (final) at (frozen.north -| test.south) {%
+  \textbf{5\quad Final evaluation}\quad all frozen candidates scored once on the test set.};
+
+\draw[arrow] (train.south) -- node[right, tag] {fitted models, thresholds} (train.south |- frozen.north);
+\draw[arrow] (val.south) -- node[right, tag] {selection rule} (val.south |- frozen.north);
+\draw[arrow] (test.south) -- node[right, tag] {once} (final.north);
+\draw[arrow] (frozen.east) -- (final.west);
+
+\node[section] at ($(raw.north west)+(0,1mm)$) {A\quad SUPPORT2: classification of in-hospital death (Q1, Q2, Q4, Q5)};
+
+% ==== B: EPA Fuel Economy regression (Q3) ==================================================
+\draw[ink2!40, line width=0.5pt, dashed] ($(frozen.south west)+(0,-6mm)$) -- ($(frozen.south west -| final.east)+(0,-6mm)$);
+\coordinate (epatop) at ($(frozen.south west)+(0,-14mm)$);
+\node[section] at (epatop) {B\quad EPA Fuel Economy: regression of combined MPG (Q3)};
+
+\node[box, anchor=north west] (eraw) at ($(epatop)+(0,-1mm)$) {\textbf{1\quad Raw data}\quad
+  EPA \texttt{vehicles.csv} (fueleconomy.gov): 50,744 vehicles, model years 1984--2027; target:
+  combined fuel economy \texttt{comb08} (MPG). File pinned by SHA-256.};
+
+\node[box, below=3.5mm of eraw] (erules) {\textbf{2\quad Fixed before any model is fitted}\\[1pt]
+  \textbullet\ Scope: liquid-fuel vehicles only (gasoline, diesel, FFV, non-plug-in hybrids):
+  48,454 rows; EV, fuel-cell, CNG / LPG and plug-in hybrids excluded.\\
+  \textbullet\ Leakage columns excluded: other measurements of the same test (city / highway MPG,
+  unadjusted values) and deterministic functions of MPG (CO$_2$, fuel cost, barrels, scores).};
+
+\node[box, below=3.5mm of erules] (esplit) {\textbf{3\quad Grouped split} by \texttt{make} + \texttt{baseModel}
+  (no vehicle family in two partitions), 60\,/\,20\,/\,20 of rows, seed 463; row positions saved.};
+
+\coordinate (erow) at ($(esplit.south)+(0,-7mm)$);
+
+\node[part, fill=epac!7, draw=epac] (etrain) at ($(erow)+(-5.05cm,0)$) {%
+  \begin{minipage}[t][3.35cm][t]{4.5cm}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \textbf{Training}\hfill 29,018\\[3pt]
+  \textbf{GroupKFold(5)} on the same groups; the pipeline (impute $\rightarrow$ one-hot $\rightarrow$
+  scale (linear models only) $\rightarrow$ model) refitted in each fold.\\[3pt]
+  Hyper-parameters chosen by mean held-out RMSE; complexity curves (tree depth, polynomial degree).
+  \end{minipage}};
+
+\node[part, fill=valc!7, draw=valc] (eval) at (erow) {%
+  \begin{minipage}[t][3.35cm][t]{4.5cm}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \textbf{Validation}\hfill 9,725\\[3pt]
+  Models are \emph{scored} here, never fitted.\\[3pt]
+  Comparison of the tuned models; large residuals; errors by vehicle subgroup.
+  \end{minipage}};
+
+\node[part, fill=testc!7, draw=testc] (etest) at ($(erow)+(5.05cm,0)$) {%
+  \begin{minipage}[t][3.35cm][t]{4.5cm}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \textbf{Test}\hfill 9,711\\[3pt]
+  \textbf{Locked} behind the same explicit test flag; before modelling only a descriptive split check (size, years, \texttt{comb08} summary).\\[3pt]
+  Scored exactly once, after the Q3 selections were frozen.
+  \end{minipage}};
+
+\foreach \p in {etrain, eval, etest} {
+  \draw[arrow] (esplit.south -| \p.north) -- (\p.north);
+}
+
+\node[box=9.1cm, below=8mm of etrain.south west, anchor=north west] (efrozen) {%
+  \textbf{4\quad Frozen models}\quad fitted on the training partition; winner fixed beforehand by CV
+  RMSE; nothing is refitted on training + validation.};
+
+\node[box=4.5cm, anchor=north, fill=testc!7, draw=testc] (efinal) at (efrozen.north -| etest.south) {%
+  \textbf{5\quad Final evaluation}\quad all frozen models scored once on the test set (MAE, RMSE, R$^2$).};
+
+\draw[arrow] (etrain.south) -- node[right, tag] {fitted models} (etrain.south |- efrozen.north);
+\draw[arrow] (eval.south) -- node[right, tag] {comparison only} (eval.south |- efrozen.north);
+\draw[arrow] (etest.south) -- node[right, tag] {once} (efinal.north);
+\draw[arrow] (efrozen.east) -- (efrozen.east -| efinal.west);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Zero vital signs on the training partition, values as recorded (before the value rules, which set these zeros to missing). slos: length of stay in days from study entry (post-day-3 outcome; used here only to describe the rows, never as a feature).}
+\label{tab:q1_timing_zero_vitals}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+training rows & 5,463 \\
+rows with a zero vital sign (meanbp, hrt or resp = 0) & 64 \\
+in-hospital death rate, rows with a zero vital & 0.609 \\
+in-hospital death rate, all other rows & 0.255 \\
+zero-vital rows: died at slos = 3 (earliest) & 22 \\
+zero-vital rows: died within slos $\leq$ 5 & 27 \\
+all training deaths & 1,416 \\
+all training deaths at slos = 3 & 96 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Error drivers over all validation errors (152 false positives, 212 false negatives). Main driver: input group with the largest contribution towards the wrong class; median share: its median part of the total push towards the wrong class (1 = the only group pushing that way). The reference (average training patient) already lies below the threshold, so for false negatives the downward push is often not necessary for the error (count in the text). Mean TP / FN / FP / TN: average change of the logit caused by the group, relative to the average training patient (positive = higher predicted risk), for true positives, false negatives, false positives and true negatives.}
+\label{tab:q2e_error_drivers}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Input group & \makecell[b]{FP \\ main driver (n)} & \makecell[b]{FN \\ main driver (n)} & \makecell[b]{FP \\ median share} & \makecell[b]{FN \\ median share} & \makecell[b]{Mean \\ TP} & \makecell[b]{Mean \\ FN} & \makecell[b]{Mean \\ FP} & \makecell[b]{Mean \\ TN} \\
+\midrule
+ADL availability / score & 53 & 33 & 0.34 & 0.62 & 0.60 & 0.35 & 0.61 & -0.33 \\
+disease group / cancer & 21 & 30 & 0.47 & 0.60 & 0.48 & 0.14 & 0.38 & -0.22 \\
+coma score & 52 & 61 & 0.43 & 0.50 & 0.60 & -0.13 & 0.48 & -0.20 \\
+lab values & 15 & 29 & 0.41 & 0.58 & 0.21 & -0.02 & 0.18 & -0.08 \\
+lab not measured & 0 & 7 & -- & 0.69 & 0.04 & -0.01 & 0.05 & 0.00 \\
+vital signs & 1 & 10 & 0.40 & 0.47 & 0.06 & -0.01 & 0.03 & -0.02 \\
+age / comorbidity / hday & 10 & 42 & 0.42 & 0.53 & 0.12 & -0.00 & 0.14 & -0.04 \\
+sex / race & 0 & 0 & -- & -- & 0.01 & -0.00 & 0.00 & -0.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

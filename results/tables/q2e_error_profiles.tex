@@ -1,0 +1,49 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Model-independent check of the error patterns: raw validation inputs of missed deaths (FN) vs detected deaths (TP), and of false alarms (FP) vs correctly predicted survivors (TN). Numeric rows: median of the observed values and standardised mean difference (SMD, pooled SD); rows marked (\%): share of patients and SMD for proportions. Conventional reading of $|$SMD$|$: 0.2 small, 0.5 medium, 0.8 large. Sex and race are omitted (sensitive attributes; their contribution to the model is $\approx$ 0, see the error-driver table).}
+\label{tab:q2e_error_profiles}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Input & TP & FN & \makecell[b]{SMD \\ FN vs TP} & TN & FP & \makecell[b]{SMD \\ FP vs TN} \\
+\midrule
+ADL not recorded (\%) & 99.62 & 83.49 & -0.61 & 42.27 & 100.00 & 1.65 \\
+labs missing (of 9) & 3.00 & 3.00 & 0.11 & 3.00 & 3.00 & -0.35 \\
+\midrule
+CHF (\%) & 0.77 & 5.66 & 0.28 & 24.14 & 0.00 & -0.80 \\
+COPD (\%) & 0.38 & 9.43 & 0.43 & 14.12 & 2.63 & -0.42 \\
+Colon Cancer (\%) & 0.00 & 2.83 & 0.24 & 8.10 & 0.00 & -0.42 \\
+Lung Cancer (\%) & 1.15 & 5.66 & 0.25 & 14.12 & 0.66 & -0.53 \\
+Cirrhosis (\%) & 3.08 & 6.13 & 0.15 & 6.10 & 3.95 & -0.10 \\
+ARF/MOSF w/Sepsis (\%) & 46.15 & 57.55 & 0.23 & 29.16 & 60.53 & 0.66 \\
+MOSF w/Malig (\%) & 25.00 & 8.49 & -0.45 & 2.84 & 14.47 & 0.42 \\
+Coma (\%) & 23.46 & 4.25 & -0.58 & 1.42 & 17.76 & 0.58 \\
+metastatic cancer (\%) & 9.23 & 14.62 & 0.17 & 24.81 & 8.55 & -0.45 \\
+\midrule
+coma score (scoma) & 39.00 & 0.00 & -1.27 & 0.00 & 37.00 & 1.50 \\
+meanbp & 69.00 & 80.00 & 0.30 & 83.00 & 73.00 & -0.16 \\
+hrt & 116.00 & 100.00 & -0.38 & 87.00 & 110.00 & 0.52 \\
+resp & 24.00 & 22.00 & -0.16 & 24.00 & 23.00 & -0.10 \\
+temp & 36.95 & 36.80 & -0.06 & 36.70 & 37.30 & 0.22 \\
+\midrule
+pafi & 196.56 & 228.28 & 0.25 & 244.44 & 214.16 & -0.23 \\
+alb & 2.50 & 2.90 & 0.44 & 3.00 & 2.55 & -0.80 \\
+bili & 1.20 & 0.80 & -0.36 & 0.70 & 1.30 & 0.44 \\
+crea & 1.40 & 1.20 & -0.34 & 1.10 & 1.30 & 0.25 \\
+bun & 22.00 & 21.00 & -0.08 & 24.00 & 23.00 & -0.03 \\
+wblc & 12.45 & 11.50 & -0.12 & 10.00 & 12.60 & 0.31 \\
+urine & 1,912.50 & 1,997.50 & 0.10 & 2,025.00 & 2,242.50 & 0.19 \\
+glucose & 142.00 & 132.50 & -0.09 & 136.00 & 145.00 & 0.05 \\
+ph & 7.42 & 7.42 & 0.02 & 7.43 & 7.43 & 0.11 \\
+sod & 138.00 & 137.00 & -0.15 & 137.00 & 137.50 & 0.14 \\
+\midrule
+age & 66.83 & 66.99 & -0.09 & 64.03 & 67.67 & 0.24 \\
+num.co & 1.00 & 2.00 & 0.08 & 2.00 & 1.00 & -0.26 \\
+hday & 4.00 & 1.50 & -0.41 & 1.00 & 3.00 & 0.53 \\
+diabetes (\%) & 17.31 & 17.92 & 0.02 & 20.72 & 17.76 & -0.08 \\
+dementia (\%) & 3.85 & 4.72 & 0.04 & 2.76 & 3.29 & 0.03 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

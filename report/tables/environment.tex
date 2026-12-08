@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Computing environment and reproducibility settings. Timings in \cref{tab:q4e_cost} were
+  measured on this machine (single core unless stated).}
+\label{tab:environment}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value \\
+\midrule
+Operating system & macOS 27.2 (arm64) \\
+Processor / memory & Apple M5, 10 cores; 16 GB RAM \\
+Python & 3.14.10 (virtual environment \texttt{.venv}) \\
+Libraries & numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1, \\
+          & matplotlib 3.11.2, joblib 1.6.0 \\
+Dependency files & \texttt{requirements.txt} (direct pins), \texttt{requirements-lock.txt} (full set) \\
+Report build & Tectonic 0.17.0 \\
+Random seed & 463 for the fixed splits, folds, models and resampling (derived per-copy \\
+          & seeds); seeds 0--999 only for the Q1b repetition studies \\
+Cross-validation & 5 stored folds per training partition (SUPPORT2 stratified, EPA grouped) \\
+Raw data & pinned by SHA-256 in \texttt{data/raw/MANIFEST.json} (\cref{tab:locks}) \\
+\bottomrule
+\end{tabular}
+\end{table}

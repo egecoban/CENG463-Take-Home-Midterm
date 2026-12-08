@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Transformed training and validation data (preprocessor fitted on the training partition). Scaled columns: range of column means and SDs. Validation statistics are close to, but not exactly, 0 and 1 -- as expected when nothing is fitted on it.}
+\label{tab:q1c_transform_stats}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+partition & rows & columns & NaN & \makecell[b]{scaled \\ cols} & \makecell[b]{mean \\ min} & \makecell[b]{mean \\ max} & \makecell[b]{sd \\ min} & \makecell[b]{sd \\ max} & \makecell[b]{binary \\ cols} & \makecell[b]{binary \\ values \\ in \\ 01} \\
+\midrule
+train & 5,463 & 49 & 0 & 19 & -0.000 & 0.000 & 1.000 & 1.000 & 30 & yes \\
+validation & 1,821 & 49 & 0 & 19 & -0.044 & 0.049 & 0.889 & 1.047 & 30 & yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
